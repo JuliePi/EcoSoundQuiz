@@ -1,7 +1,7 @@
 # Sound-BirdQuiz 🐦
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![Flet](https://img.shields.io/badge/UI-Flet%201.1.2-purple)
 ![Recordings](https://img.shields.io/badge/recordings-xeno--canto-green)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
@@ -23,11 +23,17 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 
 ---
 
-**Contents:** [Installation on Windows](#installation-on-windows) · [Installation on Linux / Ubuntu](#installation-on-linux--ubuntu) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [Requirements](#requirements) · [License](#license)
+**Contents:** [Installation on Windows](#installation-on-windows) · [Installation on macOS](#installation-on-macos) · [Installation on Linux / Ubuntu](#installation-on-linux--ubuntu) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [Requirements](#requirements) · [License](#license)
 
 ---
 
 ## Installation on Windows
+
+You can use a ready-made program, or install from the source code.
+
+**Ready-made program.** Download [SoundBirdQuiz.exe](https://github.com/JuliePi/SoundBirdQuiz/releases/latest/download/SoundBirdQuiz.exe). Publishing a [release](https://github.com/JuliePi/SoundBirdQuiz/releases) builds that file and attaches it, so the link always points at the newest release. Put the file in its own folder, for example `C:\Sound-BirdQuiz` (not inside OneDrive), and double-click it. Windows may show “The computer was protected”: click **More info**, then **Run anyway**. On the first start the quiz downloads its program window once (about 100 MB). Then get your free xeno-canto key, see [below](#last-step-xeno-canto-api-key).
+
+**From the source code:**
 
 1. **Download the quiz:** click the green **Code** button at the top of this page → **Download ZIP**.
    Right-click the downloaded file → **Extract all**, and put the folder somewhere easy to find, e.g. `C:\Sound-BirdQuiz`
@@ -42,6 +48,18 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
    Tip: right-click it → **Send to** → **Desktop (create shortcut)**, so you can start it from your desktop next time.
    On the very first start the quiz downloads its program window once (about 100 MB), so it takes a little longer.
 5. **Get your free xeno-canto key** (needed for the recordings), see [below](#last-step-xeno-canto-api-key).
+
+## Installation on macOS
+
+Download [SoundBirdQuiz-macOS.zip](https://github.com/JuliePi/SoundBirdQuiz/releases/latest/download/SoundBirdQuiz-macOS.zip). Publishing a [release](https://github.com/JuliePi/SoundBirdQuiz/releases) builds that file and attaches it, so the link always points at the newest release. This build is for Macs with Apple silicon (M1 or newer).
+
+Unzip it and move `SoundBirdQuiz.app` to your Applications folder (or leave it in the unzipped folder). The first time you open it, macOS may say the app is from an unidentified developer or that it is damaged, because it is not signed with an Apple developer account. Right-click the app, choose **Open**, then **Open** again. If macOS still refuses, run this once in Terminal (adjust the path if the app is not in Applications):
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SoundBirdQuiz.app
+```
+
+On the first start the quiz downloads its program window once (about 100 MB). Then get your free xeno-canto key, see [below](#last-step-xeno-canto-api-key).
 
 ## Installation on Linux / Ubuntu
 
@@ -149,7 +167,7 @@ python3 -m venv .venv
 
 | | |
 |---|---|
-| **Windows 10/11** or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
+| **Windows 10/11**, **macOS** (Apple silicon) or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
 | **Python 3.12** | 3.10 to 3.14 work too |
 | **Internet** | for the setup and for the recordings |
 | **xeno-canto API key** | free, see [above](#last-step-xeno-canto-api-key) |
@@ -157,10 +175,12 @@ python3 -m venv .venv
 All Python packages are listed in `requirements.txt` and are installed automatically during setup:
 `flet 1.1.2`, `flet-desktop`, `flet-audio`, `flet-charts` (interface, sound, charts),
 `pandas`, `numpy`, `matplotlib`, `seaborn` (analysis), `requests`, `aiohttp`, `beautifulsoup4` (internet).
+`requirements-build.txt` (PyInstaller and `flet-cli`) is only needed to build `SoundBirdQuiz.exe` or the Mac app.
 
 | Files | Used for |
 |---|---|
 | `Einrichten.bat`, `Vogelquiz_starten.bat`, `build_exe.bat` | Windows |
+| `.github/workflows/build-windows.yml` | builds `SoundBirdQuiz.exe` and the Mac app when a GitHub release is published |
 | `einrichten.sh`, `starten.sh` | Linux |
 | `main.py`, `vogelquiz/`, `data/`, `assets/` | the quiz itself (the same on every system) |
 

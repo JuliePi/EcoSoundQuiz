@@ -10,7 +10,7 @@ data/user/
 # Zwischenspeicher fuer Bilder und Aufnahmen
 cache/
 
-# Ergebnisse von build_exe.bat
+# Ergebnisse von build_exe.bat und der Windows-GitHub-Action
 build/
 dist/
 *.spec

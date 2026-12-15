@@ -1,0 +1,4 @@
+# Nur zum Bauen (build_exe.bat und die Release-GitHub-Action): Windows-.exe oder macOS-.app.
+# Einrichten.bat und einrichten.sh installieren diese Datei nicht.
+pyinstaller==6.22.3
+flet-cli==1.1.2

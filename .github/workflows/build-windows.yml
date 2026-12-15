@@ -1,0 +1,65 @@
+name: Release builds
+
+on:
+  release:
+    types: [published]
+
+concurrency:
+  group: release-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: SoundBirdQuiz.exe
+            upload: dist/SoundBirdQuiz.exe
+          - os: macos-latest
+            name: SoundBirdQuiz-macOS
+            upload: dist/SoundBirdQuiz-macOS.zip
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-build.txt
+
+      - name: Install the quiz and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-build.txt
+
+      - name: Build SoundBirdQuiz
+        run: python tools/build_exe.py
+
+      - name: Zip the Mac app
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/SoundBirdQuiz.app dist/SoundBirdQuiz-macOS.zip
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.upload }}
+          if-no-files-found: error
+          archive: false
+
+      - name: Attach the build to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ matrix.upload }}" --clobber

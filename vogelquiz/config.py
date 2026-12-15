@@ -15,11 +15,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 IS_PACKAGED = getattr(sys, "frozen", False) or bool(os.getenv("FLET_APP_STORAGE_DATA"))
 
 if IS_PACKAGED:
-    # Der Programmordner einer .exe ist nur temporär bzw. schreibgeschützt.
+    # Der Programmordner ist nur temporär bzw. schreibgeschützt.
     # Ergebnisse, Einstellungen und Cache landen deshalb im Benutzerprofil:
-    # C:\Users\<Name>\AppData\Local\SoundBirdQuiz
-    WRITABLE_DIR = Path(os.getenv("FLET_APP_STORAGE_DATA")
-                        or Path(os.getenv("LOCALAPPDATA", Path.home())) / "SoundBirdQuiz")
+    # Windows: C:\Users\<Name>\AppData\Local\SoundBirdQuiz
+    # macOS: ~/Library/Application Support/SoundBirdQuiz
+    if os.getenv("FLET_APP_STORAGE_DATA"):
+        WRITABLE_DIR = Path(os.environ["FLET_APP_STORAGE_DATA"])
+    elif sys.platform == "darwin":
+        WRITABLE_DIR = Path.home() / "Library" / "Application Support" / "SoundBirdQuiz"
+    else:
+        WRITABLE_DIR = Path(os.getenv("LOCALAPPDATA", Path.home())) / "SoundBirdQuiz"
 else:
     WRITABLE_DIR = BASE_DIR
 
