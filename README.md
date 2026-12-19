@@ -13,7 +13,7 @@ A flexible quiz for training and testing your knowledge of animal sounds, using 
 <img src="docs/screenshots/quiz.png" width="49%"> <img src="docs/screenshots/confusions.png" width="49%">
 -->
 
-**Contents:** [Features](#features) · [Download and start](#download-and-start) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
+**Contents:** [Highlights](#highlights) · [Download and start](#download-and-start) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 ---
 
