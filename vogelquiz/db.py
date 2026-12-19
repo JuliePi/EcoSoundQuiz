@@ -118,17 +118,6 @@ def species_accuracy_for_session(session_id: int) -> pd.DataFrame:
     )
 
 
-def species_accuracy_all(min_count: int = 10) -> pd.DataFrame:
-    """Erkennungsrate je Art über alle Sessions, schlechteste zuerst."""
-    return _query(
-        """
-        SELECT correct_species, SUM(is_correct) * 100.0 / COUNT(*) AS accuracy, COUNT(*) AS total_count
-        FROM results GROUP BY correct_species HAVING total_count >= ? ORDER BY accuracy ASC
-        """,
-        (min_count,),
-    )
-
-
 def species_stats_all() -> pd.DataFrame:
     """Alle Arten über alle Sessions: correct_species, accuracy (%), total_count (wie oft gehört)."""
     return _query(

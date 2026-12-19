@@ -26,7 +26,6 @@ else:
 # --- Dinge, die du selbst ablegst -------------------------------------------
 ASSETS_DIR = BASE_DIR / "assets"                  # wird von Flet ausgeliefert
 MENU_IMAGES_DIR = ASSETS_DIR / "images" / "menu"  # Bilder für das Startmenü
-SOUNDS_DIR = ASSETS_DIR / "sounds"                # eigene Sounds (optional)
 RESULT_GIFS_DIR = ASSETS_DIR / "images" / "results"  # GIFs für die Ergebnisseite (level_1 … level_5)
 
 DATA_DIR = BASE_DIR / "data"
@@ -58,7 +57,7 @@ except PermissionError as _e:
         f"Windows: den Ordner an einen Ort mit Schreibrechten verschieben, z.B. in Dokumente.\n"
     )
 if not IS_PACKAGED:
-    for _d in (MENU_IMAGES_DIR, SOUNDS_DIR, RESULT_GIFS_DIR):
+    for _d in (MENU_IMAGES_DIR, RESULT_GIFS_DIR):
         _d.mkdir(parents=True, exist_ok=True)
 
 

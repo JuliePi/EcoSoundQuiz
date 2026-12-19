@@ -51,7 +51,7 @@ def _level_gif(level: int) -> str | None:
     return f"images/results/level_{level}/{random.choice(files).name}" if files else None
 
 
-def _feedback_card(correct_pct: int, gif: str | None, survived: int | None, col=None):
+def _feedback_card(correct_pct: int, gif: str | None, col=None):
     level = _level(correct_pct)
     controls = []
     if gif:
@@ -62,9 +62,6 @@ def _feedback_card(correct_pct: int, gif: str | None, survived: int | None, col=
                 text_align=ft.TextAlign.CENTER),
         ft.Text(t(f"results.level{level}_text"), size=14, color=ui.TEXT_MUTED, text_align=ft.TextAlign.CENTER),
     ]
-    if survived is not None:
-        controls.append(ft.Text(t("results.survived", n=survived), size=14, color=ui.TEXT,
-                                weight=ft.FontWeight.W_600, text_align=ft.TextAlign.CENTER))
     return ui.card(ft.Column(controls, spacing=10, tight=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
                    padding=24, col=col, alignment=ft.Alignment.CENTER)
 
@@ -112,53 +109,38 @@ def _records_card(page: ft.Page, key: str, score: int, rounds: int, session_id: 
         *header,
         ft.Row([name_field, submit_btn], vertical_alignment=ft.CrossAxisAlignment.START, wrap=True),
         list_box,
-    ]), padding=24, col={"xs": 12, "md": 6})
+    ]), padding=24)
 
 
-def _donut(correct_pct: int):
-    """Ring mit der Trefferquote in der Mitte."""
-    chart = fch.PieChart(
-        sections=[fch.PieChartSection(correct_pct, title="", color=ui.ACCENT, radius=22),
-                  fch.PieChartSection(100 - correct_pct, title="", color=ui.NEUTRAL_BG, radius=22)],
-        sections_space=2 if 0 < correct_pct < 100 else 0, center_space_radius=62, start_degree_offset=-90,
-        width=190, height=190,
-    )
-    center = ft.Column([ft.Text(f"{correct_pct}%", size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
-                        ft.Text(t("results.kpi_accuracy"), size=12, color=ui.TEXT_MUTED)],
-                       spacing=0, tight=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER)
-    return ft.Stack([chart, ft.Container(content=center, alignment=ft.Alignment.CENTER, width=190, height=190)],
-                    width=190, height=190)
+def _confusion_card(df: pd.DataFrame):
+    """Häufigste Verwechslung der Runde. Gibt es mehrere gleich häufige, werden bis zu 3 gezeigt."""
+    wrong = df[(df["is_correct"] == 0) & df["selected_species"].astype(bool)]
+    pairs = wrong.groupby(["correct_species", "selected_species"]).size()   # alphabetisch sortiert
+    if pairs.empty:
+        rows = [_empty(t("results.mixup_none"))]
+    else:
+        rows = [ft.Row([
+            ft.Text(t("results.mixup_item", heard=heard, answered=answered), size=18, weight=ft.FontWeight.W_600,
+                    color=ui.TEXT, expand=True),
+            ui.badge(f"{n}×"),
+        ], spacing=12) for (heard, answered), n in pairs[pairs == pairs.max()].head(3).items()]
+    return ui.card(ft.Column([ui.card_title(t("results.mixup_title")), *rows], spacing=16), padding=24)
 
 
-def _legend_row(color, label, value):
-    return ft.Row([ft.Container(width=10, height=10, bgcolor=color, border_radius=3),
-                   ft.Text(label, size=13, color=ui.TEXT_MUTED, expand=True),
-                   ft.Text(str(value), size=13, weight=ft.FontWeight.W_600, color=ui.TEXT)], spacing=8)
-
-
-def _overview(session_id: int, correct: int, wrong: int, gif_for_level=None, lives_mode: bool = False,
-              records=None, false_alarms: int | None = None):
+def _overview(df: pd.DataFrame, correct: int, wrong: int, gif_for_level, records=None, mix: bool = False):
+    """Nur das, was nicht schon in den Kacheln oben oder in den anderen Reitern steht."""
     total = correct + wrong
     if total == 0:
         return ui.card(ft.Column([ui.card_title(t("results.overview")), _empty(t("results.no_rounds"))]))
     correct_pct = round(correct / total * 100)
-    mix = false_alarms is not None
-    legend = [_legend_row(ui.ACCENT, t("results.kpi_correct_mix" if mix else "results.kpi_correct"), correct),
-              _legend_row(ui.NEUTRAL_BORDER, t("results.kpi_missed" if mix else "results.kpi_wrong"), wrong)]
-    if mix:
-        legend.append(_legend_row(ui.WRONG, t("results.kpi_false"), false_alarms))
-    rate_card = ui.card(ft.Column([
-        ui.card_title(t("results.overview"),
-                      t("results.mix_overview_text", correct=correct, missed=wrong, total=total, wrong=false_alarms)
-                      if mix else t("results.overview_text", correct=correct, wrong=wrong, total=total)),
-        ft.Row([_donut(correct_pct), ft.Column(legend, spacing=10, expand=True)], spacing=24,
-               vertical_alignment=ft.CrossAxisAlignment.CENTER),
-    ], spacing=16), padding=24, col={"xs": 12, "md": 7})
-    gif = gif_for_level(_level(correct_pct)) if gif_for_level else None
-    cards = [rate_card, _feedback_card(correct_pct, gif, total if lives_mode else None, col={"xs": 12, "md": 5}),
-             _species_list(session_id, col={"xs": 12, "md": 6 if records else 12})]
+    # Modus "mix": dort wird erkannt oder übersehen, Verwechslungen von Art zu Art gibt es nicht
+    left = [] if mix else [_confusion_card(df)]
     if records:
-        cards.append(records())
+        left.append(records())
+    cards = [_feedback_card(correct_pct, gif_for_level(_level(correct_pct)), col={"xs": 12, "md": 5 if left else 12})]
+    if left:
+        cards.insert(0, ft.Column(left, spacing=16, col={"xs": 12, "md": 7},
+                                  horizontal_alignment=ft.CrossAxisAlignment.STRETCH))
     return ft.ResponsiveRow(cards, spacing=16, run_spacing=16)
 
 
@@ -166,12 +148,12 @@ def _accuracy_color(acc: float):
     return ui.ACCENT if acc >= 70 else (ui.SKIPPED_TEXT if acc >= 40 else ui.WRONG_TEXT)
 
 
-def _species_list(session_id: int, col=None):
+def _species_list(session_id: int):
     """Pro Art eine Zeile mit Balken (statt Säulendiagramm), schlechteste zuerst."""
     df = db.species_accuracy_for_session(session_id)
     head = ui.card_title(t("results.per_species"), t("results.per_species_sub"))
     if df.empty:
-        return ui.card(ft.Column([head, _empty()]), padding=24, col=col)
+        return ui.card(ft.Column([head, _empty()]), padding=24)
     rows = []
     for r in df.sort_values(["accuracy", "total_count"], ascending=[True, False]).itertuples():
         right = round(r.accuracy * r.total_count / 100)
@@ -185,7 +167,7 @@ def _species_list(session_id: int, col=None):
             ft.ProgressBar(value=r.accuracy / 100, color=_accuracy_color(r.accuracy), bgcolor=ui.NEUTRAL_BG,
                            border_radius=4, bar_height=6),
         ], spacing=6, tight=True))
-    return ui.card(ft.Column([head, ft.Column(rows, spacing=14)], spacing=18), padding=24, col=col)
+    return ui.card(ft.Column([head, ft.Column(rows, spacing=14)], spacing=18), padding=24)
 
 
 def _confusion_matrix(page: ft.Page, df: pd.DataFrame, session_species: list[str]):
@@ -377,9 +359,9 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     # Reiter in zwei Gruppen: "Diese Runde" (nur das gerade gespielte Quiz) und "Gesamt" (alle Runden)
     pages = [
         (t("results.nav_overview"), ft.Icons.DASHBOARD_OUTLINED,
-         lambda: _overview(state.session_id, correct, wrong, gif_for_level, lives_mode,
+         lambda: _overview(df, correct, wrong, gif_for_level,
                            records if lives_mode and mapping and correct + wrong > 0 else None,
-                           false_alarms)),
+                           mix=false_alarms is not None)),
         (t("results.nav_species"), ft.Icons.BAR_CHART, lambda: _species_list(state.session_id)),
         (t("results.nav_confusion"), ft.Icons.GRID_ON, in_card(lambda: _confusion_matrix(page, df, session_species))),
         (t("results.nav_top3"), ft.Icons.LEADERBOARD_OUTLINED, _top3),
@@ -443,7 +425,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
         s.save()
         await page.push_route("/game")
 
-    # --- Kopf: Titel, Etiketten, Aktionen ---
+    # --- Kopf: Aktionen (fest), Titel, Etiketten ---
     actions = [ui.primary_button(t("results.play_again"), ft.Icons.REPLAY, play_again)]
     if seed:
         actions.insert(0, ui.outlined_button(t("results.replay_seed_short"), ft.Icons.REPEAT_ONE, replay_seed,
@@ -454,14 +436,14 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
               ui.badge(t("results.species_count", n=len(mapping)), ft.Icons.FLUTTER_DASH)]
     if seed:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
-    header = ft.Row(
-        vertical_alignment=ft.CrossAxisAlignment.END,
-        controls=[
-            ft.Column([ft.Text(t("results.title"), size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
-                       ft.Text(t("results.subtitle"), size=14, color=ui.TEXT_MUTED),
-                       ft.Row(badges, spacing=8, wrap=True)], spacing=6, expand=True),
-            ft.Row(actions, spacing=10, tight=True),
-        ])
+    # feste Kopfzeile: bleibt beim Scrollen stehen
+    top_bar = ft.Container(
+        padding=ft.Padding.symmetric(horizontal=32, vertical=12),
+        content=ft.Row([ui.back_to_menu(page), ft.Row(actions, spacing=10, tight=True)],
+                       alignment=ft.MainAxisAlignment.SPACE_BETWEEN))
+    header = ft.Column([ft.Text(t("results.title"), size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
+                        ft.Text(t("results.subtitle"), size=14, color=ui.TEXT_MUTED),
+                        ft.Row(badges, spacing=8, wrap=True)], spacing=6)
 
     # --- Kennzahlen ---
     total = correct + wrong
@@ -483,15 +465,12 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     kpis = ft.ResponsiveRow(tiles, spacing=16, run_spacing=16)
 
     return ft.View(
-        route="/results", bgcolor=ui.BG, padding=0,
-        controls=[ft.Column(expand=True, scroll=ft.ScrollMode.AUTO, controls=[
-            ft.Container(padding=ft.Padding.symmetric(horizontal=32, vertical=20), alignment=ft.Alignment.TOP_CENTER,
-                         content=ft.Container(content=ft.Column(spacing=20, controls=[
-                             ft.Row([ui.back_to_menu(page)]),
-                             header,
-                             kpis,
-                             tabs,
-                             content,
-                         ]))),
-        ])],
+        route="/results", bgcolor=ui.BG, padding=0, spacing=0,
+        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+        controls=[
+            top_bar,
+            ft.Column(expand=True, scroll=ft.ScrollMode.AUTO, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                      controls=[ft.Container(padding=ft.Padding.only(left=32, right=32, top=8, bottom=20),
+                                             content=ft.Column(spacing=20, controls=[header, kpis, tabs, content]))]),
+        ],
     )

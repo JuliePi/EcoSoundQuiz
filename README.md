@@ -1,7 +1,7 @@
 # Sound-BirdQuiz 🐦
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![Flet](https://img.shields.io/badge/UI-Flet%201.1.2-purple)
 ![Recordings](https://img.shields.io/badge/recordings-xeno--canto-green)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
@@ -23,11 +23,70 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 
 ---
 
-**Contents:** [Installation on Windows](#installation-on-windows) · [Installation on Linux / Ubuntu](#installation-on-linux--ubuntu) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [Requirements](#requirements) · [License](#license)
+**Contents:** [Download and start](#download-and-start) · [xeno-canto API key](#last-step-xeno-canto-api-key) · [Alternative: run it with Python](#alternative-run-it-with-python) · [Using the quiz](#using-the-quiz) · [Troubleshooting](#troubleshooting) · [Requirements](#requirements) · [License](#license)
 
 ---
 
-## Installation on Windows
+## Download and start
+
+The easiest way: download the ready-made program. You don't need Python or any other setup.
+
+Open the **[latest release](https://github.com/JuliePi/SoundBirdQuiz/releases/latest)** and, under **Assets**,
+click the file for your system (`<version>` stands for the version number):
+
+| Your system | File |
+|---|---|
+| **Windows 10/11** | `Sound-BirdQuiz-<version>-Windows.exe` |
+| **Mac with Apple chip** (M1 or newer) | `Sound-BirdQuiz-<version>-macOS-AppleChip.zip` |
+| **Mac with Intel chip** | `Sound-BirdQuiz-<version>-macOS-Intel.zip` |
+| **Ubuntu 24.04 or newer**, Linux Mint 22, Debian 13 | `Sound-BirdQuiz-<version>-Linux-Ubuntu24.tar.gz` |
+| **Ubuntu 22.04**, Linux Mint 21 | `Sound-BirdQuiz-<version>-Linux-Ubuntu22.tar.gz` |
+
+The files are large because everything the quiz needs is included, and the first start takes a little longer.
+The program is not signed, so Windows and macOS show a warning the first time.
+
+### Windows
+
+1. Double-click the downloaded `.exe`.
+2. If “Windows protected your PC” appears: click **More info** → **Run anyway**.
+
+### macOS
+
+1. Double-click the downloaded `.zip` to unpack it, and move `SoundBirdQuiz.app` to your Applications folder.
+2. Open it. If macOS blocks it: **System Settings** → **Privacy & Security** → scroll down → **Open Anyway**.
+
+### Linux
+
+1. Install the system packages for sound and the program window (asks for your password):
+   ```bash
+   sudo apt update
+   sudo apt install libmpv2 libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-good libsecret-1-0
+   ```
+   On Ubuntu 22.04 / Mint 21, write `libmpv1` instead of `libmpv2`.
+2. Open a terminal in the download folder, then unpack and start the quiz:
+   ```bash
+   tar -xzf Sound-BirdQuiz-*-Linux-*.tar.gz
+   ./SoundBirdQuiz
+   ```
+
+### Last step: xeno-canto API key
+
+The recordings come from [xeno-canto.org](https://xeno-canto.org). To load them, the quiz needs a free personal key:
+
+1. Register for free at <https://xeno-canto.org> and log in.
+2. Click your name / **Account** at the top. Your **API key** is shown there. Copy it.
+3. In the quiz: **gear icon** at the bottom left → **Xeno-Canto** → paste the key → **Save**.
+
+That’s it: pick **Quiz with 10 random species** and have fun!
+
+---
+
+## Alternative: run it with Python
+
+Instead of the ready-made program, you can run the quiz from its source code, for example if you want to change
+something, add your own pictures, or there is no file for your system.
+
+### Windows with Python
 
 1. **Download the quiz:** click the green **Code** button at the top of this page → **Download ZIP**.
    Right-click the downloaded file → **Extract all**, and put the folder somewhere easy to find, e.g. `C:\Sound-BirdQuiz`
@@ -41,9 +100,9 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 4. **Start the quiz:** double-click **`Vogelquiz_starten.bat`**.
    Tip: right-click it → **Send to** → **Desktop (create shortcut)**, so you can start it from your desktop next time.
    On the very first start the quiz downloads its program window once (about 100 MB), so it takes a little longer.
-5. **Get your free xeno-canto key** (needed for the recordings), see [below](#last-step-xeno-canto-api-key).
+5. **Get your free xeno-canto key** (needed for the recordings), see [above](#last-step-xeno-canto-api-key).
 
-## Installation on Linux / Ubuntu
+### Linux / Ubuntu with Python
 
 1. **Download the quiz:** click the green **Code** button at the top of this page → **Download ZIP**.
    Unzip it into your home folder, e.g. `~/Sound-BirdQuiz` (not onto a USB stick).
@@ -58,17 +117,28 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
    You only need to do this once.
 5. **Start the quiz:** type `bash starten.sh`.
    On the very first start the quiz downloads its program window once (about 100 MB), so it takes a little longer.
-6. **Get your free xeno-canto key** (needed for the recordings), see below.
+6. **Get your free xeno-canto key** (needed for the recordings), see [above](#last-step-xeno-canto-api-key).
 
-### Last step: xeno-canto API key
+### Setting it up by hand
 
-The recordings come from [xeno-canto.org](https://xeno-canto.org). To load them, the quiz needs a free personal key:
+On a Mac, or if the setup scripts don’t work for you, install everything manually from inside the quiz folder.
 
-1. Register for free at <https://xeno-canto.org> and log in.
-2. Click your name / **Account** at the top. Your **API key** is shown there. Copy it.
-3. In the quiz: **gear icon** at the bottom left → **Xeno-Canto** → paste the key → **Save**.
+Windows (open a command prompt in the folder by typing `cmd` into the Explorer address bar):
+```bat
+py -m venv .venv
+.venv\Scripts\activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python main.py
+```
 
-That’s it: pick **Quiz with 10 random species** and have fun!
+Linux and macOS:
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
 
 ---
 
@@ -90,7 +160,19 @@ That’s it: pick **Quiz with 10 random species** and have fun!
 
 ## Troubleshooting
 
-### Windows
+### Downloaded program
+
+| Problem | Solution |
+|---|---|
+| Windows: “Windows protected your PC” | The program is not signed. Click **More info** → **Run anyway**. |
+| macOS: the app “cannot be opened” or is blocked | **System Settings** → **Privacy & Security** → **Open Anyway**. Also check that you downloaded the right file for your chip (Apple menu → About This Mac). |
+| Linux: `error while loading shared libraries: libmpv.so…` | The system packages are missing (see [Linux](#linux)), or you have the file for the other Ubuntu version. |
+| Linux: `Permission denied` | Run `chmod +x SoundBirdQuiz` once. |
+| Your virus scanner blocks the program | Allow it in the scanner, or [run the quiz with Python](#alternative-run-it-with-python) instead. |
+
+The tips on sound, recordings and bird pictures in the tables below apply to the downloaded program too.
+
+### Windows with Python (problems)
 
 | Problem | Solution |
 |---|---|
@@ -105,7 +187,7 @@ That’s it: pick **Quiz with 10 random species** and have fun!
 | Many errors while loading bird pictures | Wikipedia slows down too many requests. Wait a moment; pictures that have loaded are kept. |
 | The folder is in OneDrive and things are slow or fail | Move the folder, e.g. to `C:\Sound-BirdQuiz`. |
 
-### Linux
+### Linux with Python (problems)
 
 | Problem | Solution |
 |---|---|
@@ -122,47 +204,33 @@ That’s it: pick **Quiz with 10 random species** and have fun!
 ### Starting fresh
 
 Your results, settings and API key are stored in the `data/user/` folder, downloaded pictures and recordings in `cache/`.
-Delete `cache/` to free space, or both folders to reset the quiz completely.
+Delete `cache/` to free space, or both folders to reset the quiz completely. You find them here:
 
-### Setting it up by hand
-
-If the setup scripts don’t work for you, you can install everything manually from inside the quiz folder.
-
-Windows (open a command prompt in the folder by typing `cmd` into the Explorer address bar):
-```bat
-py -m venv .venv
-.venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python main.py
-```
-
-Linux:
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python main.py
-```
+| | Folder |
+|---|---|
+| Downloaded program, Windows | `%LOCALAPPDATA%\SoundBirdQuiz` (type it into the Explorer address bar) |
+| Downloaded program, macOS and Linux | `SoundBirdQuiz` in your home folder |
+| Run with Python | the quiz folder itself |
 
 ### Requirements
 
 | | |
 |---|---|
-| **Windows 10/11** or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
-| **Python 3.12** | 3.10 to 3.14 work too |
-| **Internet** | for the setup and for the recordings |
+| **Windows 10/11**, **macOS** or **Linux** | Linux tested on Ubuntu 24.04 (22.04, Debian 12 and Mint work too) |
+| **Internet** | for the download and for the recordings |
+| **Python 3.12** | only if you run the quiz with Python; 3.10 to 3.14 work too |
 | **xeno-canto API key** | free, see [above](#last-step-xeno-canto-api-key) |
 
-All Python packages are listed in `requirements.txt` and are installed automatically during setup:
+If you run the quiz with Python: all packages are listed in `requirements.txt` and are installed automatically during setup:
 `flet 1.1.2`, `flet-desktop`, `flet-audio`, `flet-charts` (interface, sound, charts),
 `pandas`, `numpy`, `matplotlib`, `seaborn` (analysis), `requests`, `aiohttp`, `beautifulsoup4` (internet).
 
 | Files | Used for |
 |---|---|
-| `Einrichten.bat`, `Vogelquiz_starten.bat`, `build_exe.bat` | Windows |
-| `einrichten.sh`, `starten.sh` | Linux |
+| `Einrichten.bat`, `Vogelquiz_starten.bat` | running it with Python on Windows |
+| `einrichten.sh`, `starten.sh` | running it with Python on Linux |
 | `main.py`, `vogelquiz/`, `data/`, `assets/` | the quiz itself (the same on every system) |
+| `.github/workflows/release.yml`, `tools/` | builds the program files for each release |
 
 ---
 

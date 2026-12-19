@@ -1,6 +1,5 @@
 # Python-Umgebungen (werden auf jedem Rechner neu angelegt)
 .venv/
-.venv-build/
 __pycache__/
 *.pyc
 
@@ -10,7 +9,7 @@ data/user/
 # Zwischenspeicher fuer Bilder und Aufnahmen
 cache/
 
-# Ergebnisse von build_exe.bat
+# Ergebnisse von flet pack
 build/
 dist/
 *.spec

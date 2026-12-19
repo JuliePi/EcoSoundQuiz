@@ -9,10 +9,9 @@ Vogelquiz/
 ├── README.md
 │
 ├── assets/                    ← alles, was die Oberfläche direkt anzeigt
-│   ├── images/
-│   │   └── menu/              ← HIER deine Startmenü-Bilder rein (puffin.jpg, vogel3.jpg …)
-│   │   └── results/level_1 … level_5/  ← GIFs für die Ergebnisseite (z.B. gull.gif, flamingos.gif)
-│   └── sounds/                ← Platz für eigene Sounds (z.B. richtig/falsch-Effekte)
+│   └── images/
+│       ├── menu/              ← HIER deine Startmenü-Bilder rein (puffin.jpg, vogel3.jpg …)
+│       └── results/level_1 … level_5/  ← GIFs für die Ergebnisseite (z.B. gull.gif, flamingos.gif)
 │
 ├── data/
 │   ├── Europ_Species_4.csv    ← HIER deine Artenliste rein (Spalten: Deutsch, Wissenschaftlich, Englisch,
@@ -86,8 +85,10 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   Ein fremder Seed (z.B. von Freunden) funktioniert auch, solange Artenliste und Einstellungen gleich sind.
 - **Neues Design (Stil wie shadcn/ui):** ruhigere, fast neutrale Grautöne, Karten mit dünnem Rand (`ui.card`,
   `ui.badge`, `ui.stat_tile` in `ui.py`). Die **Ergebnisseite** hat jetzt einen Kopf mit Etiketten (Modus, Artenzahl,
-  Seed), vier Kennzahl-Kacheln, Reiter als „Segmented Control“ statt der Seitenleiste, ein Ring-Diagramm mit der
-  Trefferquote in der Mitte und pro Art einen Balken (schwierigste zuerst) statt des Säulendiagramms.
+  Seed), vier Kennzahl-Kacheln, Reiter als „Segmented Control“ statt der Seitenleiste, pro Art einen
+  Balken (schwierigste zuerst) statt des Säulendiagramms. Die Übersicht zeigt nur, was nicht schon in den Kacheln
+  steht: die häufigste Verwechslung der Runde, die Level-Rückmeldung und (3 Leben) die Rekordliste.
+- **Feste Kopfzeile:** Im Quiz, auf der Ergebnisseite und in den Grundeinstellungen scrollt nur der Inhalt darunter.
 - **Pfeiltasten entfernt:** Im Quiz gibt es keine Auswahl per Pfeiltaste mehr. Die Knöpfe oben im Quiz
   (`ui.flat_button`) können keinen Tastatur-Fokus bekommen, damit Enter nicht versehentlich „Zurück zum Menü“
   oder „Beenden“ auslöst.
@@ -227,21 +228,28 @@ oder hörbare Aufnahmen bleiben, wie sie sind. Bei Fledermäusen am besten das S
 Für neue Fledermaus- oder Heuschreckenlisten den Soundtyp auf `"All"` setzen, weil es dort
 kein „Song“/„Call“ wie bei Vögeln gibt (sondern z.B. „echolocation“ oder „calling song“).
 
-## Als .exe für andere Windows-Laptops
+## Programmdateien für Windows, macOS und Linux (Release)
 
-1. `Europ_Species_4.csv` liegt in `data\`, Menübilder in `assets\images\menu\`, optional ein Icon als `assets\icon.ico`.
-2. `build_exe.bat` doppelklicken. Das legt eine eigene Build-Umgebung `.venv-build` an, installiert alles und ruft `flet pack` auf.
-3. Ergebnis: `dist\SoundBirdQuiz.exe`. Diese eine Datei kann auf jeden Windows-10/11-Laptop kopiert werden, dort ist kein Python nötig.
+Die fertigen Programme baut GitHub automatisch (`.github/workflows/release.yml`), lokal muss nichts gebaut werden:
 
-In der .exe werden Ergebnisse, Einstellungen, API-Key und Bild-Cache unter
-`C:\Users\<Name>\AppData\Local\SoundBirdQuiz\` gespeichert (der Programmordner einer .exe ist nur temporär).
+1. Änderungen committen und pushen.
+2. Auf GitHub: **Releases** → **Draft a new release** → neuen Tag eintragen (z.B. `v3.13`) → **Publish release**.
+3. Der Workflow baut die Dateien für alle Systeme und hängt sie an das Release an. Den Fortschritt zeigt der Reiter **Actions**.
+
+Ausprobieren ohne Release: **Actions** → „Programmdateien bauen“ → **Run workflow**. Die Dateien liegen dann unten
+auf der Seite des Laufs unter „Artifacts“.
+
+Optional ein Icon ablegen: `assets/icon.ico` (Windows), `assets/icon.icns` (macOS), `assets/icon.png` (Linux).
+`tools/fix_flet_pack.py` behebt beim Bauen einen Fehler in flet-cli 1.1.2 und wird vom Workflow gebraucht.
+
+Ergebnisse, Einstellungen, API-Key und Cache der fertigen Programme liegen unter Windows in
+`C:\Users\<Name>\AppData\Local\SoundBirdQuiz\`, unter macOS und Linux in `~/SoundBirdQuiz/`.
 Jede Person trägt beim ersten Start ihren eigenen Xeno-Canto API-Key über das Zahnrad ein.
 
 Hinweise:
-- Die .exe ist groß (ca. 150–250 MB), weil Python, pandas, matplotlib und der Flet-Client enthalten sind. Der erste Start dauert ein paar Sekunden.
-- Windows zeigt bei unsignierten Programmen „Der Computer wurde durch Windows geschützt“: auf „Weitere Informationen“ → „Trotzdem ausführen“ klicken.
-- Meckert ein Virenscanner, statt einer Einzeldatei einen Ordner bauen: in `build_exe.bat` hinter `-y` noch `--onedir` ergänzen und dann den ganzen Ordner `dist\SoundBirdQuiz\` weitergeben.
-- Offizielle Alternative mit Installer-Ordner: `flet build windows` (braucht Visual Studio 2022 mit „Desktopentwicklung mit C++“; Einstellungen stehen in `pyproject.toml`).
+- Die Programme sind nicht signiert, deshalb warnen Windows und macOS beim ersten Start (siehe README).
+- Meckert ein Virenscanner, hilft oft ein Ordner statt einer Einzeldatei: bei `flet pack` im Workflow `--onedir` ergänzen
+  (dann muss auch der Schritt „Ergebnis verpacken“ angepasst werden).
 
 ## Sprache
 

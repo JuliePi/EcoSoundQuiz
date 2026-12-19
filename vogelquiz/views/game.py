@@ -3,7 +3,6 @@
 Audio läuft jetzt über flet-audio statt VLC: keine VLC-Installation mehr nötig.
 """
 import asyncio
-import random
 
 import flet as ft
 import flet_audio as fa
@@ -69,7 +68,6 @@ class GameView:
         self.lives = MAX_LIVES
         self.game_over = False
         self.correct_species = None
-        self.current_audio = None
         self.audio: fa.Audio | None = None
         self.prefetch_task: asyncio.Task | None = None
         self._tasks: set[asyncio.Task] = set()
@@ -143,13 +141,12 @@ class GameView:
             ],
         )
 
-        main = ft.Column(
+        body = ft.Column(
             spacing=12,
             expand=True,
             horizontal_alignment=ft.CrossAxisAlignment.CENTER,
             scroll=ft.ScrollMode.AUTO,
             controls=[
-                top_bar,
                 ui.title(t("game.mix_question") if self.mix_mode else t("game.question"),
                          ft.TextThemeStyle.HEADLINE_LARGE),
                 self.mix_hint,
@@ -172,6 +169,9 @@ class GameView:
                         color=ui.TEXT_MUTED),
             ],
         )
+        # Die Kopfzeile steht außerhalb des scrollenden Teils und bleibt auch in kleinen Fenstern sichtbar
+        main = ft.Column(spacing=12, expand=True, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                         controls=[top_bar, body])
 
         self.splash = ft.Container(
             expand=True,
@@ -377,7 +377,6 @@ class GameView:
         # Komplett geladene Datei bevorzugen, sonst (Download gescheitert) wie früher streamen
         self.audio_sources = [(r.get("audio_bytes") or r["audio_url"], off)
                               for r, off in zip(parts, recording["offsets"])]
-        self.current_audio = self.audio_sources[0][0]
         if "mix" in recording:
             await self._start_mix_round(recording["mix"])
             return
