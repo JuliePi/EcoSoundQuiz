@@ -6,17 +6,23 @@ Die alte API v2 gibt es nicht mehr. API v3 braucht einen kostenlosen API-Key
 Audios werden VOR dem Abspielen komplett heruntergeladen (download_audio). Beim
 direkten Streamen der URL hat der Windows-Player manchmal nach ~1 Sekunde
 aufgehört, wenn der xeno-canto-Server zu langsam nachgeliefert hat.
+
+Fledermäuse und Heuschrecken liegen bei Xeno-Canto in eigenen Gruppen (grp:bats,
+grp:grasshoppers). Fledermausrufe sind Ultraschall: solche WAV-Aufnahmen werden
+10-fach verlangsamt abgespielt (Zeitdehnung), damit man sie hören kann.
 """
 import hashlib
 import random
+import struct
 
 import aiohttp
 
 from .config import AUDIO_CACHE, get_xc_api_key
 from .i18n import t
+from .species import species_group
 
 XC_API = "https://xeno-canto.org/api/3/recordings"
-HEADERS = {"User-Agent": "SoundBirdQuiz/3.12 (private Python bird sound quiz)"}
+HEADERS = {"User-Agent": "SoundBirdQuiz/3.13 (private Python bird sound quiz)"}
 
 MAX_AUDIO_BYTES = 40 * 1024 * 1024   # größere Dateien (lange WAVs) werden weiter gestreamt
 MAX_CACHED_AUDIOS = 300              # ältere Aufnahmen fliegen aus dem Cache
@@ -44,6 +50,9 @@ async def _fetch_recordings(scientific: str, sound_type: str, sex: str, stage: s
         raise XenoCantoError(t("xc.no_key"))
 
     parts = [f'sp:"{scientific.replace("+", " ").strip()}"']
+    group = species_group(scientific)
+    if group != "birds":
+        parts.append(f'grp:"{group}"')
     if sound_type:
         parts.append(f'type:"{sound_type.lower()}"')
     if sex:
@@ -117,14 +126,50 @@ def _pick_length(recordings: list, max_seconds: int) -> list:
     return [r for _, r in sorted(timed, key=lambda x: x[0])[:3]] or recordings
 
 
+async def _fetch_by_id(rec_id: str) -> dict | None:
+    """Eine bestimmte Aufnahme über ihre Katalognummer holen (für Seeds, falls nicht schon im Cache)."""
+    api_key = get_xc_api_key()
+    if not api_key or not rec_id:
+        return None
+    timeout = aiohttp.ClientTimeout(total=20)
+    async with aiohttp.ClientSession(headers=HEADERS, timeout=timeout) as session:
+        async with session.get(XC_API, params={"query": f"nr:{rec_id}", "key": api_key}) as resp:
+            data = await resp.json(content_type=None)
+    for rec in data.get("recordings", []) if isinstance(data, dict) else []:
+        if str(rec.get("id")) == str(rec_id):
+            return rec
+    return None
+
+
 async def get_random_recording(scientific: str, sound_type="", sex="", stage="", min_quality="",
-                               max_seconds=0) -> dict | None:
+                               max_seconds=0, rng: random.Random | None = None,
+                               rec_id: str | None = None) -> dict | None:
+    """Eine Aufnahme dieser Art.
+
+    rng: Zufallsgenerator (bei einem Seed immer gleich, damit dieselbe Aufnahme kommt).
+    rec_id: genau diese Aufnahme nehmen (gespeicherter Seed). Gibt es sie nicht mehr, wird gelost.
+    """
     recordings = await _fetch_recordings(scientific, sound_type, sex, stage)
     if not recordings:
         return None
-    # Erst Qualität, dann Länge – beides mit Rückfall, damit immer eine Aufnahme kommt
-    rec = random.choice(_pick_length(_pick_quality(recordings, min_quality), max_seconds))
+    rec = None
+    if rec_id:
+        rec = next((r for r in recordings if str(r.get("id")) == str(rec_id)), None)
+        if rec is None:
+            try:
+                rec = await _fetch_by_id(rec_id)
+            except Exception:
+                rec = None
+    if rec is None:
+        # Erst Qualität, dann Länge – beides mit Rückfall, damit immer eine Aufnahme kommt.
+        # Nach Katalognummer sortiert, damit ein Seed unabhängig von der Reihenfolge der API ist.
+        candidates = sorted(_pick_length(_pick_quality(recordings, min_quality), max_seconds),
+                            key=lambda r: int(r["id"]) if str(r.get("id", "")).isdigit() else 0)
+        rec = (rng or random).choice(candidates)
+    return _build_recording(rec, scientific)
 
+
+def _build_recording(rec: dict, scientific: str) -> dict:
     # Herkunft, Datum und Qualität stehen mit im ©-Tooltip (Land/Ort kommen von Xeno-Canto auf Englisch)
     info = []
     place = ", ".join(p for p in (rec.get("cnt"), rec.get("loc")) if p)
@@ -147,6 +192,7 @@ async def get_random_recording(scientific: str, sound_type="", sex="", stage="",
         "sonogram_url": _https((rec.get("sono") or {}).get("med")),
         "sonogram_large_url": _https((rec.get("sono") or {}).get("large") or (rec.get("sono") or {}).get("med")),
         "correct_species": scientific,
+        "time_expand": species_group(scientific) == "bats",
         "copyright_info": "\n".join(info) or t("game.no_info"),
     }
 
@@ -160,14 +206,44 @@ def _prune_audio_cache() -> None:
             pass
 
 
-async def download_audio(url: str | None, rec_id: str) -> bytes | None:
+ULTRASOUND_RATE = 96_000      # ab dieser Abtastrate gilt eine Aufnahme als Ultraschall-Aufnahme
+TIME_EXPANSION = 10           # so viel langsamer (und tiefer) werden Ultraschall-Aufnahmen abgespielt
+
+
+def time_expand_wav(data: bytes, factor: int = TIME_EXPANSION) -> bytes:
+    """Ultraschall-WAV hörbar machen: Abtastrate im Header durch factor teilen.
+
+    Die Tondaten bleiben gleich, die Aufnahme läuft nur factor-mal langsamer und
+    entsprechend tiefer (wie ein Zeitdehnungs-Detektor). Keine WAV-Datei oder schon
+    hörbare Abtastrate (z.B. bereits gedehnte Aufnahmen): Daten bleiben unverändert.
+    """
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data
+    pos = 12
+    while pos + 8 <= len(data):
+        chunk_id = data[pos:pos + 4]
+        size = struct.unpack_from("<I", data, pos + 4)[0]
+        if chunk_id == b"fmt " and size >= 16:
+            rate, byte_rate = struct.unpack_from("<II", data, pos + 12)
+            if rate < ULTRASOUND_RATE:
+                return data
+            out = bytearray(data)
+            struct.pack_into("<II", out, pos + 12, rate // factor, byte_rate // factor)
+            return bytes(out)
+        pos += 8 + size + (size & 1)
+    return data
+
+
+async def download_audio(url: str | None, rec_id: str, time_expand: bool = False) -> bytes | None:
     """Lädt die komplette Aufnahme (oder nimmt sie aus dem Cache).
 
+    time_expand=True (Fledermäuse): Ultraschall-WAVs werden verlangsamt, siehe time_expand_wav.
     Gibt None zurück, wenn das nicht klappt. Dann wird wie früher die URL gestreamt.
     """
     if not url:
         return None
-    path = AUDIO_CACHE / f"{rec_id or hashlib.md5(url.encode()).hexdigest()}.audio"
+    name = rec_id or hashlib.md5(url.encode()).hexdigest()
+    path = AUDIO_CACHE / f"{name}{'_te' if time_expand else ''}.audio"
     if path.exists():
         return path.read_bytes()
 
@@ -194,6 +270,9 @@ async def download_audio(url: str | None, rec_id: str) -> bytes | None:
         # z.B. eine HTML-Seite der Bot-Schutz-Abfrage statt einer Audiodatei
         print(f"[WARN] Audio {rec_id}: keine Audiodatei erhalten")
         return None
+
+    if time_expand:
+        data = time_expand_wav(data)
 
     tmp = path.with_suffix(".part")
     tmp.write_bytes(data)

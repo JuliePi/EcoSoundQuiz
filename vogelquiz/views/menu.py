@@ -4,7 +4,7 @@ import flet as ft
 from .. import ui
 from ..config import MENU_IMAGES_DIR
 from ..i18n import t
-from ..species import species_df
+from ..species import bird_species_df
 from ..state import QuizSettings
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -23,9 +23,10 @@ def build_menu(page: ft.Page) -> ft.View:
     about = ui.info_dialog(page, t("menu.about_title"), t("menu.about_text"))
 
     async def random_quiz(e):
-        n = min(10, len(species_df))
+        birds = bird_species_df()   # Zufallsquiz nur mit Vögeln, ohne Fledermäuse/Heuschrecken
+        n = min(10, len(birds))
         settings = QuizSettings(
-            species_list=", ".join(species_df.sample(n=n)["Deutsch"].tolist()),
+            species_list=", ".join(birds.sample(n=n)["Deutsch"].tolist()),
             show_images=True,
             show_spectrogram=True,
         )
@@ -82,7 +83,10 @@ def build_menu(page: ft.Page) -> ft.View:
             expand=True, spacing=0,
             controls=[
                 ft.Row(expand=True, spacing=0, controls=[
-                    ft.Container(expand=True, image=ft.DecorationImage(src=src, fit=ft.BoxFit.COVER))
+                    # cache_width: Bild wird verkleinert dekodiert -> weniger Speicher, bleibt im Bild-Cache
+                    ft.Container(expand=True, clip_behavior=ft.ClipBehavior.HARD_EDGE,
+                                 content=ft.Image(src=src, fit=ft.BoxFit.COVER, expand=True, width=float("inf"),
+                                                  height=float("inf"), cache_width=900, gapless_playback=True))
                     for src in tiles[r * 3:(r + 1) * 3]
                 ])
                 for r in range(3)
@@ -92,7 +96,10 @@ def build_menu(page: ft.Page) -> ft.View:
         background = ft.Container(expand=True, bgcolor=ui.BG_LIGHT)
 
     overlay = ft.Text("SOUND\nBIRD\nQUIZ", size=130, weight=ft.FontWeight.BOLD,
-                      text_align=ft.TextAlign.CENTER, color=ft.Colors.with_opacity(0.7, ft.Colors.WHITE))
+                      text_align=ft.TextAlign.CENTER,
+                      # auf Fotos weiß, ohne Bilder in der Schriftfarbe des Farbschemas
+                      color=ft.Colors.with_opacity(0.7, ft.Colors.WHITE) if images else
+                      ft.Colors.with_opacity(0.25, ui.TEXT))
 
     def resize_overlay(e):
         # Schrift wächst und schrumpft mit dem Bildbereich

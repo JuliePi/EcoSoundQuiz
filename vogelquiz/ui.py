@@ -4,25 +4,80 @@ Farben hier ändern -> ändert sich überall.
 """
 import flet as ft
 
+from .config import get_pref
 from .i18n import t
 
-BG = ft.Colors.BLUE_GREY_900
-BG_LIGHT = ft.Colors.BLUE_GREY_800
-ACCENT = "#3F8F5A"            # gedecktes Waldgrün: die EINZIGE Akzentfarbe
-TEXT = ft.Colors.WHITE
-TEXT_MUTED = ft.Colors.BLUE_GREY_200
+# Zwei Farbsets: dunkel (Standard) und hell. Umschalten in den Grundeinstellungen.
+# Die Seiten lesen die Farben immer als ui.BG, ui.TEXT ... und bekommen so das aktuelle Set.
+THEMES = {
+    # Ruhige, fast neutrale Grautöne mit einem Hauch Grün (Stil wie shadcn/ui): Flächen heben sich
+    # durch dünne Ränder ab statt durch kräftige Farben.
+    "dark": {
+        "BG": "#1D221F",                # neutrales Grau mit leichtem Grünstich
+        "BG_LIGHT": "#252B27",          # Karten
+        "BORDER": "#353D38",            # Rand von Karten
+        "ACCENT": "#3F8F5A",            # gedecktes Waldgrün: die EINZIGE Akzentfarbe
+        "TEXT": "#F2F6F3",
+        "TEXT_MUTED": "#A6B1AA",
+        # Neutrale Knöpfe (Antworten im Quiz, Menü): ruhig, Farbe kommt erst durch das Ergebnis
+        "NEUTRAL_BG": "#2B322E",
+        "NEUTRAL_HOVER": "#343C37",
+        "NEUTRAL_BORDER": "#4A554E",
+        "SELECTED_BG": "#2D4B38",       # angekreuzt (Modus "mehrere gleichzeitig")
+        "RIGHT_TEXT": ft.Colors.GREEN_300,   # für Text auf dem Hintergrund
+        "WRONG_TEXT": ft.Colors.RED_300,
+        "SKIPPED_TEXT": ft.Colors.AMBER_300,
+        "DANGER": ft.Colors.RED_300,
+        "DIVIDER": "#353D38",
+        "PLOT_BG": "#252B27",
+    },
+    "light": {
+        "BG": "#F7F8F7",
+        "BG_LIGHT": "#FFFFFF",
+        "BORDER": "#E2E6E3",
+        "ACCENT": "#357A4C",            # etwas dunkler, damit weiße Schrift auf hellem Grund gut lesbar bleibt
+        "TEXT": "#18201C",
+        "TEXT_MUTED": "#5F6B64",
+        "NEUTRAL_BG": "#F0F3F1",
+        "NEUTRAL_HOVER": "#E5EAE7",
+        "NEUTRAL_BORDER": "#CDD5D0",
+        "SELECTED_BG": "#D3EADB",
+        "RIGHT_TEXT": "#2E7D32",
+        "WRONG_TEXT": "#C62828",
+        "SKIPPED_TEXT": "#9A6200",
+        "DANGER": "#C62828",
+        "DIVIDER": "#E2E6E3",
+        "PLOT_BG": "white",
+    },
+}
+THEME_KEYS = tuple(THEMES)
 
-# Neutrale Knöpfe (Antworten im Quiz, Menü): ruhig, Farbe kommt erst durch das Ergebnis
-NEUTRAL_BG = "#37474F"
-NEUTRAL_BORDER = ft.Colors.BLUE_GREY_400
-# Ergebnisfarben: dunkel genug, dass weiße Schrift gut lesbar ist (Kontrast > 4.5:1)
+# Ergebnisfarben: in beiden Sets gleich, dunkel genug für weiße Schrift (Kontrast > 4.5:1)
 RIGHT = "#2E7D32"
 WRONG = "#C62828"
-RIGHT_TEXT = ft.Colors.GREEN_300   # für Text auf dunklem Hintergrund
-WRONG_TEXT = ft.Colors.RED_300
-SKIPPED_TEXT = ft.Colors.AMBER_300
-DANGER = ft.Colors.RED_300
-DIVIDER = ft.Colors.BLUE_GREY_600
+MISSED = "#8D6E1B"            # war zu hören, wurde aber nicht angekreuzt
+ON_COLOR = ft.Colors.WHITE    # Schrift auf RIGHT/WRONG/MISSED/ACCENT
+
+THEME = "dark"
+BG = BG_LIGHT = BORDER = ACCENT = TEXT = TEXT_MUTED = NEUTRAL_BG = NEUTRAL_HOVER = NEUTRAL_BORDER = SELECTED_BG = None
+RIGHT_TEXT = WRONG_TEXT = SKIPPED_TEXT = DANGER = DIVIDER = PLOT_BG = None
+
+
+def apply_theme(name: str | None = None) -> str:
+    """Farbset setzen (None = gespeicherte Grundeinstellung). Gibt den Namen zurück."""
+    global THEME
+    if name is None:
+        name = get_pref("theme", "dark")
+    THEME = name if name in THEMES else "dark"
+    globals().update(THEMES[THEME])
+    return THEME
+
+
+def theme_mode() -> ft.ThemeMode:
+    return ft.ThemeMode.LIGHT if THEME == "light" else ft.ThemeMode.DARK
+
+
+apply_theme()
 
 TRANSPARENT_PIXEL = (
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADElEQVR42mP8/5+hHgAHggJ/PFC2GAAAAABJRU5ErkJggg=="
@@ -53,8 +108,8 @@ def primary_button(text, icon, on_click, **kwargs) -> ft.Button:
         icon=icon,
         style=ft.ButtonStyle(
             bgcolor={ft.ControlState.DEFAULT: ACCENT, ft.ControlState.DISABLED: ft.Colors.GREY_700},
-            color={ft.ControlState.DEFAULT: TEXT, ft.ControlState.DISABLED: ft.Colors.GREY_400},
-            icon_color={ft.ControlState.DEFAULT: TEXT, ft.ControlState.DISABLED: ft.Colors.GREY_400},
+            color={ft.ControlState.DEFAULT: ON_COLOR, ft.ControlState.DISABLED: ft.Colors.GREY_400},
+            icon_color={ft.ControlState.DEFAULT: ON_COLOR, ft.ControlState.DISABLED: ft.Colors.GREY_400},
         ),
         on_click=on_click,
         **kwargs,
@@ -67,15 +122,46 @@ def secondary_button(text, icon, on_click, **kwargs) -> ft.Button:
         content=text,
         icon=icon,
         style=ft.ButtonStyle(
-            bgcolor={ft.ControlState.DEFAULT: NEUTRAL_BG, ft.ControlState.HOVERED: ft.Colors.BLUE_GREY_700},
+            bgcolor={ft.ControlState.DEFAULT: NEUTRAL_BG, ft.ControlState.HOVERED: NEUTRAL_HOVER},
             color=TEXT,
             icon_color=TEXT,
             side=ft.BorderSide(1, NEUTRAL_BORDER),
             shape=ft.RoundedRectangleBorder(radius=10),
+            elevation=0,
+            text_style=ft.TextStyle(size=14, weight=ft.FontWeight.W_500),
         ),
         on_click=on_click,
         **kwargs,
     )
+
+
+def menu_style() -> ft.MenuStyle:
+    return ft.MenuStyle(bgcolor=NEUTRAL_BG, side=ft.BorderSide(1, NEUTRAL_BORDER),
+                        shape=ft.RoundedRectangleBorder(radius=10), elevation=0)
+
+
+def menu_label(text, icon):
+    """Text + Icon im gleichen Stil für Menü-Knöpfe."""
+    return (ft.Text(text, size=14, weight=ft.FontWeight.W_500, color=TEXT), ft.Icon(icon, size=18, color=TEXT))
+
+
+def menu_button(text, icon, on_click) -> ft.MenuBar:
+    """Knopf, der genauso aussieht wie ein Ausklapp-Menü ("Liste auswählen"): gleiches Bauteil, kein Schatten."""
+    label, leading = menu_label(text, icon)
+    return ft.MenuBar(style=menu_style(), controls=[
+        ft.MenuItemButton(content=label, leading=leading, on_click=on_click)])
+
+
+def flat_button(text, icon, on_click, tooltip=None) -> ft.Container:
+    """Sieht aus wie ein Umriss-Knopf, kann aber keinen Tastatur-Fokus bekommen.
+
+    Im Quiz wichtig: sonst springt Flutter mit den Pfeiltasten auf diese Knöpfe und Enter löst sie aus.
+    """
+    return ft.Container(
+        content=ft.Row([ft.Icon(icon, size=18, color=TEXT), ft.Text(text, size=14, color=TEXT)],
+                       spacing=8, tight=True),
+        padding=ft.Padding.symmetric(horizontal=16, vertical=7), border_radius=999,
+        border=ft.Border.all(1, NEUTRAL_BORDER), on_click=on_click, tooltip=tooltip, ink=False)
 
 
 def danger_button(text, icon, on_click, **kwargs) -> ft.OutlinedButton:
@@ -115,3 +201,41 @@ def info_dialog(page: ft.Page, heading: str, content) -> ft.AlertDialog:
 
 def snack(page: ft.Page, text: str) -> None:
     page.show_dialog(ft.SnackBar(ft.Text(text)))
+
+
+# ------------------------------------------------------------ Karten & Kacheln
+def card(content, padding=20, **kwargs) -> ft.Container:
+    """Karte im shadcn-Stil: leicht abgesetzte Fläche, dünner Rand, runde Ecken."""
+    return ft.Container(content=content, padding=padding, bgcolor=BG_LIGHT, border_radius=12,
+                        border=ft.Border.all(1, BORDER), **kwargs)
+
+
+def card_title(text, subtitle=None) -> ft.Column:
+    controls = [ft.Text(text, size=16, weight=ft.FontWeight.W_600, color=TEXT)]
+    if subtitle:
+        controls.append(ft.Text(subtitle, size=13, color=TEXT_MUTED))
+    return ft.Column(controls, spacing=2, tight=True)
+
+
+def badge(text, icon=None, color=None) -> ft.Container:
+    """Kleines Etikett mit Rand, z.B. für Spielmodus oder Seed."""
+    row = [ft.Text(text, size=12, weight=ft.FontWeight.W_500, color=color or TEXT)]
+    if icon:
+        row.insert(0, ft.Icon(icon, size=14, color=color or TEXT_MUTED))
+    return ft.Container(content=ft.Row(row, spacing=4, tight=True), border=ft.Border.all(1, BORDER),
+                        border_radius=999, padding=ft.Padding.symmetric(horizontal=10, vertical=3))
+
+
+def stat_tile(label, value, sub=None, icon=None, value_color=None, progress=None, col=None) -> ft.Container:
+    """Kennzahl-Kachel: kleine Überschrift, große Zahl, Zusatzzeile, optional Fortschrittsbalken."""
+    head = [ft.Text(label, size=13, weight=ft.FontWeight.W_500, color=TEXT_MUTED, expand=True)]
+    if icon:
+        head.append(ft.Icon(icon, size=16, color=TEXT_MUTED))
+    controls = [ft.Row(head), ft.Text(str(value), size=30, weight=ft.FontWeight.BOLD, color=value_color or TEXT)]
+    if progress is not None:
+        controls.append(ft.ProgressBar(value=max(0, min(1, progress)), color=value_color or ACCENT,
+                                       bgcolor=NEUTRAL_BG, border_radius=4, bar_height=6))
+    if sub:
+        controls.append(ft.Text(sub, size=12, color=TEXT_MUTED))
+    # feste Höhe, damit alle Kacheln einer Reihe gleich hoch sind
+    return card(ft.Column(controls, spacing=6, tight=True), padding=18, height=132, col=col or {"xs": 6, "md": 3})

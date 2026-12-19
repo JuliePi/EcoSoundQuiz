@@ -8,26 +8,21 @@ import random
 import flet as ft
 import flet_audio as fa
 
-from .. import db, ui
-from ..config import get_max_length, get_media_size, get_min_quality
+from .. import db, seeds, ui
+from ..config import get_max_length, get_media_size, get_min_quality, get_pref, set_pref
 from ..i18n import t
-from ..species import convert_species_list
+from ..species import convert_species_list, display_name
 from ..state import AppState, QuizSettings
 from ..wiki_images import cache_bird_image, cache_bird_images, is_cached, load_bird_image, load_image_metadata
 from ..xenocanto import XenoCantoError, download_audio, get_random_recording
 
-BTN_DEFAULT = ui.NEUTRAL_BG   # neutral, bis geantwortet wurde
-BTN_RIGHT = ui.RIGHT
-BTN_WRONG = ui.WRONG
 DIMMED = 0.45                  # nicht beteiligte Antworten nach dem Auflösen
 
 # Tastenkürzel: Flet meldet je nach System "1" oder "Numpad 1", " " oder "Space" usw.
 KEYS_REPEAT = {" ", "Space"}
 KEYS_NEXT = {"Enter", "Numpad Enter"}
-KEYS_PREV = {"Arrow Left", "Arrow Up", "ArrowLeft", "ArrowUp"}
-KEYS_FWD = {"Arrow Right", "Arrow Down", "ArrowRight", "ArrowDown"}
 # Taste für jede Antwort, in dieser Reihenfolge: 1–9, 0, dann A–Z (also bis zu 36 Arten).
-# Bei noch mehr Arten geht der Rest mit den Pfeiltasten + Enter.
+# Bei noch mehr Arten per Maus.
 ANSWER_KEYS = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 # Größe von Spektrogramm/Vogelbild, einstellbar unter "Neue Einstellungen"
@@ -35,6 +30,10 @@ MEDIA_SIZES = {"small": (480, 200), "medium": (720, 280), "large": (960, 380)}
 
 MAX_LIVES = 3              # Spielmodus "lives": so viele Fehler sind erlaubt
 GAME_OVER_DELAY = 2.5      # Sekunden, bis nach dem letzten Fehler die Ergebnisse kommen
+
+# Spielmodus "mix": mehrere Aufnahmen gleichzeitig
+MIX_MAX = 5                # höchstens so viele gleichzeitig (auch bei "zufällig")
+MIX_MAX_OFFSET = 3.0       # versetzter Start: jede Aufnahme beginnt 0–3 s später
 
 
 class GameView:
@@ -52,8 +51,21 @@ class GameView:
         self.correct_count = 0
         self.answered_count = 0
         self.round = 1
-        self.cursor: int | None = None    # per Pfeiltaste markierte Antwort
         self.lives_mode = self.settings.game_mode == "lives"
+        self.mix_mode = self.settings.game_mode == "mix"
+        self.mix_selected: set[str] = set()      # angekreuzte Arten der laufenden Runde
+        self.mix_present: list[str] = []         # Arten, die in dieser Runde wirklich zu hören sind
+        self.hit_count = self.present_count = self.false_count = 0
+        # Seed: aus ihm werden Arten und Aufnahmen jeder Runde ausgelost -> Runde wiederholbar
+        self.seed = seeds.clean(self.settings.seed) or seeds.new_seed()
+        self.seed_sig = seeds.signature(self.selected_species, self.settings, get_min_quality(), get_max_length())
+        self.load_index = 0                      # wie viele Runden schon ausgelost wurden
+        state.extra["seed"] = self.seed
+        self.audio_sources: list[tuple] = []     # [(Datei/URL, Startverzögerung in s), ...]
+        self.audios: list = []
+        self.audio_start_tasks: list[asyncio.Task] = []
+        self.audio_durations: dict[int, int] = {}
+        self.audio_positions: dict[int, int] = {}
         self.lives = MAX_LIVES
         self.game_over = False
         self.correct_species = None
@@ -66,8 +78,15 @@ class GameView:
 
     # ------------------------------------------------------------------ UI
     def _build_controls(self):
+        self.seed_label = ft.Row(tight=True, spacing=0, controls=[
+            ft.Text(t("game.seed", seed=self.seed), size=13, color=ui.TEXT_MUTED, selectable=True),
+            ft.Container(content=ft.Icon(ft.Icons.COPY, size=14, color=ui.TEXT_MUTED), padding=8,
+                         tooltip=t("game.seed_copy"), on_click=self._copy_seed)])
+        self.mix_hint = ft.Text("", size=14, color=ui.TEXT_MUTED, visible=self.mix_mode,
+                                text_align=ft.TextAlign.CENTER)
         self.round_label = ft.Text(t("game.round", n=self.round), theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT)
-        self.score_label = ft.Text(t("game.score", correct=0, total=0), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
+        self.score_label = ft.Text(t("game.mix_score", hits=0, total=0, wrong=0) if self.mix_mode else
+                                   t("game.score", correct=0, total=0), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
                                    color=ui.TEXT_MUTED)
         self.feedback_text = ft.Text("", theme_style=ft.TextThemeStyle.TITLE_MEDIUM)
         media_width, media_height = MEDIA_SIZES[get_media_size()]
@@ -91,11 +110,11 @@ class GameView:
             # Kleines Zeichen vor dem Namen = Taste auf der Tastatur (1–9, 0, A–Z)
             label = ft.Row(tight=True, spacing=8, controls=[ft.Text(display, size=16)])
             if index < len(ANSWER_KEYS):
-                label.controls.insert(0, ft.Text(ANSWER_KEYS[index], size=12, color=ui.TEXT_MUTED))
+                label.controls.insert(0, ft.Text(ANSWER_KEYS[index], size=12, opacity=0.6))   # Farbe wie der Knopf
             self.species_buttons.append(ft.Button(
                 content=label,
                 data=scientific,
-                bgcolor=BTN_DEFAULT,
+                bgcolor=ui.NEUTRAL_BG,
                 color=ui.TEXT,
                 height=48,
                 style=self._button_style(False),
@@ -112,12 +131,15 @@ class GameView:
         self.next_button = ui.primary_button(t("game.next"), ft.Icons.ARROW_FORWARD, self.next_round,
                                              width=200, disabled=True)
         self.skip_button = ui.primary_button(t("game.skip"), ft.Icons.SKIP_NEXT, self.skip_round, width=200)
+        self.confirm_button = ui.primary_button(t("game.mix_confirm"), ft.Icons.DONE_ALL, self.confirm_mix,
+                                                width=220, disabled=True, visible=self.mix_mode)
 
         top_bar = ft.Row(
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             controls=[
-                ui.back_to_menu(self.page),
-                ui.outlined_button(t("game.end"), ft.Icons.STOP, self.end_game),
+                ui.flat_button(t("back_to_menu"), ft.Icons.MENU, ui.nav(self.page, "/")),
+                self.seed_label,
+                ui.flat_button(t("game.end"), ft.Icons.FLAG_OUTLINED, self.end_game, tooltip=t("game.end_tooltip")),
             ],
         )
 
@@ -128,7 +150,9 @@ class GameView:
             scroll=ft.ScrollMode.AUTO,
             controls=[
                 top_bar,
-                ui.title(t("game.question"), ft.TextThemeStyle.HEADLINE_LARGE),
+                ui.title(t("game.mix_question") if self.mix_mode else t("game.question"),
+                         ft.TextThemeStyle.HEADLINE_LARGE),
+                self.mix_hint,
                 ft.Row(tight=True, spacing=8, controls=[
                     self.round_label,
                     ft.Text("·", theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT_MUTED),
@@ -138,13 +162,14 @@ class GameView:
                 ui.outlined_button(t("game.repeat"), ft.Icons.VOLUME_UP, self.repeat_audio),
                 ft.Row(tight=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER,
                        controls=[self.audio_bar, self.audio_time]),
-                self.media_box,
+                *([] if self.mix_mode else [self.media_box]),   # mehrere Spektrogramme gleichzeitig passen nicht
                 self.copyright_info,
                 self.buttons_row,
                 self.feedback_text,
                 ft.Row(spacing=20, alignment=ft.MainAxisAlignment.CENTER,
-                       controls=[self.skip_button, self.next_button]),
-                ft.Text(t("game.shortcuts"), size=12, color=ui.TEXT_MUTED),
+                       controls=[self.skip_button, self.confirm_button, self.next_button]),
+                ft.Text(t("game.mix_shortcuts") if self.mix_mode else t("game.shortcuts"), size=12,
+                        color=ui.TEXT_MUTED),
             ],
         )
 
@@ -187,13 +212,6 @@ class GameView:
                               shape=ft.RoundedRectangleBorder(radius=10),
                               padding=ft.Padding.symmetric(horizontal=18))
 
-    def _set_cursor(self, index: int | None):
-        if self.cursor is not None and self.cursor < len(self.species_buttons):
-            self.species_buttons[self.cursor].style = self._button_style(False)
-        self.cursor = index
-        if index is not None:
-            self.species_buttons[index].style = self._button_style(True)
-
     def _answers_open(self) -> bool:
         return bool(self.correct_species) and not self.answer_locked
 
@@ -204,19 +222,19 @@ class GameView:
         key = key.upper() if len(key) == 1 else key
         n = len(self.species_buttons)
 
+        if self.mix_mode and key in KEYS_NEXT:
+            if self._answers_open():
+                await self.confirm_mix()
+            elif not self.next_button.disabled:
+                await self.next_round()
+            return
         if len(key) == 1 and key in ANSWER_KEYS[:n]:
             if self._answers_open():
                 await self.check_answer(self.species_buttons[ANSWER_KEYS.index(key)].data)
         elif key in KEYS_REPEAT:
             await self.repeat_audio()
-        elif (key in KEYS_PREV or key in KEYS_FWD) and self._answers_open() and n:
-            step = -1 if key in KEYS_PREV else 1
-            self._set_cursor(0 if self.cursor is None else (self.cursor + step) % n)
-            self.page.update()
         elif key in KEYS_NEXT:
-            if self._answers_open() and self.cursor is not None:
-                await self.check_answer(self.species_buttons[self.cursor].data)
-            elif not self.next_button.disabled:
+            if not self.next_button.disabled:
                 await self.next_round()
 
     def _set_buttons_enabled(self, enabled: bool):
@@ -236,17 +254,88 @@ class GameView:
         if self.settings.show_images:
             # Bilder im Hintergrund laden, damit die Oberfläche nicht einfriert
             self._background(asyncio.to_thread(cache_bird_images, self.selected_species))
+        if self.mix_mode and not get_pref("hide_mix_hint", False):
+            # Hinweis vor dem Start; die erste Runde lädt schon im Hintergrund
+            self.prefetch_task = asyncio.create_task(self._load_recording())
+            self._show_mix_hint()
+            return
         await self.start_new_round()
 
-    async def _load_recording(self):
-        scientific = random.choice(self.selected_species)
+    def _show_mix_hint(self):
+        dont_show = ft.Checkbox(label=t("game.mix_hint_dont_show"), value=False)
+
+        async def go(e):
+            if dont_show.value:
+                set_pref("hide_mix_hint", True)
+            self.page.pop_dialog()
+            if self.state.current_game is self:
+                await self.start_new_round()
+
+        async def back(e):
+            self.page.pop_dialog()
+            await self.page.push_route("/settings")
+
+        self.page.show_dialog(ft.AlertDialog(
+            modal=True,
+            title=ft.Row([ft.Icon(ft.Icons.INFO_OUTLINE, color=ui.ACCENT), ft.Text(t("game.mix_hint_title"))],
+                         spacing=10),
+            content=ft.Container(width=520, content=ft.Column(
+                [ft.Text(t("game.mix_hint_text")), dont_show], tight=True, spacing=16)),
+            actions=[ft.TextButton(t("game.mix_hint_back"), on_click=back),
+                     ui.primary_button(t("game.mix_hint_start"), ft.Icons.PLAY_ARROW, go)],
+            actions_alignment=ft.MainAxisAlignment.END,
+        ))
+
+    async def _fetch_one(self, scientific: str, rng, rec_id=None):
         recording = await get_random_recording(scientific, self.settings.sound_type,
                                                self.settings.Geschlecht, self.settings.Lifestage,
-                                               min_quality=get_min_quality(), max_seconds=get_max_length())
+                                               min_quality=get_min_quality(), max_seconds=get_max_length(),
+                                               rng=rng, rec_id=rec_id)
         if recording:
             # Ganze Datei vorab laden: gestreamte Audios brachen sonst manchmal nach ~1 s ab
-            recording["audio_bytes"] = await download_audio(recording["audio_url"], recording.get("id", ""))
+            recording["audio_bytes"] = await download_audio(recording["audio_url"], recording.get("id", ""),
+                                                           time_expand=recording.get("time_expand", False))
         return recording
+
+    def _draw_species(self, rng) -> list[str]:
+        """Art(en) dieser Runde auslosen. Sortiert, damit die Reihenfolge der Eingabe egal ist."""
+        pool = sorted(self.selected_species)
+        if not self.mix_mode:
+            return [rng.choice(pool)]
+        top = min(MIX_MAX, len(pool))
+        k = rng.randint(1, top) if self.settings.mix_count == 0 else min(self.settings.mix_count, top)
+        return rng.sample(pool, k)
+
+    async def _load_recording(self):
+        """Nächste Runde laden: aus dem Seed werden Art(en) und Aufnahme(n) ausgelost.
+
+        Wurde dieser Seed mit denselben Einstellungen schon gespielt, kommen genau die
+        damaligen Aufnahmen (gespeichert in data/user/seeds.json).
+        """
+        index = self.load_index
+        self.load_index += 1
+        stored = seeds.stored_round(self.seed, self.seed_sig, index)
+        if stored:
+            picks = [(sci, rec_id) for sci, rec_id in stored]
+        else:
+            picks = [(sci, None) for sci in self._draw_species(seeds.round_rng(self.seed, index))]
+
+        results = await asyncio.gather(*(self._fetch_one(sci, seeds.round_rng(self.seed, f"{index}-{j}"), rec_id)
+                                         for j, (sci, rec_id) in enumerate(picks)))
+        recordings = [r for r in results if r]
+        if not recordings:
+            return None
+        offset_rng = seeds.round_rng(self.seed, f"{index}-offset")
+        offsets = [offset_rng.uniform(0, MIX_MAX_OFFSET) for _ in recordings]
+        if not (self.mix_mode and self.settings.mix_offset):
+            offsets = [0.0] * len(recordings)
+        else:
+            offsets = [o - min(offsets) for o in offsets]   # eine Aufnahme startet immer sofort
+        if not self.mix_mode:
+            recording = recordings[0]
+            recording.update(index=index, offsets=offsets)
+            return recording
+        return {"mix": recordings, "offsets": offsets, "index": index}
 
     async def start_new_round(self):
         self.answer_locked = True
@@ -254,6 +343,7 @@ class GameView:
         self._set_buttons_enabled(False)
         self.skip_button.disabled = True
         self.next_button.disabled = True
+        self.confirm_button.disabled = True
         self.page.update()
 
         try:
@@ -277,8 +367,20 @@ class GameView:
             self.page.update()
             return
 
+        # Für den Seed merken, welche Aufnahmen in dieser Runde laufen (exakte Wiederholung)
+        parts = recording["mix"] if "mix" in recording else [recording]
+        try:
+            seeds.remember_round(self.seed, self.seed_sig, recording["index"],
+                                 [[r["correct_species"], r["id"]] for r in parts], self.settings)
+        except OSError:
+            pass
         # Komplett geladene Datei bevorzugen, sonst (Download gescheitert) wie früher streamen
-        self.current_audio = recording.get("audio_bytes") or recording["audio_url"]
+        self.audio_sources = [(r.get("audio_bytes") or r["audio_url"], off)
+                              for r, off in zip(parts, recording["offsets"])]
+        self.current_audio = self.audio_sources[0][0]
+        if "mix" in recording:
+            await self._start_mix_round(recording["mix"])
+            return
         self.correct_species = recording["correct_species"]
         self.recording = recording
         self.copyright_info.tooltip = recording["copyright_info"]
@@ -297,15 +399,143 @@ class GameView:
         # Nächste Aufnahme schon im Hintergrund holen
         self.prefetch_task = asyncio.create_task(self._load_recording())
 
+    async def _start_mix_round(self, recordings: list[dict]):
+        """Modus "mix": mehrere Aufnahmen gleichzeitig, Arten werden angekreuzt."""
+        self.recording = None
+        self.mix_present = list(dict.fromkeys(r["correct_species"] for r in recordings))
+        self.correct_species = self.mix_present[0]      # damit _answers_open() Bescheid weiß
+        self.mix_selected = set()
+        n = len(self.mix_present)
+        self.mix_hint.value = (t("game.mix_hint_random") if self.settings.mix_count == 0
+                               else t("game.mix_hint", n=n))
+        self.copyright_info.tooltip = "\n\n".join(
+            f"{self.species_mapping.get(r['correct_species'], display_name(r['correct_species']))}:\n"
+            f"{r['copyright_info']}" for r in recordings)
+        self.copyright_info.visible = False          # würde die Arten verraten, erst nach dem Auflösen
+        for btn in self.species_buttons:
+            self._style_mix_button(btn)
+        self._set_buttons_enabled(True)
+        self.answer_locked = False
+        self.skip_button.disabled = False
+        self.confirm_button.disabled = False
+        self.page.update()
+        await self.play_audio()
+        self.prefetch_task = asyncio.create_task(self._load_recording())
+
+    def _style_mix_button(self, btn):
+        selected = btn.data in self.mix_selected
+        btn.bgcolor = ui.SELECTED_BG if selected else ui.NEUTRAL_BG
+        btn.color = ui.TEXT
+        btn.icon = ft.Icons.CHECK_BOX if selected else ft.Icons.CHECK_BOX_OUTLINE_BLANK
+        btn.icon_color = ui.TEXT
+        btn.opacity = 1
+        btn.style = ft.ButtonStyle(side=ft.BorderSide(3 if selected else 1, ui.ACCENT if selected else ui.NEUTRAL_BORDER),
+                                   shape=ft.RoundedRectangleBorder(radius=10),
+                                   padding=ft.Padding.symmetric(horizontal=18))
+
+    def _toggle_mix(self, scientific: str):
+        if scientific in self.mix_selected:
+            self.mix_selected.discard(scientific)
+        else:
+            self.mix_selected.add(scientific)
+        for btn in self.species_buttons:
+            if btn.data == scientific:
+                self._style_mix_button(btn)
+        self.page.update()
+
+    async def confirm_mix(self, e=None):
+        """Auswahl prüfen: jede gehörte Art zählt einzeln, falsch Angekreuztes wird mitgezählt."""
+        if not self.mix_mode or not self._answers_open():
+            return
+        self.answer_locked = True
+        await self._release_audio()
+        present = set(self.mix_present)
+        hits = [s for s in self.mix_present if s in self.mix_selected]
+        missed = [s for s in self.mix_present if s not in self.mix_selected]
+        false = [s for s in self.selected_species if s in self.mix_selected and s not in present]
+
+        for sci in self.mix_present:   # pro gehörter Art eine Zeile: erkannt oder übersehen ("")
+            db.save_result(self.session_id, sci, sci if sci in self.mix_selected else "", sci in self.mix_selected)
+        for sci in false:
+            db.save_false_alarm(self.session_id, sci)
+
+        self.answer_submitted = True
+        self.answered_count += 1
+        self.hit_count += len(hits)
+        self.present_count += len(present)
+        self.false_count += len(false)
+        self.correct_count += int(not missed and not false)
+        self.score_label.value = t("game.mix_score", hits=self.hit_count, total=self.present_count,
+                                   wrong=self.false_count)
+        self._reveal_mix()
+
+        name = lambda s: self.species_mapping.get(s, display_name(s))   # noqa: E731
+        text = t("game.mix_result", hits=len(hits), total=len(present))
+        if false:
+            text += "  " + t("game.mix_false", n=len(false))
+        if missed:
+            text += "\n" + t("game.mix_missed", names=", ".join(name(s) for s in missed))
+        self.feedback_text.value = text
+        self.feedback_text.color = ui.RIGHT_TEXT if not missed and not false else (
+            ui.SKIPPED_TEXT if hits else ui.WRONG_TEXT)
+        self.page.update()
+
+    def _reveal_mix(self):
+        for btn in self.species_buttons:
+            btn.disabled = True
+            btn.style = self._button_style(False)
+            heard, chosen = btn.data in self.mix_present, btn.data in self.mix_selected
+            if heard and chosen:
+                btn.bgcolor, btn.icon, btn.opacity = ui.RIGHT, ft.Icons.CHECK_CIRCLE, 1
+            elif heard:
+                btn.bgcolor, btn.icon, btn.opacity = ui.MISSED, ft.Icons.HEARING, 1
+            elif chosen:
+                btn.bgcolor, btn.icon, btn.opacity = ui.WRONG, ft.Icons.CANCEL, 1
+            else:
+                btn.bgcolor, btn.icon, btn.opacity = ui.NEUTRAL_BG, None, DIMMED
+            btn.color = btn.icon_color = ui.ON_COLOR if heard or chosen else ui.TEXT
+        self.copyright_info.visible = True
+        self.confirm_button.disabled = True
+        self.skip_button.disabled = True
+        self.next_button.disabled = False
+
+    def _copy_seed(self, e=None):
+        async def copy():
+            try:
+                await ft.Clipboard().set(self.seed)
+            except Exception:
+                try:
+                    self.page.set_clipboard(self.seed)
+                except Exception:
+                    return
+            ui.snack(self.page, t("game.seed_copied", seed=self.seed))
+        self.page.run_task(copy)
+
     # -------------------------------------------------------------- Audio
     async def play_audio(self):
         await self._release_audio()
-        if not self.current_audio:
+        if not self.audio_sources:
             return
-        # Referenz in self.audio behalten, sonst räumt Flet den Player weg
         self._reset_audio_bar()
-        self.audio = fa.Audio(src=self.current_audio, autoplay=True,
-                              on_duration_change=self._on_duration, on_position_change=self._on_position)
+        for i, (src, delay) in enumerate(self.audio_sources):
+            if delay <= 0:
+                self._create_audio(i, src)
+            else:
+                task = asyncio.create_task(self._delayed_audio(i, src, delay))
+                self.audio_start_tasks.append(task)
+
+    async def _delayed_audio(self, i: int, src, delay: float):
+        await asyncio.sleep(delay)
+        self._create_audio(i, src)
+
+    def _create_audio(self, i: int, src):
+        # Referenz in self.audios behalten, sonst räumt Flet den Player weg
+        audio = fa.Audio(src=src, autoplay=True, volume=1.0,
+                         on_duration_change=lambda e, i=i: self._on_duration(e, i),
+                         on_position_change=lambda e, i=i: self._on_position(e, i))
+        self.audios.append(audio)
+        if self.audio is None:
+            self.audio = audio
 
     # ------------------------------------------------------ Audio-Anzeige
     @staticmethod
@@ -314,26 +544,35 @@ class GameView:
         return f"{sec // 60}:{sec % 60:02d}"
 
     def _reset_audio_bar(self):
+        self.audio_durations, self.audio_positions = {}, {}
         self.audio_duration_ms = 0
         self.audio_bar.value = 0
         self.audio_time.value = "0:00 / 0:00"
 
-    def _on_duration(self, e):
-        self.audio_duration_ms = e.duration.in_milliseconds if e.duration else 0
-        self.audio_time.value = f"0:00 / {self._fmt(self.audio_duration_ms)}"
+    def _offset_ms(self, i: int) -> int:
+        return int(self.audio_sources[i][1] * 1000) if i < len(self.audio_sources) else 0
+
+    def _on_duration(self, e, i: int = 0):
+        # Gesamtlänge = die Aufnahme, die (mit Verzögerung) am längsten läuft
+        self.audio_durations[i] = (e.duration.in_milliseconds if e.duration else 0) + self._offset_ms(i)
+        self.audio_duration_ms = max(self.audio_durations.values())
+        self.audio_time.value = f"{self._fmt(max(self.audio_positions.values(), default=0))} / " \
+                                f"{self._fmt(self.audio_duration_ms)}"
         self.audio_time.update()
 
-    def _on_position(self, e):
+    def _on_position(self, e, i: int = 0):
         if not self.audio_duration_ms:
             return
-        self.audio_bar.value = min(1, e.position / self.audio_duration_ms)
-        self.audio_time.value = f"{self._fmt(e.position)} / {self._fmt(self.audio_duration_ms)}"
+        self.audio_positions[i] = e.position + self._offset_ms(i)
+        position = max(self.audio_positions.values())
+        self.audio_bar.value = min(1, position / self.audio_duration_ms)
+        self.audio_time.value = f"{self._fmt(position)} / {self._fmt(self.audio_duration_ms)}"
         self.audio_bar.update()
         self.audio_time.update()
 
     async def repeat_audio(self, e=None):
         self.audio_bar.value = 0
-        if self.audio is None:
+        if self.audio is None or len(self.audio_sources) > 1:   # mehrere: alle neu (mit Verzögerung) starten
             await self.play_audio()
             return
         try:
@@ -342,12 +581,15 @@ class GameView:
             await self.play_audio()
 
     async def _release_audio(self):
-        if self.audio is not None:
+        for task in self.audio_start_tasks:
+            task.cancel()
+        self.audio_start_tasks = []
+        audios, self.audios, self.audio = self.audios, [], None
+        for audio in audios:
             try:
-                await self.audio.release()
+                await audio.release()
             except Exception:
                 pass
-            self.audio = None
 
     async def stop(self):
         """Seite verlassen: Audio aus, Vorladen abbrechen, Tastenkürzel abmelden."""
@@ -360,6 +602,9 @@ class GameView:
     # ------------------------------------------------------------ Antworten
     async def check_answer(self, selected: str):
         if not self.correct_species or self.answer_locked:
+            return
+        if self.mix_mode:   # mehrere gleichzeitig: Klick/Taste kreuzt an, "Auswahl prüfen" wertet aus
+            self._toggle_mix(selected)
             return
         self.answer_locked = True   # verhindert doppelte Antwort (Klick + Taste)
         await self._release_audio()
@@ -374,7 +619,6 @@ class GameView:
         self.answered_count += 1
         self.correct_count += int(is_correct)
         self.score_label.value = t("game.score", correct=self.correct_count, total=self.answered_count)
-        self._set_cursor(None)
 
         correct_display = self.species_mapping.get(self.correct_species, self.correct_species)
         if is_correct:
@@ -415,12 +659,14 @@ class GameView:
     def _mark(self, btn: ft.Button, selected: str | None):
         """Richtig = grün mit Haken, falsch gewählt = rot mit Kreuz, Rest wird blass."""
         if btn.data == self.correct_species:
-            btn.bgcolor, btn.icon, btn.opacity = BTN_RIGHT, ft.Icons.CHECK_CIRCLE, 1
+            btn.bgcolor, btn.icon, btn.opacity = ui.RIGHT, ft.Icons.CHECK_CIRCLE, 1
+            btn.color = ui.ON_COLOR
         elif btn.data == selected:
-            btn.bgcolor, btn.icon, btn.opacity = BTN_WRONG, ft.Icons.CANCEL, 1
+            btn.bgcolor, btn.icon, btn.opacity = ui.WRONG, ft.Icons.CANCEL, 1
+            btn.color = ui.ON_COLOR
         else:
             btn.opacity = DIMMED
-        btn.icon_color = ui.TEXT
+        btn.icon_color = btn.color or ui.TEXT
 
     def _zoom(self, e=None):
         if not self.zoom_src or self.media_image.src == ui.TRANSPARENT_PIXEL:
@@ -459,12 +705,19 @@ class GameView:
         self.answer_locked = True
         await self._release_audio()
         self._set_buttons_enabled(False)
+        if self.mix_mode:   # Auflösung zeigen, ohne zu werten
+            self.mix_selected = set()
+            self._reveal_mix()
+            self.feedback_text.value = t("game.mix_skipped", names=", ".join(
+                self.species_mapping.get(s, display_name(s)) for s in self.mix_present))
+            self.feedback_text.color = ui.SKIPPED_TEXT
+            self.page.update()
+            return
         correct_display = self.species_mapping.get(self.correct_species, self.correct_species)
         self.feedback_text.value = t("game.skipped", name=correct_display)
         self.feedback_text.color = ui.SKIPPED_TEXT
         for btn in self.species_buttons:
             self._mark(btn, None)
-        self._set_cursor(None)
         self._show_bird_image()
         self.skip_button.disabled = True
         self.next_button.disabled = False
@@ -478,7 +731,10 @@ class GameView:
         self.zoom_src = None
         self.feedback_text.value = ""
         for btn in self.species_buttons:
-            btn.bgcolor, btn.icon, btn.opacity = BTN_DEFAULT, None, 1
+            btn.bgcolor, btn.icon, btn.opacity, btn.color = ui.NEUTRAL_BG, None, 1, ui.TEXT
+            btn.style = self._button_style(False)
+        self.mix_selected, self.mix_present = set(), []
+        self.confirm_button.disabled = True
         # Runde = beantwortete Runden + 1, übersprungene zählen also nicht mit
         self.round = self.answered_count + 1
         self.round_label.value = t("game.round", n=self.round)

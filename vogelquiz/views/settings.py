@@ -1,14 +1,18 @@
 """Seite 'Neue Einstellungen'."""
 import flet as ft
 
-from .. import db, ui
+from .. import db, seeds, ui
 from ..i18n import get_language, t
-from ..species import convert_species_list, display_list, display_name, load_species_lists, species_df
+from ..species import (convert_species_list, display_list, display_name, load_custom_lists, load_species_lists,
+                       species_df)
 from ..state import QuizSettings
+from .species_picker import open_species_picker
 
 OTHER_TYPES = ["Alarm call", "Begging call", "Drumming", "Female song", "Flight call", "Imitation", "Subsong"]
 CATEGORY_ICONS = {"Habitate": ft.Icons.FOREST, "Artengruppe": ft.Icons.GROUPS,
-                  "Leicht verwechselbar": ft.Icons.COMPARE_ARROWS}
+                  "Leicht verwechselbar": ft.Icons.COMPARE_ARROWS,
+                  "Andere Tiergruppen": ft.Icons.PETS}
+MIX_COUNTS = (2, 3, 4, 5)       # Modus "Mehrere gleichzeitig": Auswahl; 0 = zufällig 1–5
 
 
 def build_settings(page: ft.Page) -> ft.View:
@@ -61,14 +65,105 @@ def build_settings(page: ft.Page) -> ft.View:
                  ft.DropdownOption(key="Nestling", text=t("settings.nestling"))],
     )
     spectrogram_switch = ft.Switch(label=t("settings.show_spectrogram"), value=old.show_spectrogram)
-    images_switch = ft.Switch(label=t("settings.show_images"), value=old.show_images)
+    def images_changed(e):
+        # Beim Einschalten kurz erklären, woher die Bilder kommen
+        if images_switch.value:
+            page.show_dialog(ui.info_dialog(page, t("settings.images_hint_title"), ft.Container(
+                width=520, content=ft.Text(t("settings.images_hint_text")))))
+
+    images_switch = ft.Switch(label=t("settings.show_images"), value=old.show_images, on_change=images_changed)
+    # --- Modus "Mehrere gleichzeitig": Anzahl + versetzter Start ---
+    mix_count_dropdown = ft.Dropdown(
+        label=t("settings.mix_count"), width=260,
+        value=str(old.mix_count if old.mix_count in (0, *MIX_COUNTS) else 3),
+        options=[ft.DropdownOption(key=str(n), text=t("settings.mix_n", n=n)) for n in MIX_COUNTS]
+        + [ft.DropdownOption(key="0", text=t("settings.mix_random"))],
+    )
+    mix_offset_switch = ft.Switch(label=t("settings.mix_offset"), value=old.mix_offset)
+    mix_options = ft.Container(
+        padding=ft.Padding.only(left=32), visible=old.game_mode == "mix",
+        content=ft.Row(wrap=True, spacing=20, vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                       controls=[mix_count_dropdown, mix_offset_switch]))
+
+    def mode_changed(e):
+        mix_options.visible = mode_radio.value == "mix"
+        page.update()
+
     mode_radio = ft.RadioGroup(
-        value=old.game_mode if old.game_mode in ("free", "lives") else "free",
+        value=old.game_mode if old.game_mode in ("free", "lives", "mix") else "free",
+        on_change=mode_changed,
         content=ft.Column(spacing=4, controls=[
             ft.Radio(value="free", label=t("settings.mode_free")),
             ft.Radio(value="lives", label=t("settings.mode_lives")),
+            ft.Radio(value="mix", label=t("settings.mode_mix")),
         ]),
     )
+
+    # --- Seed: leer = neue zufällige Runde, sonst wird genau diese Runde wiederholt ---
+    # Seed startet immer leer (= neue zufällige Runde); ein alter Seed lässt sich über die Uhr wieder holen
+    seed_field = ft.TextField(label=t("settings.seed_label"), value="", width=220, dense=True,
+                              hint_text=t("settings.seed_hint"))
+    seed_info = ft.Text("", size=13, color=ui.TEXT_MUTED, visible=False)
+
+    def apply_seed_entry(entry: dict):
+        """Einstellungen eines gespeicherten Seeds in das Formular übernehmen."""
+        st = entry.get("settings", {})
+        seed_field.value = entry["seed"]
+        species_field.value = display_list(st.get("species_list", ""))
+        species_field.error = None
+        stype = st.get("sound_type", "")
+        if stype in ("", "Call", "Song"):
+            sound_radio.value, other_dropdown.visible = stype or "All", False
+        else:
+            sound_radio.value, other_dropdown.value, other_dropdown.visible = "Other", stype, True
+        sex_dropdown.value = st.get("Geschlecht") or "All sex"
+        stage_dropdown.value = st.get("Lifestage") or "All lifestage"
+        mode_radio.value = st.get("game_mode", "free")
+        mix_count_dropdown.value = str(st.get("mix_count", 3))
+        mix_offset_switch.value = bool(st.get("mix_offset", True))
+        mix_options.visible = mode_radio.value == "mix"
+        mistakes_info.visible = False
+        update_seed_info()
+        update_records()
+
+    def update_seed_info(e=None):
+        entry = seeds.find(seed_field.value or "")
+        if entry:
+            seed_info.value = t("settings.seed_known", date=entry.get("date", ""), rounds=entry["rounds"],
+                                species=display_list(entry["settings"].get("species_list", "")))
+            use_seed_button.visible = True
+        else:
+            seed_info.value = t("settings.seed_new") if (seed_field.value or "").strip() else ""
+            use_seed_button.visible = False
+        seed_info.visible = bool(seed_info.value)
+        if e is not None:
+            page.update()
+
+    use_seed_button = ft.TextButton(t("settings.seed_use"), icon=ft.Icons.DOWNLOAD, visible=False,
+                                    on_click=lambda e: (apply_seed_entry(seeds.find(seed_field.value)),
+                                                        page.update()))
+
+    def recent_seed_items():
+        items = []
+        for entry in seeds.recent():
+            species = display_list(entry["settings"].get("species_list", ""))
+            short = species if len(species) <= 50 else species[:47] + "…"
+            items.append(ft.PopupMenuItem(
+                content=ft.Text(f"{entry['seed']}  ·  {entry.get('date', '')}  ·  {short}"),
+                on_click=lambda e, en=entry: (apply_seed_entry(en), page.update())))
+        return items or [ft.PopupMenuItem(content=ft.Text(t("settings.seed_none")), disabled=True)]
+
+    seed_menu = ft.PopupMenuButton(icon=ft.Icons.HISTORY, tooltip=t("settings.seed_recent"),
+                                   items=recent_seed_items())
+
+    def clear_seed(e):
+        seed_field.value = ""
+        update_seed_info(e)
+
+    seed_field.on_blur = update_seed_info
+    seed_field.on_submit = update_seed_info
+    seed_field.suffix = ft.IconButton(icon=ft.Icons.CLEAR, icon_size=16, tooltip=t("settings.seed_clear"),
+                                      on_click=clear_seed)
 
     # --- Vordefinierte Listen: Menü wird automatisch aus species_lists.json gebaut ---
     def choose_list(entry: dict):
@@ -156,6 +251,7 @@ def build_settings(page: ft.Page) -> ft.View:
 
     species_field.on_blur = update_records
     update_records()
+    update_seed_info()
 
     def list_label(name, entry):
         # Listenname in der Spielsprache (name_en, name_it, ...), sonst Englisch, sonst Deutsch
@@ -165,6 +261,14 @@ def build_settings(page: ft.Page) -> ft.View:
         return entry.get(f"name_{lang}") or entry.get("name_en") or name
 
     submenus = []
+    custom = load_custom_lists()
+    if custom:   # eigene Listen aus den Grundeinstellungen stehen ganz oben
+        submenus.append(ft.SubmenuButton(
+            content=ft.Text(t("settings.my_lists")),
+            leading=ft.Icon(ft.Icons.BOOKMARK_BORDER),
+            controls=[ft.MenuItemButton(content=ft.Text(name), on_click=choose_list(entry))
+                      for name, entry in sorted(custom.items(), key=lambda kv: kv[0].lower())],
+        ))
     for category, lists in load_species_lists().items():
         submenus.append(ft.SubmenuButton(
             content=ft.Text(t(f"cat:{category}", default=category)),
@@ -178,28 +282,32 @@ def build_settings(page: ft.Page) -> ft.View:
         controls=[ft.MenuItemButton(content=ft.Text(t("settings.mistakes_top", n=n)), on_click=choose_mistakes(n))
                   for n in (5, 10)],
     ))
-    list_menu = ft.MenuBar(
-        style=ft.MenuStyle(bgcolor=ui.NEUTRAL_BG, side=ft.BorderSide(1, ui.NEUTRAL_BORDER),
-                           shape=ft.RoundedRectangleBorder(radius=10), elevation=0),
-        controls=[ft.SubmenuButton(
-        content=ft.Text(t("settings.choose_list")), leading=ft.Icon(ft.Icons.WYSIWYG), controls=submenus)])
+    list_label, list_icon = ui.menu_label(t("settings.choose_list"), ft.Icons.WYSIWYG)
+    list_menu = ft.MenuBar(style=ui.menu_style(), controls=[
+        ft.SubmenuButton(content=list_label, leading=list_icon, controls=submenus)])
 
     divider = ui.divider
 
     form = ft.Container(
         width=820,
         expand=True,
-        padding=30,
-        bgcolor=ui.BG_LIGHT,
+        padding=ft.Padding.only(left=30, top=30, bottom=30, right=10),
+        bgcolor=ui.BG_LIGHT, border=ft.Border.all(1, ui.BORDER),
         border_radius=12,
-        content=ft.ListView(
-            spacing=15,
+        # Scrollleiste immer sichtbar, damit man sieht, dass weiter unten noch Einstellungen kommen.
+        # Der Inhalt hat rechts etwas Abstand, damit die Leiste nicht über den Feldern liegt.
+        content=ft.Column(scroll=ft.ScrollMode.ALWAYS, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
+                          controls=[ft.Container(padding=ft.Padding.only(right=20), content=ft.Column(
+            spacing=15, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
             controls=[
                 ft.Text(t("settings.which_species"), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
                         weight=ft.FontWeight.BOLD),
                 ft.Text(t("settings.which_species_hint"), theme_style=ft.TextThemeStyle.BODY_SMALL),
                 species_field,
-                ft.Row([list_menu]),
+                ft.Row(spacing=12, wrap=True, controls=[
+                    list_menu,
+                    ui.menu_button(t("settings.show_species"), ft.Icons.MENU_BOOK,
+                                   lambda e: open_species_picker(page, species_field, update_records))]),
                 mistakes_info,
                 divider(),
                 ft.Text(t("settings.sound_type"), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
@@ -214,9 +322,17 @@ def build_settings(page: ft.Page) -> ft.View:
                 ft.Text(t("settings.game_mode"), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
                         weight=ft.FontWeight.BOLD),
                 mode_radio,
+                mix_options,
                 records_box,
+                divider(),
+                ft.Text(t("settings.seed_title"), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
+                        weight=ft.FontWeight.BOLD),
+                ft.Text(t("settings.seed_text"), theme_style=ft.TextThemeStyle.BODY_SMALL),
+                ft.Row(spacing=8, vertical_alignment=ft.CrossAxisAlignment.CENTER,
+                       controls=[seed_field, seed_menu, use_seed_button]),
+                seed_info,
             ],
-        ),
+        ))]),
     )
 
     # --- Speichern ---
@@ -241,6 +357,9 @@ def build_settings(page: ft.Page) -> ft.View:
             show_images=images_switch.value,
             show_spectrogram=spectrogram_switch.value,
             game_mode=mode_radio.value or "free",
+            mix_count=int(mix_count_dropdown.value or 3),
+            mix_offset=bool(mix_offset_switch.value),
+            seed=seeds.clean(seed_field.value),
             Lifestage="" if stage_dropdown.value == "All lifestage" else stage_dropdown.value,
             Geschlecht="" if sex_dropdown.value == "All sex" else sex_dropdown.value,
         ).save()

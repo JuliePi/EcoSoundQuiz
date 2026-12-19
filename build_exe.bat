@@ -38,7 +38,7 @@ set ICON=
 if exist assets\icon.ico set ICON=--icon assets\icon.ico
 
 flet pack main.py --name SoundBirdQuiz %ICON% ^
-    --product-name "Sound-BirdQuiz" --product-version 3.12 ^
+    --product-name "Sound-BirdQuiz" --product-version 3.13 ^
     --add-data "assets:assets" ^
     --add-data "%CSV%:data" ^
     --add-data "data\species_lists.json:data" ^

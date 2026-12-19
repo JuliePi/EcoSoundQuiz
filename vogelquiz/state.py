@@ -13,7 +13,11 @@ class QuizSettings:
     show_spectrogram: bool = True
     Lifestage: str = ""
     Geschlecht: str = ""
-    game_mode: str = "free"       # "free" = freies Üben, "lives" = nach 3 Fehlern ist Schluss
+    game_mode: str = "free"       # "free" = freies Üben, "lives" = nach 3 Fehlern ist Schluss,
+                                  # "mix" = mehrere Aufnahmen gleichzeitig, alle gehörten Arten ankreuzen
+    mix_count: int = 3            # Modus "mix": so viele Aufnahmen laufen gleichzeitig (0 = zufällig 1–5)
+    mix_offset: bool = True       # Modus "mix": Aufnahmen starten leicht versetzt
+    seed: str = ""                # "" = neue zufällige Runde, sonst wird genau diese Runde wiederholt
 
     @classmethod
     def load(cls) -> "QuizSettings":

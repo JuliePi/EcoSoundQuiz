@@ -40,6 +40,8 @@ USER_DIR = WRITABLE_DIR / "data" / "user"
 SETTINGS_FILE = USER_DIR / "settings.json"        # letzte Quiz-Einstellungen
 DB_FILE = USER_DIR / "game_results.db"            # alle Ergebnisse
 CONFIG_FILE = USER_DIR / "config.json"            # z.B. Xeno-Canto API-Key
+CUSTOM_LISTS_FILE = USER_DIR / "custom_lists.json"  # eigene Artenlisten (Grundeinstellungen)
+SEEDS_FILE = USER_DIR / "seeds.json"              # gespielte Seeds: Arten + Aufnahmen je Runde
 
 CACHE_DIR = WRITABLE_DIR / "cache"                   # darf jederzeit gelöscht werden
 BIRD_IMAGE_CACHE = CACHE_DIR / "bird_images"      # Wikipedia-Bilder je Art
@@ -81,12 +83,15 @@ def save_xc_api_key(key: str) -> None:
 # Grundeinstellungen für Aufnahmen und Anzeige (gelten für jedes Quiz, gespeichert in config.json)
 MEDIA_SIZE_KEYS = ("small", "medium", "large")
 MAX_LENGTH_KEYS = (0, 15, 30, 60, 120, 180, 240, 300)       # Sekunden, 0 = beliebig lang
+# Standard, solange in den Grundeinstellungen nichts anderes gewählt wurde
+DEFAULT_MIN_QUALITY = "B"       # ab B (gut)
+DEFAULT_MAX_LENGTH = 120        # bis 2 Minuten
 
 
 def get_min_quality() -> str:
     """'' = alle Aufnahmen, sonst 'C', 'B' oder 'A'."""
-    q = get_pref("min_quality", "")
-    return q if q in ("", "A", "B", "C") else ""
+    q = get_pref("min_quality", DEFAULT_MIN_QUALITY)
+    return q if q in ("", "A", "B", "C") else DEFAULT_MIN_QUALITY
 
 
 def get_media_size() -> str:
@@ -96,10 +101,10 @@ def get_media_size() -> str:
 
 def get_max_length() -> int:
     try:
-        sec = int(get_pref("max_audio_seconds", 120))
+        sec = int(get_pref("max_audio_seconds", DEFAULT_MAX_LENGTH))
     except (TypeError, ValueError):
-        return 120
-    return sec if sec in MAX_LENGTH_KEYS else 120
+        return DEFAULT_MAX_LENGTH
+    return sec if sec in MAX_LENGTH_KEYS else DEFAULT_MAX_LENGTH
 
 
 def get_pref(key: str, default=None):

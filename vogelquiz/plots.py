@@ -27,9 +27,11 @@ def confusion_matrix_png(matrix: pd.DataFrame, xlabel="Deine Antwort", ylabel="R
     diag_mask = np.eye(n, dtype=bool)
     norm = plt.Normalize(vmin=0, vmax=max(matrix.values.max(), 1))
 
+    from . import ui   # Farben passend zu hell/dunkel
+    bg, fg = ui.PLOT_BG, ("white" if ui.THEME == "dark" else "#1E2A23")
     fig, ax = plt.subplots(figsize=(10, 8))
-    fig.patch.set_facecolor("black")
-    ax.set_facecolor("black")
+    fig.patch.set_facecolor(bg)
+    ax.set_facecolor(bg)
     ax.xaxis.tick_top()
     ax.xaxis.set_label_position("top")
 
@@ -38,11 +40,11 @@ def confusion_matrix_png(matrix: pd.DataFrame, xlabel="Deine Antwort", ylabel="R
     sns.heatmap(matrix, mask=diag_mask, cmap=sns.light_palette("#f0ad4e", as_cmap=True),
                 annot=True, cbar=False, linewidths=0, ax=ax, norm=norm, square=True)
 
-    ax.set_xlabel(xlabel, fontsize=18, labelpad=10, color="white")
-    ax.set_ylabel(ylabel, fontsize=18, labelpad=10, color="white")
-    ax.tick_params(colors="white")
-    plt.setp(ax.get_xticklabels(), rotation=45, ha="left", fontsize=11, color="white")
-    plt.setp(ax.get_yticklabels(), rotation=0, fontsize=11, color="white")
+    ax.set_xlabel(xlabel, fontsize=18, labelpad=10, color=fg)
+    ax.set_ylabel(ylabel, fontsize=18, labelpad=10, color=fg)
+    ax.tick_params(colors=fg)
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="left", fontsize=11, color=fg)
+    plt.setp(ax.get_yticklabels(), rotation=0, fontsize=11, color=fg)
     fig.tight_layout(pad=2)
     return _to_png(fig)
 

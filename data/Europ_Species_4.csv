@@ -1,729 +1,757 @@
-ID,Deutsch,Wissenschaftlich,Englisch,Italienisch,Spanisch,Französisch,Portugiesisch
-0,Haselhuhn,Tetrastes+bonasia,Hazel Grouse,Francolino di monte,Grévol común,Gélinotte des bois,Galinha-montês
-1,Auerhuhn,Tetrao+urogallus,Western Capercaillie,Gallo cedrone,Urogallo común,Grand Tétras,Galo-montês
-2,Birkhuhn,Lyrurus+tetrix,Black Grouse,Fagiano di monte,Gallo lira común,Tétras lyre,Tetraz-lira
-3,Kaukasusbirkhuhn,Lyrurus+mlokosiewiczi,Caucasian Grouse,Fagiano di monte del Caucaso,Gallo lira caucásico,Tétras du Caucase,Galo-lira-do-cáucaso
-4,Alpenschneehuhn,Lagopus+muta,Rock Ptarmigan,Pernice bianca,Lagópodo alpino,Lagopède alpin,Lagopo-cinzento
-5,Moorschneehuhn,Lagopus+lagopus,Willow Ptarmigan,Pernice bianca nordica,Lagópodo común,Lagopède des saules,Lagopo-ruivo
-6,Kaspikönigshuhn,Tetraogallus+caspius,Caspian Snowcock,Tetraogallo del Caspio,Perdigallo caspio,Tétraogalle de Perse,Perdiz-das-neves-do-cáspio
-7,Chukarhuhn,Alectoris+chukar,Chukar Partridge,Coturnice orientale,Perdiz chucar,Perdrix choukar,Perdiz-chucar
-8,Felsenhuhn,Alectoris+barbara,Barbary Partridge,Pernice sarda,Perdiz moruna,Perdrix gambra,Perdiz-mourisca
-9,Rothuhn,Alectoris+rufa,Red-legged Partridge,Pernice rossa,Perdiz roja,Perdrix rouge,Perdiz-comum
-10,Persienwüstenhuhn,Ammoperdix+griseogularis,See-see Partridge,Pernice del See-see,Perdiz persa,Ammoperdrix de Bonham,Perdiz-persa
-11,Halsbandfrankolin,Francolinus+francolinus,Black Francolin,Francolino,Francolín ventrinegro,Francolin noir,Francolim-escuro
-12,Rebhuhn,Perdix+perdix,Grey Partridge,Starna,Perdiz pardilla,Perdrix grise,Charrela
-13,Bartrebhuhn,Perdix+dauurica,Daurian Partridge,Starna barbata,Perdiz dáurica,Perdrix de Daourie,Perdiz-dáurica
-14,Wachtel,Coturnix+coturnix,Common Quail,Quaglia,Codorniz común,Caille des blés,Codorniz
-15,Königsfasan,Syrmaticus+reevesii,Reeves's Pheasant,Fagiano venerato,Faisán venerado,Faisan vénéré,Faisão-venerado
-16,Jagdfasan,Phasianus+colchicus,Common Pheasant,Fagiano comune,Faisán vulgar,Faisan de Colchide,Faisão
-17,Goldfasan,Chrysolophus+pictus,Golden Pheasant,Fagiano dorato,Faisán dorado,Faisan doré,Faisão-dourado
-18,Diamantfasan,Chrysolophus+amherstiae,Lady Amherst's Pheasant,Fagiano di Lady Amherst,Faisán de Lady Amherst,Faisan de Lady Amherst,Faisão-de-lady-amherst
-19,Witwenpfeifgans,Dendrocygna+viduata,White-faced Whistling Duck,Dendrocigna facciabianca,Suirirí cariblanco,Dendrocygne veuf,Irerê
-20,Ringelgans,Branta+bernicla,Brent Goose,Oca colombaccio,Barnacla carinegra,Bernache cravant,Ganso-de-faces-pretas
-21,Rothalsgans,Branta+ruficollis,Red-breasted Goose,Oca collorosso,Barnacla cuellirroja,Bernache à cou roux,Ganso-de-pescoço-ruivo
-22,Kanadagans,Branta+canadensis,Canada Goose,Oca canadese maggiore,Barnacla canadiense grande,Bernache du Canada,Ganso-do-canadá
-23,Weißwangengans,Branta+leucopsis,Barnacle Goose,Oca facciabianca,Barnacla cariblanca,Bernache nonnette,Ganso-marisco
-24,Zwergkanadagans,Branta+hutchinsii,Cackling Goose,Oca canadese minore,Barnacla canadiense chica,Bernache de Hutchins,Ganso-palrador
-25,Streifengans,Anser+indicus,Bar-headed Goose,Oca indiana,Ánsar indio,Oie à tête barrée,Ganso-de-cabeça-listada
-26,Kaisergans,Anser+canagicus,Emperor Goose,Oca imperatore,Ánsar emperador,Oie empereur,Ganso-imperial
-27,Zwergschneegans,Anser+rossii,Ross's Goose,Oca di Ross,Ánsar de Ross,Oie de Ross,Ganso-das-neves-pequeno
-28,Schneegans,Anser+caerulescens,Snow Goose,Oca delle nevi,Ánsar nival,Oie des neiges,Ganso-das-neves
-29,Graugans,Anser+anser,Greylag Goose,Oca selvatica,Ánsar común,Oie cendrée,Ganso-bravo
-30,Schwanengans,Anser+cygnoides,Swan Goose,Oca cigno,Ánsar cisnal,Oie cygnoïde,Ganso-africano
-31,Waldsaatgans,Anser+fabalis,Bean Goose,Oca granaiola della taiga,Ánsar campestre de la taiga,Oie des moissons,Ganso-campestre-da-taiga
-32,Kurzschnabelgans,Anser+brachyrhynchus,Pink-footed Goose,Oca zamperosee,Ánsar piquicorto,Oie à bec court,Ganso-de-bico-curto
-33,Tundrasaatgans,Anser+serrirostris,Tundra Bean Goose,Oca granaiola della tundra,Ánsar campestre de la tundra,Oie de la toundra,Ganso-campestre-da-tundra
-34,Blässgans,Anser+albifrons,White-fronted Goose,Oca lombardella,Ánsar careto,Oie rieuse,Ganso-de-testa-branca
-35,Zwerggans,Anser+erythropus,Lesser White-fronted Goose,Oca lombardella minore,Ánsar chico,Oie naine,Ganso-pequeno
-36,Schwarzschwan,Cygnus+atratus,Black Swan,Cigno nero,Cisne negro,Cygne noir,Cisne-preto
-37,Höckerschwan,Cygnus+olor,Mute Swan,Cigno reale,Cisne vulgar,Cygne tuberculé,Cisne-mudo
-38,Zwergschwan,Cygnus+columbianus,Tundra Swan,Cigno minore,Cisne chico,Cygne siffleur,Cisne-pequeno
-39,Singschwan,Cygnus+cygnus,Whooper Swan,Cigno selvatico,Cisne cantor,Cygne chanteur,Cisne-bravo
-40,Nilgans,Alopochen+aegyptiaca,Egyptian Goose,Oca egiziana,Ganso del Nilo,Ouette d'Égypte,Ganso-do-egipto
-41,Magellangans,Chloephaga+picta,Magellanic Goose,Oca di Magellano,Cauquén común,Ouette de Magellan,Ganso-de-magalhães
-42,Brandgans,Tadorna+tadorna,Common Shelduck,Volpoca,Tarro blanco,Tadorne de Belon,Tadorna
-43,Rostgans,Tadorna+ferruginea,Ruddy Shelduck,Casarca,Tarro canelo,Tadorne casarca,Pato-casarca
-44,Kapgans,Tadorna+cana,South African Shelduck,Casarca del Capo,Tarro sudafricano,Tadorne à tête grise,Tadorna-do-cabo
-45,Moschusente,Cairina+moschata,Muscovy Duck,Anatra muta,Pato criollo,Canard musqué,Pato-do-mato
-46,Brautente,Aix+sponsa,Wood Duck,Anatra sposa,Pato joyuyo,Canard branchu,Pato-carolino
-47,Mandarinente,Aix+galericulata,Mandarin Duck,Anatra mandarina,Pato mandarín,Canard mandarin,Pato-mandarim
-48,Gluckente,Sibirionetta+formosa,Baikal Teal,Alzavola del Baikal,Cerceta del Baikal,Sarcelle élégante,Marrequinha-do-baikal
-49,Knäkente,Spatula+querquedula,Garganey,Marzaiola,Cerceta carretona,Sarcelle d'été,Marreco
-50,Blauflügelente,Spatula+discors,Blue-winged Teal,Marzaiola americana,Cerceta aliazul,Sarcelle à ailes bleues,Marreca-d'asa-azul
-51,Löffelente,Spatula+clypeata,Northern Shoveler,Mestolone,Cuchara común,Canard souchet,Pato-colhereiro
-52,Schnatterente,Mareca+strepera,Gadwall,Canapiglia,Ánade friso,Canard chipeau,Frisada
-53,Sichelente,Mareca+falcata,Falcated Duck,Anatra falcata,Cerceta de alfanjes,Canard à faucilles,Pato-falcado
-54,Pfeifente,Mareca+penelope,Eurasian Wigeon,Fischione,Silbón europeo,Canard siffleur,Piadeira
-55,Kanadapfeifente,Mareca+americana,American Wigeon,Fischione americano,Silbón americano,Canard d'Amérique,Piadeira-americana
-56,Stockente,Anas+platyrhynchos,Mallard,Germano reale,Ánade azulón,Canard colvert,Pato-real
-57,Dunkelente,Anas+rubripes,American Black Duck,Germano nero americano,Ánade sombrío,Canard noir,Pato-escuro-americano
-58,Fahlente,Anas+capensis,Cape Teal,Alzavola del Capo,Cerceta de El Cabo,Canard du Cap,Marreco-do-cabo
-59,Spießente,Anas+acuta,Northern Pintail,Codone,Ánade rabudo,Canard pilet,Arrábio
-60,Krickente,Anas+crecca,Eurasian Teal,Alzavola,Cerceta común,Sarcelle d'hiver,Marrequinha
-61,Carolinakrickente,Anas+carolinensis,Green-winged Teal,Alzavola americana,Cerceta americana,Sarcelle à ailes vertes,Marrequinha-americana
-62,Marmelente,Marmaronetta+angustirostris,Marbled Duck,Anatra marmorizzata,Cerceta pardilla,Marmaronette marbrée,Pato-marmorado
-63,Kolbenente,Netta+rufina,Red-crested Pochard,Fistione turco,Pato colorado,Nette rousse,Pato-de-bico-vermelho
-64,Riesentafelente,Aythya+valisineria,Canvasback,Moriglione dorsotelato,Porrón coacoxtle,Fuligule à dos blanc,Zarro-grande
-65,Rotkopfente,Aythya+americana,Redhead,Moriglione americano,Porrón americano,Fuligule à tête rouge,Zarro-americano
-66,Tafelente,Aythya+ferina,Common Pochard,Moriglione,Porrón europeo,Fuligule milouin,Zarro
-67,Moorente,Aythya+nyroca,Ferruginous Duck,Moretta tabaccata,Porrón pardo,Fuligule nyroca,Pêrra
-68,Ringschnabelente,Aythya+collaris,Ring-necked Duck,Moretta dal collare,Porrón acollarado,Fuligule à collier,Caturro
-69,Reiherente,Aythya+fuligula,Tufted Duck,Moretta,Porrón moñudo,Fuligule morillon,Negrinha
-70,Bergente,Aythya+marila,Greater Scaup,Moretta grigia,Porrón bastardo,Fuligule milouinan,Negrelho
-71,Kanadabergente,Aythya+affinis,Lesser Scaup,Moretta grigia minore,Porrón bola,Petit Fuligule,Negrelho-americano
-72,Scheckente,Polysticta+stelleri,Steller's Eider,Edredone di Steller,Eider menor,Eider de Steller,Eider-de-steller
-73,Prachteiderente,Somateria+spectabilis,King Eider,Re degli edredoni,Éider real,Eider à tête grise,Êider-real
-74,Eiderente,Somateria+mollissima,Common Eider,Edredone,Éider común,Eider à duvet,Êider
-75,Kragenente,Histrionicus+histrionicus,Harlequin Duck,Moretta arlecchino,Pato arlequín,Arlequin plongeur,Pato-arlequim
-76,Brillenente,Melanitta+perspicillata,Surf Scoter,Orco marino dagli occhiali,Negrón careto,Macreuse à front blanc,Negrola-de-lunetas
-77,Samtente,Melanitta+fusca,Velvet Scoter,Orco marino,Negrón especulado,Macreuse brune,Negrola-d'asa-branca
-78,Höckersamtente,Melanitta+deglandi,White-winged Scoter,Orco marino americano,Negrón aliblanco,Macreuse à ailes blanches,Negrola-de-asa-branca
-79,Trauerente,Melanitta+nigra,Common Scoter,Orchetto marino,Negrón común,Macreuse noire,Negrola-comum
-80,Pazifiktrauerente,Melanitta+americana,Black Scoter,Orchetto marino americano,Negrón americano,Macreuse à bec jaune,Negrola-americana
-81,Eisente,Clangula+hyemalis,Long-tailed Duck,Moretta codona,Pato havelda,Harelde kakawi,Pato-rabilongo
-82,Büffelkopfente,Bucephala+albeola,Bufflehead,Quattrocchi minore,Porrón albeola,Petit Garrot,Olho-dourado-de-touca
-83,Schellente,Bucephala+clangula,Common Goldeneye,Quattrocchi,Porrón osculado,Garrot à oeil d'or,Olho-dourado-comum
-84,Spatelente,Bucephala+islandica,Barrow's Goldeneye,Quattrocchi d'Islanda,Porrón islándico,Garrot d'Islande,Olho-dourado-da-islândia
-85,Zwergsäger,Mergellus+albellus,Smew,Pesciaiola,Serreta chica,Harle piette,Merganso-pequeno
-86,Kappensäger,Lophodytes+cucullatus,Hooded Merganser,Smergo dal cappuccio,Serreta capuchona,Harle couronné,Merganso-capuchinho
-87,Gänsesäger,Mergus+merganser,Common Merganser,Smergo maggiore,Serreta grande,Grand Harle,Merganso-grande
-88,Mittelsäger,Mergus+serrator,Red-breasted Merganser,Smergo minore,Serreta mediana,Harle huppé,Merganso-de-poupa
-89,Schwarzkopf-Ruderente,Oxyura+jamaicensis,Ruddy Duck,Gobbo della Giamaica,Malvasía canela,Érismature rousse,Pato-rabo-alçado-americano
-90,Weißkopf-Ruderente,Oxyura+leucocephala,White-headed Duck,Gobbo rugginoso,Malvasía cabeciblanca,Érismature à tête blanche,Pato-de-rabo-alçado
-91,Falkennachtschwalbe,Chordeiles+minor,Common Nighthawk,Succiacapre americano,Añapero yanqui,Engoulevent d'Amérique,Bacurau-norte-americano
-92,Rothals-Ziegenmelker,Caprimulgus+ruficollis,Red-necked Nightjar,Succiacapre collorosso,Chotacabras cuellirrojo,Engoulevent à collier roux,Noitibó-de-nuca-vermelha
-93,Nachtschwalbe,Caprimulgus+europaeus,European Nightjar,Succiacapre,Chotacabras europeo,Engoulevent d'Europe,Noitibó-cinzento
-94,Pharaonennachtschwalbe,Caprimulgus+aegyptius,Egyptian Nightjar,Succiacapre isabellino,Chotacabras egipcio,Engoulevent du désert,Noitibó-egípcio
-95,Stachelschwanzsegler,Hirundapus+caudacutus,White-throated Needletail,Rondone codacuta,Vencejo mongol,Martinet épineux,Andorinhão-de-ferradura
-96,Schornsteinsegler,Chaetura+pelagica,Chimney Swift,Rondone dei camini,Vencejo de chimenea,Martinet ramoneur,Rabo-espinhoso
-97,Alpensegler,Tachymarptis+melba,Alpine Swift,Rondone maggiore,Vencejo real,Martinet à ventre blanc,Andorinhão-real
-98,Mauersegler,Apus+apus,Common Swift,Rondone comune,Vencejo común,Martinet noir,Andorinhão-preto
-99,Fahlsegler,Apus+pallidus,Pallid Swift,Rondone pallido,Vencejo pálido,Martinet pâle,Andorinhão-pálido
-100,Haussegler,Apus+affinis,Little Swift,Rondone indiano,Vencejo moro,Martinet des maisons,Andorinhão-pequeno
-101,Kaffernsegler,Apus+caffer,White-rumped Swift,Rondone cafro,Vencejo cafre,Martinet cafre,Andorinhão-cafre
-102,Großtrappe,Otis+tarda,Great Bustard,Otarda,Avutarda común,Grande Outarde,Abetarda
-103,Steppenkragentrappe,Chlamydotis+macqueenii,Macqueen's Bustard,Ubara asiatica,Hubara asiática,Outarde de Macqueen,Abetarda-de-macqueen
-104,Zwergtrappe,Tetrax+tetrax,Little Bustard,Gallina prataiola,Sisón común,Outarde canepetière,Sisão
-105,Häherkuckuck,Clamator+glandarius,Great Spotted Cuckoo,Cuculo dal ciuffo,Críalo europeo,Coucou geai,Cuco-rabilongo
-106,Gelbschnabelkuckuck,Coccyzus+americanus,Yellow-billed Cuckoo,Cuculo americano,Cuclillo piquigualdo,Coulicou à bec jaune,Papa-lagarta-norte-americano
-107,Schwarzschnabelkuckuck,Coccyzus+erythropthalmus,Black-billed Cuckoo,Cuculo occhirossi,Cuclillo piquinegro,Coulicou à bec noir,Papa-lagarta-de-bico-preto
-108,Hopfkuckuck,Cuculus+saturatus,Himalayan Cuckoo,Cuculo himalayano,Cuco del Himalaya,Coucou de l'Himalaya,Himalayan cuckoo
-109,Kuckuck,Cuculus+canorus,Common Cuckoo,Cuculo,Cuco común,Coucou gris,Cuco-canoro
-110,Steppenflughuhn,Syrrhaptes+paradoxus,Pallas's Sandgrouse,Sirratte,Ganga de Pallas,Syrrhapte paradoxal,Ganga-das-estepes
-111,Spießflughuhn,Pterocles+alchata,Pin-tailed Sandgrouse,Grandule,Ganga ibérica,Ganga cata,Ganga
-112,Tropfenflughuhn,Pterocles+senegallus,Spotted Sandgrouse,Grandule del Senegal,Ganga moteada,Ganga tacheté,Ganga-malhada
-113,Sandflughuhn,Pterocles+orientalis,Black-bellied Sandgrouse,Grandule ventrenero,Ganga ortega,Ganga unibande,Cortiçol-de-barriga-preta
-114,Felsentaube,Columba+livia,Rock Dove,Piccione selvatico,Paloma bravía,Pigeon biset,Pombo-das-rochas
-115,Hohltaube,Columba+oenas,Stock Dove,Colombella,Paloma zurita,Pigeon colombin,Seixa
-116,Ringeltaube,Columba+palumbus,Common Wood Pigeon,Colombaccio,Paloma torcaz,Pigeon ramier,Pombo-torcaz
-117,Turteltaube,Streptopelia+turtur,European Turtle Dove,Tortora selvatica,Tórtola europea,Tourterelle des bois,Rola-brava
-118,Orientturteltaube,Streptopelia+orientalis,Oriental Turtle Dove,Tortora orientale,Tórtola oriental,Tourterelle orientale,Rola-oriental
-119,Türkentaube,Streptopelia+decaocto,Eurasian Collared Dove,Tortora dal collare,Tórtola turca,Tourterelle turque,Rola-de-colar
-120,Lachtaube,Streptopelia+roseogrisea,African Collared Dove,Tortora dal collare africana,Tórtola rosigrís,Tourterelle rieuse,Rola-rosada
-121,Palmtaube,Spilopelia+senegalensis,Laughing Dove,Tortora delle palme,Tórtola senegalesa,Tourterelle maillée,Rola-do-senegal
-122,Kaptäubchen,Oena+capensis,Namaqua Dove,Tortora mascherata,Tortolita rabilarga,Tourtelette masquée,Rolinha-rabilonga
-123,Carolinataube,Zenaida+macroura,Mourning Dove,Tortora triste,Zenaida huilota,Tourterelle triste,Rola-carpideira
-124,Wasserralle,Rallus+aquaticus,Water Rail,Porciglione,Rascón europeo,Râle d'eau,Frango-d'água
-125,Wachtelkönig,Crex+crex,Corn Crake,Re di quaglie,Guión de codornices,Râle des genêts,Codornizão
-126,Kleinsumpfhuhn,Porzana+parva,Little Crake,Schiribilla,Polluela bastarda,Marouette poussin,Franga-d'água-bastarda
-127,Zwergsumpfhuhn,Porzana+pusilla,Baillon's Crake,Schiribilla grigiata,Polluela chica,Marouette de Baillon,Franga-d'água-pequena
-128,Tüpfelsumpfhuhn,Porzana+porzana,Spotted Crake,Voltolino,Polluela pintoja,Marouette ponctuée,Franga-d'água-malhada
-129,Carolinasumpfhuhn,Porzana+carolina,Sora,Voltolino americano,Polluela sora,Marouette de Caroline,Franga-d'água-americana
-130,Purpurhuhn,Porphyrio+porphyrio,Western Swamphen,Pollo sultano,Calamón común,Talève sultane,Camão
-131,Bronzesultanshuhn,Porphyrio+alleni,Allen's Gallinule,Pollo sultano di Allen,Calamoncillo africano,Talève d'Allen,Caimão-de-allen
-132,Zwergsultanshuhn,Porphyrio+martinica,Purple Gallinule,Pollo sultano della Martinica,Calamoncillo americano,Talève violacée,Camão-americano
-133,Teichhuhn,Gallinula+chloropus,Common Moorhen,Gallinella d'acqua,Gallineta común,Gallinule poule-d'eau,Galinha-d'água
-134,Kammblässhuhn,Fulica+cristata,Red-knobbed Coot,Folaga crestata,Focha moruna,Foulque à crête,Galeirão-de-crista
-135,Blässhuhn,Fulica+atra,Eurasian Coot,Folaga,Focha común,Foulque macroule,Galeirão-comum
-136,Amerikanisches Blässhuhn,Fulica+americana,American Coot,Folaga americana,Focha americana,Foulque d'Amérique,Galeirão-americano
-137,Schneekranich,Leucogeranus+leucogeranus,Siberian Crane,Gru siberiana,Grulla siberiana,Grue de Sibérie,Grou-siberiano
-138,Kanadakranich,Antigone+canadensis,Sandhill Crane,Gru canadese,Grulla canadiense,Grue du Canada,Grou-americano
-139,Jungfernkranich,Grus+virgo,Demoiselle Crane,Damigella della Numidia,Grulla damisela,Grue demoiselle,Grou-pequeno
-140,Kranich,Grus+grus,Common Crane,Gru,Grulla común,Grue cendrée,Grou-comum
-141,Zwergtaucher,Tachybaptus+ruficollis,Little Grebe,Tuffetto,Zampullín común,Grèbe castagneux,Mergulhão-pequeno
-142,Bindentaucher,Podilymbus+podiceps,Pied-billed Grebe,Podilimbo,Zampullín picogrueso,Grèbe à bec bigarré,Mergulhão-caçador
-143,Rothalstaucher,Podiceps+grisegena,Red-necked Grebe,Svasso collorosso,Somormujo cuellirrojo,Grèbe jougris,Mergulhão-de-faces-brancas
-144,Haubentaucher,Podiceps+cristatus,Great Crested Grebe,Svasso maggiore,Somormujo lavanco,Grèbe huppé,Mergulhão-de-crista
-145,Ohrentaucher,Podiceps+auritus,Horned Grebe,Svasso cornuto,Zampullín cuellirrojo,Grèbe esclavon,Mergulhão-de-penachos
-146,Schwarzhalstaucher,Podiceps+nigricollis,Black-necked Grebe,Svasso piccolo,Zampullín cuellinegro,Grèbe à cou noir,Cagarraz
-147,Rosaflamingo,Phoenicopterus+roseus,Greater Flamingo,Fenicottero,Flamenco común,Flamant rose,Flamingo-comum
-148,Zwergflamingo,Phoeniconaias+minor,Lesser Flamingo,Fenicottero minore,Flamenco enano,Flamant nain,Flamingo-pequeno
-149,Laufhühnchen,Turnix+sylvaticus,Common Buttonquail,Quaglia tridattila,Torillo andaluz,Turnix d'Andalousie,Toirão
-150,Triel,Burhinus+oedicnemus,Eurasian Stone-curlew,Occhione,Alcaraván común,Oedicnème criard,Alcaravão
-151,Austernfischer,Haematopus+ostralegus,Eurasian Oystercatcher,Beccaccia di mare,Ostrero euroasiático,Huîtrier pie,Ostraceiro
-152,Stelzenläufer,Himantopus+himantopus,Black-winged Stilt,Cavaliere d'Italia,Cigüeñuela común,Échasse blanche,Pernilongo
-153,Säbelschnäbler,Recurvirostra+avosetta,Pied Avocet,Avocetta,Avoceta común,Avocette élégante,Alfaiate
-154,Kiebitz,Vanellus+vanellus,Northern Lapwing,Pavoncella,Avefría europea,Vanneau huppé,Abibe
-155,Spornkiebitz,Vanellus+spinosus,Spur-winged Lapwing,Pavoncella armata,Avefría espinosa,Vanneau à éperons,Tui-tui-ferrão
-156,Rotlappenkiebitz,Vanellus+indicus,Red-wattled Lapwing,Pavoncella indiana,Avefría india,Vanneau indien,Abibe-do-índico
-157,Steppenkiebitz,Vanellus+gregarius,Sociable Lapwing,Pavoncella gregaria,Avefría sociable,Vanneau sociable,Abibe-sociável
-158,Weißschwanzkiebitz,Vanellus+leucurus,White-tailed Lapwing,Pavoncella codabianca,Avefría coliblanca,Vanneau à queue blanche,Abibe-de-cauda-branca
-159,Goldregenpfeifer,Pluvialis+apricaria,European Golden Plover,Piviere dorato,Chorlito dorado europeo,Pluvier doré,Tarambola-dourada
-160,Tundra-Goldregenpfeifer,Pluvialis+fulva,Pacific Golden Plover,Piviere orientale,Chorlito dorado siberiano,Pluvier fauve,Tarambola-dourada-siberiana
-161,Prärie-Goldregenpfeifer,Pluvialis+dominica,American Golden Plover,Piviere americano,Chorlito dorado americano,Pluvier bronzé,Batuiruçu
-162,Kiebitzregenpfeifer,Pluvialis+squatarola,Grey Plover,Pivieressa,Chorlito gris,Pluvier argenté,Tarambola-cinzenta
-163,Sandregenpfeifer,Charadrius+hiaticula,Common Ringed Plover,Corriere grosso,Chorlitejo grande,Pluvier grand-gravelot,Borrelho-grande-de-coleira
-164,Amerikanischer Sandregenpfeifer,Charadrius+semipalmatus,Semipalmated Plover,Corriere semipalmato,Chorlitejo semipalmeado,Pluvier semipalmé,Batuíra-de-bando
-165,Flussregenpfeifer,Charadrius+dubius,Little Ringed Plover,Corriere piccolo,Chorlitejo chico,Pluvier petit-gravelot,Borrelho-pequeno-de-coleira
-166,Keilschwanz-Regenpfeifer,Charadrius+vociferus,Killdeer,Corriere vociferatore,Chorlitejo culirrojo,Pluvier kildir,Borrelho-de-coleira-dupla
-167,Seeregenpfeifer,Charadrius+alexandrinus,Kentish Plover,Fratino,Chorlitejo patinegro,Pluvier à collier interrompu,Borrelho-de-coleira-interrompida
-168,Mongolenregenpfeifer,Charadrius+mongolus,Lesser Sand Plover,Corriere mongolo,Chorlitejo mongol chico,Pluvier de Mongolie,Borrelho-mongol
-169,Wüstenregenpfeifer,Charadrius+leschenaultii,Greater Sand Plover,Corriere di Leschenault,Chorlitejo mongol grande,Pluvier de Leschenault,Borrelho-grande-de-areia
-170,Wermutregenpfeifer,Charadrius+asiaticus,Caspian Plover,Corriere asiatico,Chorlitejo asiático,Pluvier asiatique,Borrelho-asiático
-171,Mornellregenpfeifer,Charadrius+morinellus,Eurasian Dotterel,Piviere tortolino,Chorlito carambolo,Pluvier guignard,Borrelho-ruivo
-172,Prärieläufer,Bartramia+longicauda,Upland Sandpiper,Piro piro codalunga,Correlimos batitú,Maubèche des champs,Maçarico-do-campo
-173,Regenbrachvogel,Numenius+phaeopus,Whimbrel,Chiurlo piccolo,Zarapito trinador,Courlis corlieu,Maçarico-galego
-174,Zwergbrachvogel,Numenius+minutus,Little Curlew,Chiurlo minimo,Zarapito chico,Courlis nain,Maçarico-pequeno
-175,Eskimobrachvogel,Numenius+borealis,Eskimo Curlew,Chiurlo eschimese,Zarapito esquimal,Courlis esquimau,Maçarico-esquimó
-176,Dünnschnabel-Brachvogel,Numenius+tenuirostris,Slender-billed Curlew,Chiurlottello,Zarapito fino,Courlis à bec grêle,Maçarico-de-bico-fino
-177,Brachvogel,Numenius+arquata,Eurasian Curlew,Chiurlo maggiore,Zarapito real,Courlis cendré,Maçarico-real
-178,Pfuhlschnepfe,Limosa+lapponica,Bar-tailed Godwit,Pittima minore,Aguja colipinta,Barge rousse,Fuselo
-179,Uferschnepfe,Limosa+limosa,Black-tailed Godwit,Pittima reale,Aguja colinegra,Barge à queue noire,Milherango
-180,Hudsonschnepfe,Limosa+haemastica,Hudsonian Godwit,Pittima hudsonica,Aguja café,Barge hudsonienne,Maçaricão-de-bico-virado
-181,Steinwälzer,Arenaria+interpres,Ruddy Turnstone,Voltapietre,Vuelvepiedras común,Tournepierre à collier,Rola-do-mar
-182,Anadyrknutt,Calidris+tenuirostris,Great Knot,Piovanello maggiore orientale,Correlimos grande,Bécasseau de l'Anadyr,Seixoeira-grande
-183,Knutt,Calidris+canutus,Red Knot,Piovanello maggiore,Correlimos gordo,Bécasseau maubèche,Seixoeira
-184,Kampfläufer,Calidris+pugnax,Ruff,Combattente,Combatiente,Combattant varié,Combatente
-185,Sumpfläufer,Calidris+falcinellus,Broad-billed Sandpiper,Gambecchio frullino,Correlimos falcinelo,Bécasseau falcinelle,Pilrito-de-bico-grosso
-186,Spitzschwanz-Strandläufer,Calidris+acuminata,Sharp-tailed Sandpiper,Piovanello acuminato,Correlimos acuminado,Bécasseau à queue pointue,Pilrito-acuminado
-187,Bindenstrandläufer,Calidris+himantopus,Stilt Sandpiper,Piovanello zampelunghe,Correlimos zancolín,Bécasseau à échasses,Pilrito-pernilongo
-188,Sichelstrandläufer,Calidris+ferruginea,Curlew Sandpiper,Piovanello comune,Correlimos zarapitín,Bécasseau cocorli,Pilrito-de-bico-comprido
-189,Temminckstrandläufer,Calidris+temminckii,Temminck's Stint,Gambecchio nano,Correlimos de Temminck,Bécasseau de Temminck,Pilrito-de-temminck
-190,Langzehen-Strandläufer,Calidris+subminuta,Long-toed Stint,Gambecchio dita lunghe,Correlimos dedilargo,Bécasseau à longs doigts,Pilrito-de-dedos-compridos
-191,Rotkehl-Strandläufer,Calidris+ruficollis,Red-necked Stint,Gambecchio collorosso,Correlimos cuellirrojo,Bécasseau à col roux,Pilrito-de-pescoço-ruivo
-192,Sanderling,Calidris+alba,Sanderling,Piovanello tridattilo,Correlimos tridáctilo,Bécasseau sanderling,Pilrito-das-praias
-193,Alpenstrandläufer,Calidris+alpina,Dunlin,Piovanello pancianera,Correlimos común,Bécasseau variable,Pilrito-de-peito-preto
-194,Meerstrandläufer,Calidris+maritima,Purple Sandpiper,Piovanello violetto,Correlimos oscuro,Bécasseau violet,Pilrito-escuro
-195,Bairdstrandläufer,Calidris+bairdii,Baird's Sandpiper,Gambecchio di Baird,Correlimos de Baird,Bécasseau de Baird,Pilrito-de-bico-fino
-196,Zwergstrandläufer,Calidris+minuta,Little Stint,Gambecchio comune,Correlimos menudo,Bécasseau minute,Pilrito-pequeno
-197,Wiesenstrandläufer,Calidris+minutilla,Least Sandpiper,Gambecchio americano,Correlimos menudillo,Bécasseau minuscule,Pilrito-anão
-198,Weißbürzel-Strandläufer,Calidris+fuscicollis,White-rumped Sandpiper,Gambecchio di Bonaparte,Correlimos culiblanco,Bécasseau à croupion blanc,Pilrito-de-sobre-branco
-199,Grasläufer,Calidris+subruficollis,Buff-breasted Sandpiper,Piro piro fulvo,Correlimos canelo,Bécasseau roussâtre,Pilrito-acanelado
-200,Graubrust-Strandläufer,Calidris+melanotos,Pectoral Sandpiper,Piovanello pettorale,Correlimos pectoral,Bécasseau à poitrine cendrée,Pilrito-de-colete
-201,Sandstrandläufer,Calidris+pusilla,Semipalmated Sandpiper,Gambecchio semipalmato,Correlimos semipalmeado,Bécasseau semipalmé,Pilrito-rasteirinho
-202,Bergstrandläufer,Calidris+mauri,Western Sandpiper,Gambecchio occidentale,Correlimos de Alaska,Bécasseau d'Alaska,Pilrito-miúdo
-203,Tundraschlammläufer,Limnodromus+scolopaceus,Long-billed Dowitcher,Limnodromo pettorossiccio,Agujeta escolopácea,Bécassin à long bec,Maçarico-de-bico-comprido
-204,Moorschlammläufer,Limnodromus+griseus,Short-billed Dowitcher,Limnodromo becco corto,Agujeta gris,Bécassin roux,Maçarico-de-bico-curto
-205,Waldschnepfe,Scolopax+rusticola,Eurasian Woodcock,Beccaccia,Chocha perdiz,Bécasse des bois,Galinhola
-206,Zwergschnepfe,Lymnocryptes+minimus,Jack Snipe,Frullino,Agachadiza chica,Bécassine sourde,Narceja-galega
-207,Doppelschnepfe,Gallinago+media,Great Snipe,Croccolone,Agachadiza real,Bécassine double,Narceja-real
-208,Bekassine,Gallinago+gallinago,Common Snipe,Beccaccino,Agachadiza común,Bécassine des marais,Narceja
-209,Terekwasserläufer,Xenus+cinereus,Terek Sandpiper,Piro piro del Terek,Andarríos del Terek,Chevalier bargette,Maçarico-sovela
-210,Wilsonwassertreter,Phalaropus+tricolor,Wilson's Phalarope,Falaropo di Wilson,Falaropo tricolor,Phalarope de Wilson,Pisa-n'água
-211,Odinshühnchen,Phalaropus+lobatus,Red-necked Phalarope,Falaropo beccosottile,Falaropo picofino,Phalarope à bec étroit,Falaropo-de-bico-fino
-212,Thorshühnchen,Phalaropus+fulicarius,Red Phalarope,Falaropo beccolargo,Falaropo picogrueso,Phalarope à bec large,Falaropo-de-bico-grosso
-213,Flussuferläufer,Actitis+hypoleucos,Common Sandpiper,Piro piro piccolo,Andarríos chico,Chevalier guignette,Maçarico-das-rochas
-214,Drosseluferläufer,Actitis+macularius,Spotted Sandpiper,Piro piro macchiato,Andarríos maculado,Chevalier grivelé,Maçarico-pintado
-215,Waldwasserläufer,Tringa+ochropus,Green Sandpiper,Piro piro culbianco,Andarríos grande,Chevalier cul-blanc,Maçarico-bique-bique
-216,Einsamer Wasserläufer,Tringa+solitaria,Solitary Sandpiper,Piro piro solitario,Andarríos solitario,Chevalier solitaire,Maçarico-solitário
-217,Grauschwanz-Wasserläufer,Tringa+brevipes,Grey-tailed Tattler,Piro piro siberiano,Playero siberiano,Chevalier de Sibérie,Maçarico-de-cauda-cinzenta
-218,Gelbschenkel,Tringa+flavipes,Lesser Yellowlegs,Totano zampegialle minore,Archibebe patigualdo chico,Petit Chevalier,Perna-amarela-pequeno
-219,Rotschenkel,Tringa+totanus,Common Redshank,Pettegola,Archibebe común,Chevalier gambette,Perna-vermelha
-220,Teichwasserläufer,Tringa+stagnatilis,Marsh Sandpiper,Albastrello,Archibebe fino,Chevalier stagnatile,Perna-verde-fino
-221,Bruchwasserläufer,Tringa+glareola,Wood Sandpiper,Piro piro boschereccio,Andarríos bastardo,Chevalier sylvain,Maçarico-de-dorso-malhado
-222,Dunkelwasserläufer,Tringa+erythropus,Spotted Redshank,Totano moro,Archibebe oscuro,Chevalier arlequin,Perna-vermelha-bastardo
-223,Grünschenkel,Tringa+nebularia,Common Greenshank,Pantana,Archibebe claro,Chevalier aboyeur,Perna-verde-comum
-224,Großer Gelbschenkel,Tringa+melanoleuca,Greater Yellowlegs,Totano zampegialle maggiore,Archibebe patigualdo grande,Grand Chevalier,Perna-amarela-grande
-225,Reiherläufer,Dromas+ardeola,Crab Plover,Drome,Dromas,Drome ardéole,Caranguejeiro
-226,Rennvogel,Cursorius+cursor,Cream-colored Courser,Corrione biondo,Corredor sahariano,Courvite isabelle,Corredor
-227,Rotflügel-Brachschwalbe,Glareola+pratincola,Collared Pratincole,Pernice di mare,Canastera común,Glaréole à collier,Perdiz-do-mar
-228,Orientbrachschwalbe,Glareola+maldivarum,Oriental Pratincole,Pernice di mare delle Maldive,Canastera oriental,Glaréole orientale,Perdiz-do-mar-oriental
-229,Schwarzflügel-Brachschwalbe,Glareola+nordmanni,Black-winged Pratincole,Pernice di mare orientale,Canastera alinegra,Glaréole à ailes noires,Perdiz-do-mar-d'asa-preta
-230,Dreizehenmöwe,Rissa+tridactyla,Black-legged Kittiwake,Gabbiano tridattilo,Gaviota tridáctila,Mouette tridactyle,Gaivota-tridáctila
-231,Elfenbeinmöwe,Pagophila+eburnea,Ivory Gull,Gabbiano eburneo,Gaviota marfil,Mouette blanche,Gaivota-marfim
-232,Schwalbenmöwe,Xema+sabini,Sabine's Gull,Gabbiano di Sabine,Gaviota de Sabine,Mouette de Sabine,Gaivota-de-sabine
-233,Dünnschnabelmöwe,Chroicocephalus+genei,Slender-billed Gull,Gabbiano roseo,Gaviota picofina,Goéland railleur,Gaivota-de-bico-fino
-234,Bonapartemöwe,Chroicocephalus+philadelphia,Bonaparte's Gull,Gabbiano di Bonaparte,Gaviota de Bonaparte,Mouette de Bonaparte,Guincho-americano
-235,Lachmöwe,Chroicocephalus+ridibundus,Black-headed Gull,Gabbiano comune,Gaviota reidora,Mouette rieuse,Guincho-comum
-236,Zwergmöwe,Hydrocoloeus+minutus,Little Gull,Gabbianello,Gaviota enana,Mouette pygmée,Gaivota-pequena
-237,Rosenmöwe,Rhodostethia+rosea,Ross's Gull,Gabbiano di Ross,Gaviota rosada,Mouette rosée,Gaivota-rosada
-238,Aztekenmöwe,Leucophaeus+atricilla,Laughing Gull,Gabbiano sghignazzante,Gaviota guanaguanare,Mouette atricille,Gaivota-alegre
-239,Präriemöwe,Leucophaeus+pipixcan,Franklin's Gull,Gabbiano di Franklin,Gaviota pipizcan,Mouette de Franklin,Gaivota-das-pradarias
-240,Korallenmöwe,Ichthyaetus+audouinii,Audouin's Gull,Gabbiano corso,Gaviota de Audouin,Goéland d'Audouin,Gaivota-de-audouin
-241,Schwarzkopfmöwe,Ichthyaetus+melanocephalus,Mediterranean Gull,Gabbiano corallino,Gaviota cabecinegra,Mouette mélanocéphale,Gaivota-de-cabeça-preta
-242,Fischmöwe,Ichthyaetus+ichthyaetus,Pallas's Gull,Gabbiano di Pallas,Gavión cabecinegro,Goéland ichthyaète,Gaivotão-de-cabeça-preta
-243,Sturmmöwe,Larus+canus,Mew Gull,Gavina,Gaviota cana,Goéland cendré,Famego
-244,Ringschnabelmöwe,Larus+delawarensis,Ring-billed Gull,Gavina americana,Gaviota de Delaware,Goéland à bec cerclé,Gaivota-de-bico-riscado
-245,Mantelmöwe,Larus+marinus,Great Black-backed Gull,Mugnaiaccio,Gavión atlántico,Goéland marin,Gaivotão-real
-246,Beringmöwe,Larus+glaucescens,Glaucous-winged Gull,Gabbiano ali glauche,Gaviota de Bering,Goéland à ailes grises,Gaivota-do-mar-de-bering
-247,Eismöwe,Larus+hyperboreus,Glaucous Gull,Gabbiano glauco,Gavión hiperbóreo,Goéland bourgmestre,Gaivotão-branco
-248,Polarmöwe,Larus+glaucoides,Iceland Gull,Gabbiano d'Islanda,Gaviota groenlandesa,Goéland arctique,Gaivota-branca
-249,Silbermöwe,Larus+argentatus,European Herring Gull,Gabbiano reale nordico,Gaviota argéntea,Goéland argenté,Gaivota-prateada
-250,Kanadamöwe,Larus+smithsonianus,American Herring Gull,Gabbiano americano,Gaviota argéntea americana,Goéland d'Amérique,Gaivota-prateada-americana
-251,Steppenmöwe,Larus+cachinnans,Caspian Gull,Gabbiano reale pontico,Gaviota del Caspio,Goéland pontique,Gaivota-do-cáspio
-252,Mittelmeermöwe,Larus+michahellis,Yellow-legged Gull,Gabbiano reale,Gaviota patiamarilla,Goéland leucophée,Gaivota-de-patas-amarelas
-253,Armenienmöwe,Larus+armenicus,Armenian Gull,Gabbiano d'Armenia,Gaviota armenia,Goéland d'Arménie,Gaivota-arménia
-254,Heringsmöwe,Larus+fuscus,Lesser Black-backed Gull,Zafferano,Gaviota sombría,Goéland brun,Gaivota-d'asa-escura
-255,Lachseeschwalbe,Gelochelidon+nilotica,Gull-billed Tern,Sterna zampenere,Pagaza piconegra,Sterne hansel,Tagaz
-256,Raubseeschwalbe,Hydroprogne+caspia,Caspian Tern,Sterna maggiore,Pagaza piquirroja,Sterne caspienne,Garajau-grande
-257,Königsseeschwalbe,Thalasseus+maximus,Royal Tern,Sterna reale,Charrán real americano,Sterne royale,Garajau-real
-258,Rüppellseeschwalbe,Thalasseus+bengalensis,Lesser Crested Tern,Sterna di Rueppell,Charrán bengalí,Sterne voyageuse,Garajau-pequeno
-259,Brandseeschwalbe,Thalasseus+sandvicensis,Sandwich Tern,Beccapesci,Charrán patinegro,Sterne caugek,Garajau-de-bico-preto
-260,Schmuckseeschwalbe,Thalasseus+elegans,Elegant Tern,Sterna elegante,Charrán elegante,Sterne élégante,Garajau-elegante
-261,Zwergseeschwalbe,Sternula+albifrons,Little Tern,Fraticello,Charrancito común,Sterne naine,Chilreta
-262,Zügelseeschwalbe,Onychoprion+anaethetus,Bridled Tern,Sterna dalle redini,Charrán embridado,Sterne bridée,Garajau-de-dorso-castanho
-263,Rußseeschwalbe,Onychoprion+fuscatus,Sooty Tern,Sterna scura,Charrán sombrío,Sterne fuligineuse,Garajau-de-dorso-preto
-264,Rosenseeschwalbe,Sterna+dougallii,Roseate Tern,Sterna di Dougall,Charrán rosado,Sterne de Dougall,Garajau-rosado
-265,Flussseeschwalbe,Sterna+hirundo,Common Tern,Sterna comune,Charrán común,Sterne pierregarin,Gaivina-comum
-266,Küstenseeschwalbe,Sterna+paradisaea,Arctic Tern,Sterna codalunga,Charrán ártico,Sterne arctique,Gaivina-do-árctico
-267,Forsterseeschwalbe,Sterna+forsteri,Forster's Tern,Sterna di Forster,Charrán de Forster,Sterne de Forster,Gaivina-de-forster
-268,Weißbart-Seeschwalbe,Chlidonias+hybrida,Whiskered Tern,Mignattino piombato,Fumarel cariblanco,Guifette moustac,Gaivina-dos-pauis
-269,Weißflügel-Seeschwalbe,Chlidonias+leucopterus,White-winged Tern,Mignattino alibianche,Fumarel aliblanco,Guifette leucoptère,Gaivina-d'asa-branca
-270,Trauerseeschwalbe,Chlidonias+niger,Black Tern,Mignattino comune,Fumarel común,Guifette noire,Gaivina-preta
-271,Antarktikskua,Stercorarius+maccormicki,South Polar Skua,Stercorario di McCormick,Págalo polar,Labbe de McCormick,Alcaide-do-antárctico
-272,Subantarktikskua,Stercorarius+antarcticus,Brown Skua,Stercorario antartico,Págalo subantártico,Labbe antarctique,Alcaide-castanho
-273,Skua,Stercorarius+skua,Great Skua,Stercorario maggiore,Págalo grande,Grand Labbe,Alcaide
-274,Spatelraubmöwe,Stercorarius+pomarinus,Pomarine Jaeger,Stercorario mezzano,Págalo pomarino,Labbe pomarin,Moleiro-do-árctico
-275,Schmarotzerraubmöwe,Stercorarius+parasiticus,Parasitic Jaeger,Labbo,Págalo parásito,Labbe parasite,Moleiro-pequeno
-276,Falkenraubmöwe,Stercorarius+longicaudus,Long-tailed Jaeger,Labbo codalunga,Págalo rabero,Labbe à longue queue,Moleiro-rabilongo
-277,Krabbentaucher,Alle+alle,Little Auk,Gazza marina minore,Mérgulo atlántico,Mergule nain,Torda-anã
-278,Dickschnabellumme,Uria+lomvia,Thick-billed Murre,Uria di Brünnich,Arao de Brünnich,Guillemot de Brünnich,Airo-de-freio
-279,Trottellumme,Uria+aalge,Common Murre,Uria,Arao común,Guillemot marmette,Airo
-280,Tordalk,Alca+torda,Razorbill,Gazza marina,Alca común,Petit Pingouin,Torda-mergulheira
-281,Gryllteiste,Cepphus+grylle,Black Guillemot,Uria nera,Arao aliblanco,Guillemot à miroir,Airo-d'asa-branca
-282,Langschnabelalk,Brachyramphus+perdix,Long-billed Murrelet,Urietta beccolungo,Mérgulo jaspeado asiático,Guillemot à long bec,Torda-marmorada-de-bico-longo
-283,Silberalk,Synthliboramphus+antiquus,Ancient Murrelet,Urietta antica,Mérgulo antiguo,Guillemot à cou blanc,Torda-antiga
-284,Papageitaucher,Fratercula+arctica,Atlantic Puffin,Pulcinella di mare,Frailecillo atlántico,Macareux moine,Papagaio-do-mar
-285,Rotschnabel-Tropikvogel,Phaethon+aethereus,Red-billed Tropicbird,Fetonte becco rosso,Rabijunco etéreo,Phaéton à bec rouge,Rabijunco
-286,Sterntaucher,Gavia+stellata,Red-throated Loon,Strolaga minore,Colimbo chico,Plongeon catmarin,Mobelha-pequena
-287,Prachttaucher,Gavia+arctica,Black-throated Loon,Strolaga mezzana,Colimbo ártico,Plongeon arctique,Mobelha-de-garganta-preta
-288,Pazifiktaucher,Gavia+pacifica,Pacific Loon,Strolaga del Pacifico,Colimbo del Pacífico,Plongeon du Pacifique,Mobelha-do-pacífico
-289,Eistaucher,Gavia+immer,Common Loon,Strolaga maggiore,Colimbo grande,Plongeon huard,Mobelha-grande
-290,Gelbschnabeltaucher,Gavia+adamsii,Yellow-billed Loon,Strolaga beccogiallo,Colimbo de Adams,Plongeon à bec blanc,Mobelha-de-bico-amarelo
-291,Buntfuß-Sturmschwalbe,Oceanites+oceanicus,Wilson's Storm Petrel,Uccello delle tempeste di Wilson,Paíño de Wilson,Océanite de Wilson,Casquilho
-292,Weißgesicht-Sturmschwalbe,Pelagodroma+marina,White-faced Storm Petrel,Uccello delle tempeste facciabianca,Paíño pechialbo,Océanite frégate,Calca-mar
-293,Schwarzbrauenalbatros,Thalassarche+melanophris,Black-browed Albatross,Albatro sopracciglineri,Albatros ojeroso,Albatros à sourcils noirs,Albatroz-de-sobrancelha
-294,Atlantik-Gelbnasenalbatros,Thalassarche+chlororhynchos,Atlantic Yellow-nosed Albatross,Albatro beccogiallo atlantico,Albatros clororrinco,Albatros à nez jaune,Albatroz-de-nariz-amarelo
-295,Sturmschwalbe,Hydrobates+pelagicus,European Storm Petrel,Uccello delle tempeste,Paíño europeo,Océanite tempête,Alma-de-mestre
-296,Madeirawellenläufer,Oceanodroma+castro,Band-rumped Storm Petrel,Uccello delle tempeste di Madeira,Paíño de Madeira,Océanite de Castro,Roquinho
-297,Swinhoewellenläufer,Oceanodroma+monorhis,Swinhoe's Storm Petrel,Uccello delle tempeste di Swinhoe,Paíño de Swinhoe,Océanite de Swinhoe,Painho-de-swinhoe
-298,Wellenläufer,Oceanodroma+leucorhoa,Leach's Storm Petrel,Uccello delle tempeste codaforcuta,Paíño boreal,Océanite cul-blanc,Painho-de-cauda-forcada
-299,Eissturmvogel,Fulmarus+glacialis,Northern Fulmar,Fulmaro,Fulmar boreal,Fulmar boréal,Pombalete
-300,Kapverdensturmvogel,Pterodroma+feae,Fea's Petrel,Petrello di Fea,Petrel gon-gon,Pétrel gongon,Freira-do-bugio
-301,Corysturmtaucher,Calonectris+borealis,Cory's Shearwater,Berta maggiore atlantica,Pardela cenicienta atlántica,Puffin cendré,Cagarra
-302,Dunkelsturmtaucher,Ardenna+grisea,Sooty Shearwater,Berta grigia,Pardela sombría,Puffin fuligineux,Pardela-preta
-303,Kappensturmtaucher,Ardenna+gravis,Great Shearwater,Berta dell'Atlantico,Pardela capirotada,Puffin majeur,Pardela-de-barrete
-304,Atlantiksturmtaucher,Puffinus+puffinus,Manx Shearwater,Berta minore atlantica,Pardela pichoneta,Puffin des Anglais,Fura-bucho-do-atlântico
-305,Mittelmeer-Sturmtaucher,Puffinus+yelkouan,Yelkouan Shearwater,Berta minore,Pardela mediterránea,Puffin yelkouan,Fura-bucho-do-mediterrâneo
-306,Balearensturmtaucher,Puffinus+mauretanicus,Balearic Shearwater,Berta delle Baleari,Pardela balear,Puffin des Baléares,Fura-bucho-das-baleares
-307,Barolosturmtaucher,Puffinus+baroli,Barolo Shearwater,Berta di Macaronesia,Pardela chica,Puffin de Macaronésie,Pintainho
-308,Bulwersturmvogel,Bulweria+bulwerii,Bulwer's Petrel,Berta di Bulwer,Petrel de Bulwer,Pétrel de Bulwer,Alma-negra
-309,Nimmersatt,Mycteria+ibis,Yellow-billed Stork,Tantalo africano,Tántalo africano,Tantale ibis,Cegonha-de-bico-amarelo
-310,Schwarzstorch,Ciconia+nigra,Black Stork,Cicogna nera,Cigüeña negra,Cigogne noire,Cegonha-preta
-311,Weißstorch,Ciconia+ciconia,White Stork,Cicogna bianca,Cigüeña blanca,Cigogne blanche,Cegonha-branca
-312,Adlerfregattvogel,Fregata+aquila,Ascension Frigatebird,Fregata dell'Ascensione,Rabihorcado de Ascensión,Frégate aigle-de-mer,Fragata-da-ascensão
-313,Prachtfregattvogel,Fregata+magnificens,Magnificent Frigatebird,Fregata magnifica,Rabihorcado magnífico,Frégate superbe,Rabiforcado-magnífico
-314,Basstölpel,Morus+bassanus,Northern Gannet,Sula,Alcatraz atlántico,Fou de Bassan,Alcatraz
-315,Zwergscharbe,Microcarbo+pygmaeus,Pygmy Cormorant,Marangone minore,Cormorán pigmeo,Cormoran pygmée,Corvo-marinho-pigmeu
-316,Ohrenscharbe,Phalacrocorax+auritus,Double-crested Cormorant,Marangone orecchiuto,Cormorán orejudo,Cormoran à aigrettes,Corvo-marinho-d'orelhas
-317,Krähenscharbe,Phalacrocorax+aristotelis,European Shag,Marangone dal ciuffo,Cormorán moñudo,Cormoran huppé,Galheta
-318,Kormoran,Phalacrocorax+carbo,Great Cormorant,Cormorano,Cormorán grande,Grand Cormoran,Corvo-marinho-comum
-319,Waldrapp,Geronticus+eremita,Northern Bald Ibis,Ibis eremita,Ibis eremita,Ibis chauve,Íbis-pelada
-320,Sichler,Plegadis+falcinellus,Glossy Ibis,Mignattaio,Morito común,Ibis falcinelle,Íbis-preta
-321,Löffler,Platalea+leucorodia,Eurasian Spoonbill,Spatola,Espátula común,Spatule blanche,Colhereiro
-322,Rohrdommel,Botaurus+stellaris,Eurasian Bittern,Tarabuso,Avetoro común,Butor étoilé,Abetouro
-323,Nordamerikanische Rohrdommel,Botaurus+lentiginosus,American Bittern,Tarabuso americano,Avetoro lentiginoso,Butor d'Amérique,Abetouro-americano
-324,Zwergdommel,Ixobrychus+minutus,Little Bittern,Tarabusino,Avetorillo común,Blongios nain,Garçote
-325,Nachtreiher,Nycticorax+nycticorax,Black-crowned Night Heron,Nitticora,Martinete común,Bihoreau gris,Goraz
-326,Grünreiher,Butorides+virescens,Green Heron,Airone verde,Garcilla verde,Héron vert,Socó-mirim
-327,Rallenreiher,Ardeola+ralloides,Squacco Heron,Sgarza ciuffetto,Garcilla cangrejera,Crabier chevelu,Papa-ratos
-328,Kuhreiher,Bubulcus+ibis,Western Cattle Egret,Airone guardabuoi,Garcilla bueyera,Héron garde-boeufs,Carraceiro
-329,Graureiher,Ardea+cinerea,Grey Heron,Airone cenerino,Garza real,Héron cendré,Garça-real
-330,Purpurreiher,Ardea+purpurea,Purple Heron,Airone rosso,Garza imperial,Héron pourpré,Garça-vermelha
-331,Silberreiher,Ardea+alba,Great Egret,Airone bianco maggiore,Garceta grande,Grande Aigrette,Garça-branca-grande
-332,Blaureiher,Egretta+caerulea,Little Blue Heron,Airone azzurro minore,Garceta azul,Aigrette bleue,Garça-morena
-333,Schmuckreiher,Egretta+thula,Snowy Egret,Garzetta americana,Garceta nívea,Aigrette neigeuse,Garça-branca-americana
-334,Seidenreiher,Egretta+garzetta,Little Egret,Garzetta,Garceta común,Aigrette garzette,Garça-branca-pequena
-335,Küstenreiher,Egretta+gularis,Western Reef Heron,Airone schistaceo,Garceta dimorfa,Aigrette à gorge blanche,Garça-dos-recifes-ocidental
-336,Rosapelikan,Pelecanus+onocrotalus,Great White Pelican,Pellicano comune,Pelícano común,Pélican blanc,Pelicano-branco
-337,Rötelpelikan,Pelecanus+rufescens,Pink-backed Pelican,Pellicano rossiccio,Pelícano rosado,Pélican gris,Pelicano-cinzento
-338,Krauskopfpelikan,Pelecanus+crispus,Dalmatian Pelican,Pellicano riccio,Pelícano ceñudo,Pélican frisé,Pelicano-crespo
-339,Rabengeier,Coragyps+atratus,Black Vulture,Urubù testanera,Zopilote negro,Urubu noir,Urubu-de-cabeça-preta
-340,Fischadler,Pandion+haliaetus,Osprey,Falco pescatore,Águila pescadora,Balbuzard pêcheur,Águia-pesqueira
-341,Gleitaar,Elanus+caeruleus,Black-winged Kite,Nibbio bianco,Elanio común,Élanion blanc,Peneireiro-cinzento
-342,Bartgeier,Gypaetus+barbatus,Bearded Vulture,Gipeto,Quebrantahuesos,Gypaète barbu,Quebra-ossos
-343,Schmutzgeier,Neophron+percnopterus,Egyptian Vulture,Capovaccaio,Alimoche común,Vautour percnoptère,Britango
-344,Wespenbussard,Pernis+apivorus,European Honey Buzzard,Falco pecchiaiolo,Abejero europeo,Bondrée apivore,Bútio-vespeiro-ocidental
-345,Weißrückengeier,Gyps+africanus,White-backed Vulture,Grifone dorsobianco africano,Buitre dorsiblanco africano,Vautour africain,Grifo-africano
-346,Gänsegeier,Gyps+fulvus,Griffon Vulture,Grifone,Buitre leonado,Vautour fauve,Grifo-comum
-347,Mönchsgeier,Aegypius+monachus,Cinereous Vulture,Avvoltoio monaco,Buitre negro,Vautour moine,Abutre-preto
-348,Schlangenadler,Circaetus+gallicus,Short-toed Snake Eagle,Biancone,Culebrera europea,Circaète Jean-le-Blanc,Águia-cobreira
-349,Schreiadler,Clanga+pomarina,Lesser Spotted Eagle,Aquila anatraia minore,Águila pomerana,Aigle pomarin,Águia-da-pomerânia
-350,Schelladler,Clanga+clanga,Greater Spotted Eagle,Aquila anatraia maggiore,Águila moteada,Aigle criard,Águia-malhada
-351,Zwergadler,Hieraaetus+pennatus,Booted Eagle,Aquila minore,Águila calzada,Aigle botté,Águia-calçada
-352,Savannenadler,Aquila+rapax,Tawny Eagle,Aquila rapace,Águila rapaz,Aigle ravisseur,Águia-rapace
-353,Steppenadler,Aquila+nipalensis,Steppe Eagle,Aquila delle steppe,Águila esteparia,Aigle des steppes,Águia-das-estepes
-354,Spanischer Kaiseradler,Aquila+adalberti,Spanish Imperial Eagle,Aquila imperiale iberica,Águila imperial ibérica,Aigle ibérique,Águia-imperial-ibérica
-355,Kaiseradler,Aquila+heliaca,Eastern Imperial Eagle,Aquila imperiale,Águila imperial oriental,Aigle impérial,Águia-imperial-oriental
-356,Steinadler,Aquila+chrysaetos,Golden Eagle,Aquila reale,Águila real,Aigle royal,Águia-real
-357,Habichtsadler,Aquila+fasciata,Bonelli's Eagle,Aquila di Bonelli,Águila perdicera,Aigle de Bonelli,Águia-perdigueira
-358,Schikrasperber,Accipiter+badius,Shikra,Sparviero shikra,Gavilán chikra,Épervier shikra,Gavião-chicra
-359,Kurzfangsperber,Accipiter+brevipes,Levant Sparrowhawk,Sparviero levantino,Gavilán griego,Épervier à pieds courts,Gavião-grego
-360,Sperber,Accipiter+nisus,Eurasian Sparrowhawk,Sparviere,Gavilán común,Épervier d'Europe,Gavião
-361,Habicht,Accipiter+gentilis,Northern Goshawk,Astore,Azor común,Autour des palombes,Northern Goshawk
-362,Rohrweihe,Circus+aeruginosus,Western Marsh Harrier,Falco di palude,Aguilucho lagunero occidental,Busard des roseaux,Águia-sapeira
-363,Kornweihe,Circus+cyaneus,Hen Harrier,Albanella reale,Aguilucho pálido,Busard Saint-Martin,Tartaranhão-cinzento
-364,Hudsonweihe,Circus+hudsonius,Northern Harrier,Albanella americana,Aguilucho de Hudson,Busard des marais,Tartaranhão-cinzento-americano
-365,Steppenweihe,Circus+macrourus,Pallid Harrier,Albanella pallida,Aguilucho papialbo,Busard pâle,Tartaranhão-pálido
-366,Wiesenweihe,Circus+pygargus,Montagu's Harrier,Albanella minore,Aguilucho cenizo,Busard cendré,Águia-caçadeira
-367,Rotmilan,Milvus+milvus,Red Kite,Nibbio reale,Milano real,Milan royal,Milhafre-real
-368,Schwarzmilan,Milvus+migrans,Black Kite,Nibbio bruno,Milano negro,Milan noir,Milhafre-preto
-369,Bindenseeadler,Haliaeetus+leucoryphus,Pallas's Fish Eagle,Aquila di mare di Pallas,Pigargo de Pallas,Pygargue de Pallas,Pigargo-de-pallas
-370,Seeadler,Haliaeetus+albicilla,White-tailed Eagle,Aquila di mare,Pigargo europeo,Pygargue à queue blanche,Pigargo
-371,Weißkopf-Seeadler,Haliaeetus+leucocephalus,Bald Eagle,Aquila di mare testabianca,Pigargo americano,Pygargue à tête blanche,Pigargo-americano
-372,Raufußbussard,Buteo+lagopus,Rough-legged Buzzard,Poiana calzata,Busardo calzado,Buse pattue,Bútio-calçado
-373,Adlerbussard,Buteo+rufinus,Long-legged Buzzard,Poiana codabianca,Busardo moro,Buse féroce,Búteo-mouro
-374,Mäusebussard,Buteo+buteo,Common Buzzard,Poiana,Busardo ratonero,Buse variable,Águia-d'asa-redonda
-375,Schleiereule,Tyto+alba,Barn Owl,Barbagianni,Lechuza común,Effraie des clochers,Coruja-das-torres
-376,Streifen-Zwergohreule,Otus+brucei,Pallid Scops Owl,Assiolo pallido,Autillo pálido,Petit-duc de Bruce,Mocho-pálido
-377,Zwergohreule,Otus+scops,Eurasian Scops Owl,Assiolo,Autillo europeo,Petit-duc scops,Mocho-d'orelhas
-378,Schneeeule,Bubo+scandiacus,Snowy Owl,Civetta delle nevi,Búho nival,Harfang des neiges,Coruja-das-neves
-379,Uhu,Bubo+bubo,Eurasian Eagle-Owl,Gufo reale,Búho real,Grand-duc d'Europe,Bufo-real
-380,Fischuhu,Ketupa+zeylonensis,Brown Fish Owl,Gufo pescatore bruno,Búho pescador de Ceilán,Kétoupa brun,Bufo-pescador
-381,Waldkauz,Strix+aluco,Tawny Owl,Allocco,Cárabo común,Chouette hulotte,Coruja-do-mato
-382,Habichtskauz,Strix+uralensis,Ural Owl,Allocco degli Urali,Cárabo uralense,Chouette de l'Oural,Coruja-dos-urales
-383,Bartkauz,Strix+nebulosa,Great Grey Owl,Allocco di Lapponia,Cárabo lapón,Chouette lapone,Coruja-cinzenta
-384,Sperbereule,Surnia+ulula,Northern Hawk Owl,Ulula,Lechuza gavilana,Épervière boréale,Mocho-rabilongo
-385,Sperlingskauz,Glaucidium+passerinum,Eurasian Pygmy Owl,Civetta nana,Mochuelo chico,Chevêchette d'Europe,Mocho-anão
-386,Steinkauz,Athene+noctua,Little Owl,Civetta,Mochuelo europeo,Chevêche d'Athéna,Mocho-galego
-387,Raufußkauz,Aegolius+funereus,Boreal Owl,Civetta capogrosso,Mochuelo boreal,Nyctale de Tengmalm,Mocho-funéreo
-388,Waldohreule,Asio+otus,Long-eared Owl,Gufo comune,Búho chico,Hibou moyen-duc,Bufo-pequeno
-389,Sumpfohreule,Asio+flammeus,Short-eared Owl,Gufo di palude,Búho campestre,Hibou des marais,Coruja-do-nabal
-390,Wiedehopf,Upupa+epops,Eurasian Hoopoe,Upupa,Abubilla común,Huppe fasciée,Poupa
-391,Bengalenracke,Coracias+benghalensis,Indian Roller,Ghiandaia marina indiana,Carraca india,Rollier indien,Indian roller
-392,Blauracke,Coracias+garrulus,European Roller,Ghiandaia marina,Carraca europea,Rollier d'Europe,Rolieiro
-393,Braunliest,Halcyon+smyrnensis,White-throated Kingfisher,Martin pescatore di Smirne,Alción de Esmirna,Martin-chasseur de Smyrne,Guarda-rios-de-papo-branco
-394,Eisvogel,Alcedo+atthis,Common Kingfisher,Martin pescatore,Martín pescador común,Martin-pêcheur d'Europe,Guarda-rios
-395,Gürtelfischer,Megaceryle+alcyon,Belted Kingfisher,Martin pescatore cinturato,Martín gigante norteamericano,Martin-pêcheur d'Amérique,Guarda-rios-cintado
-396,Graufischer,Ceryle+rudis,Pied Kingfisher,Martin pescatore bianconero,Martín pescador pío,Martin-pêcheur pie,Guarda-rios-malhado
-397,Blauwangenspint,Merops+persicus,Blue-cheeked Bee-eater,Gruccione egiziano,Abejaruco persa,Guêpier de Perse,Abelharuco-de-faces-azuis
-398,Bienenfresser,Merops+apiaster,European Bee-eater,Gruccione,Abejaruco europeo,Guêpier d'Europe,Abelharuco
-399,Wendehals,Jynx+torquilla,Eurasian Wryneck,Torcicollo,Torcecuello euroasiático,Torcol fourmilier,Torcicolo
-400,Gelbbauch-Saftlecker,Sphyrapicus+varius,Yellow-bellied Sapsucker,Picchio succhialinfa,Chupasavia norteño,Pic maculé,Pica-pau-de-barriga-amarela
-401,Dreizehenspecht,Picoides+tridactylus,Eurasian Three-toed Woodpecker,Picchio tridattilo,Pico tridáctilo euroasiático,Pic tridactyle,Pica-pau-tridáctilo
-402,Mittelspecht,Dendrocoptes+medius,Middle Spotted Woodpecker,Picchio rosso mezzano,Pico mediano,Pic mar,Pica-pau-médio
-403,Kleinspecht,Dryobates+minor,Lesser Spotted Woodpecker,Picchio rosso minore,Pico menor,Pic épeichette,Pica-pau-galego
-404,Blutspecht,Dendrocopos+syriacus,Syrian Woodpecker,Picchio siriaco,Pico sirio,Pic syriaque,Pica-pau-dos-balcãs
-405,Buntspecht,Dendrocopos+major,Great Spotted Woodpecker,Picchio rosso maggiore,Pico picapinos,Pic épeiche,Pica-pau-malhado
-406,Weißrückenspecht,Dendrocopos+leucotos,White-backed Woodpecker,Picchio dorsobianco,Pico dorsiblanco,Pic à dos blanc,Pica-pau-de-dorso-branco
-407,Schwarzspecht,Dryocopus+martius,Black Woodpecker,Picchio nero,Picamaderos negro,Pic noir,Pica-pau-preto
-408,Grünspecht,Picus+viridis,European Green Woodpecker,Picchio verde,Pito euroasiático,Pic vert,Peto-real
-409,Grauspecht,Picus+canus,Grey-headed Woodpecker,Picchio cenerino,Pito cano,Pic cendré,Peto-cinzento
-410,Rötelfalke,Falco+naumanni,Lesser Kestrel,Grillaio,Cernícalo primilla,Faucon crécerellette,Francelho
-411,Turmfalke,Falco+tinnunculus,Common Kestrel,Gheppio,Cernícalo vulgar,Faucon crécerelle,Peneireiro-de-dorso-malhado
-412,Buntfalke,Falco+sparverius,American Kestrel,Gheppio americano,Cernícalo americano,Crécerelle d'Amérique,Peneireiro-americano
-413,Rotfußfalke,Falco+vespertinus,Red-footed Falcon,Falco cuculo,Cernícalo patirrojo,Faucon kobez,Falcão-vespertino
-414,Amurfalke,Falco+amurensis,Amur Falcon,Falco dell'Amur,Cernícalo del Amur,Faucon de l'Amour,Falcão-do-amur
-415,Eleonorenfalke,Falco+eleonorae,Eleonora's Falcon,Falco della regina,Halcón de Eleonora,Faucon d'Éléonore,Falcão-da-rainha
-416,Schieferfalke,Falco+concolor,Sooty Falcon,Falco unicolore,Halcón sombrío,Faucon concolore,Falcão-sombrio
-417,Merlin,Falco+columbarius,Merlin,Smeriglio,Esmerejón,Faucon émerillon,Esmerilhão
-418,Baumfalke,Falco+subbuteo,Eurasian Hobby,Lodolaio,Alcotán europeo,Faucon hobereau,Ógea
-419,Lannerfalke,Falco+biarmicus,Lanner Falcon,Lanario,Halcón borní,Faucon lanier,Alfaneque
-420,Würgfalke,Falco+cherrug,Saker Falcon,Sacro,Halcón sacre,Faucon sacre,Falcão-sacre
-421,Gerfalke,Falco+rusticolus,Gyrfalcon,Girfalco,Halcón gerifalte,Faucon gerfaut,Gerifalte
-422,Wanderfalke,Falco+peregrinus,Peregrine Falcon,Falco pellegrino,Halcón peregrino,Faucon pèlerin,Falcão-peregrino
-423,Mönchssittich,Myiopsitta+monachus,Monk Parakeet,Parrocchetto monaco,Cotorra argentina,Perriche veuve,Caturrita
-424,Alexandersittich,Psittacula+eupatria,Alexandrine Parakeet,Parrocchetto alessandrino,Cotorra alejandrina,Perruche alexandre,Periquito-alexandrino
-425,Halsbandsittich,Psittacula+krameri,Rose-ringed Parakeet,Parrocchetto dal collare,Cotorra de Kramer,Perruche à collier,Periquito-rabijunco
-426,Weißbauch-Phoebetyrann,Sayornis+phoebe,Eastern Phoebe,Febe orientale,Mosquero fibí,Moucherolle phébi,Eastern phoebe
-427,Erlenschnäppertyrann,Empidonax+alnorum,Alder Flycatcher,Pigliamosche dell'ontano,Mosquero alisero,Moucherolle des aulnes,Papa-mosquitos-de-alder
-428,Braunwürger,Lanius+cristatus,Brown Shrike,Averla bruna,Alcaudón pardo,Pie-grièche brune,Picanço-castanho
-429,Neuntöter,Lanius+collurio,Red-backed Shrike,Averla piccola,Alcaudón dorsirrojo,Pie-grièche écorcheur,Picanço-de-dorso-ruivo
-430,Isabellwürger,Lanius+isabellinus,Isabelline Shrike,Averla isabellina,Alcaudón isabel,Pie-grièche isabelle,Picanço-isabel
-431,Rotschwanzwürger,Lanius+phoenicuroides,Turkestan Shrike,Averla codirossa,Alcaudón colirrojo,Pie-grièche du Turkestan,Picanço-do-turquestão
-432,Schachwürger,Lanius+schach,Long-tailed Shrike,Averla codalunga,Alcaudón schach,Pie-grièche schach,Picanço-rabilongo
-433,Schwarzstirnwürger,Lanius+minor,Lesser Grey Shrike,Averla cenerina,Alcaudón chico,Pie-grièche à poitrine rose,Picanço-de-mascarilha
-434,Raubwürger,Lanius+excubitor,Great Grey Shrike,Averla maggiore,Alcaudón norteño,Pie-grièche grise,Picanço-real
-435,Iberienraubwürger,Lanius+meridionalis,Iberian Grey Shrike,Averla meridionale,Alcaudón real,Pie-grièche méridionale,Picanço-real-meridional
-436,Rotkopfwürger,Lanius+senator,Woodchat Shrike,Averla capirossa,Alcaudón común,Pie-grièche à tête rousse,Picanço-barreteiro
-437,Maskenwürger,Lanius+nubicus,Masked Shrike,Averla mascherata,Alcaudón núbico,Pie-grièche masquée,Picanço-da-núbia
-438,Gelbkehlvireo,Vireo+flavifrons,Yellow-throated Vireo,Vireo golagialla,Vireo gorjiamarillo,Viréo à gorge jaune,Juruviara-de-garganta-amarela
-439,Philadelphiavireo,Vireo+philadelphicus,Philadelphia Vireo,Vireo di Filadelfia,Vireo de Filadelfia,Viréo de Philadelphie,Juruviara-da-filadélfia
-440,Rotaugenvireo,Vireo+olivaceus,Red-eyed Vireo,Vireo occhirossi,Vireo ojirrojo,Viréo aux yeux rouges,Juruviara-norte-americano
-441,Pirol,Oriolus+oriolus,Eurasian Golden Oriole,Rigogolo,Oropéndola europea,Loriot d'Europe,Papa-figos
-442,Unglückshäher,Perisoreus+infaustus,Siberian Jay,Ghiandaia siberiana,Arrendajo siberiano,Mésangeai imitateur,Gaio-siberiano
-443,Eichelhäher,Garrulus+glandarius,Eurasian Jay,Ghiandaia,Arrendajo euroasiático,Geai des chênes,Gaio
-444,Blauelster,Cyanopica+cooki,Iberian Magpie,Gazza azzurra,Rabilargo ibérico,Pie-bleue ibérique,Charneco
-445,Elster,Pica+pica,Eurasian Magpie,Gazza,Urraca común,Pie bavarde,Pega
-446,Tannenhäher,Nucifraga+caryocatactes,Spotted Nutcracker,Nocciolaia,Cascanueces común,Cassenoix moucheté,Quebra-nozes
-447,Alpenkrähe,Pyrrhocorax+pyrrhocorax,Red-billed Chough,Gracchio corallino,Chova piquirroja,Crave à bec rouge,Gralha-de-bico-vermelho
-448,Alpendohle,Pyrrhocorax+graculus,Alpine Chough,Gracchio alpino,Chova piquigualda,Chocard à bec jaune,Gralha-de-bico-amarelo
-449,Dohle,Coloeus+monedula,Western Jackdaw,Taccola,Grajilla occidental,Choucas des tours,Gralha-de-nuca-cinzenta
-450,Glanzkrähe,Corvus+splendens,House Crow,Corvo indiano,Cuervo indio,Corbeau familier,Gralha-indiana
-451,Saatkrähe,Corvus+frugilegus,Rook,Corvo comune,Graja,Corbeau freux,Gralha-calva
-452,Rabenkrähe,Corvus+corone,Carrion Crow,Cornacchia nera,Corneja negra,Corneille noire,Gralha-preta
-453,Nebelkrähe,Corvus+cornix,Hooded Crow,Cornacchia grigia,Corneja cenicienta,Corneille mantelée,Gralha-cinzenta
-454,Wüstenrabe,Corvus+ruficollis,Brown-necked Raven,Corvo collobruno,Cuervo desertícola,Corbeau brun,Corvo-do-deserto
-455,Kolkrabe,Corvus+corax,Common Raven,Corvo imperiale,Cuervo grande,Grand Corbeau,Corvo
-456,Borstenrabe,Corvus+rhipidurus,Fan-tailed Raven,Corvo codaventaglio,Cuervo colicorto,Corbeau à queue courte,Corvo-de-cauda-curta
-457,Seidenschwanz,Bombycilla+garrulus,Bohemian Waxwing,Beccofrusone,Ampelis europeo,Jaseur boréal,Picoteiro
-458,Tannenmeise,Periparus+ater,Coal Tit,Cincia mora,Carbonero garrapinos,Mésange noire,Chapim-carvoeiro
-459,Haubenmeise,Lophophanes+cristatus,Crested Tit,Cincia dal ciuffo,Herrerillo capuchino,Mésange huppée,Chapim-de-poupa
-460,Balkanmeise,Poecile+lugubris,Sombre Tit,Cincia dalmatina,Carbonero lúgubre,Mésange lugubre,Chapim-sombrio
-461,Sumpfmeise,Poecile+palustris,Marsh Tit,Cincia bigia,Carbonero palustre,Mésange nonnette,Chapim-palustre
-462,Weidenmeise,Poecile+montanus,Willow Tit,Cincia alpestre,Carbonero montano,Mésange boréale,Chapim-montês
-463,Blaumeise,Cyanistes+caeruleus,Eurasian Blue Tit,Cinciarella,Herrerillo común,Mésange bleue,Chapim-azul
-464,Lasurmeise,Cyanistes+cyanus,Azure Tit,Cinciarella azzurra,Herrerillo azul,Mésange azurée,Chapim-de-cabeça-branca
-465,Kohlmeise,Parus+major,Great Tit,Cinciallegra,Carbonero común,Mésange charbonnière,Chapim-real
-466,Beutelmeise,Remiz+pendulinus,Eurasian Penduline Tit,Pendolino,Pájaro moscón europeo,Rémiz penduline,Chapim-de-mascarilha
-467,Bartmeise,Panurus+biarmicus,Bearded Reedling,Basettino,Bigotudo,Panure à moustaches,Chapim-de-bigodes
-468,Steinlerche,Ammomanes+deserti,Desert Lark,Ammomane del deserto,Terrera sahariana,Ammomane isabelline,Calhandra-do-deserto
-469,Sandlerche,Ammomanes+cinctura,Bar-tailed Lark,Allodola del deserto minore,Terrera colinegra,Ammomane élégante,Calhandra-das-dunas
-470,Heidelerche,Lullula+arborea,Wood Lark,Tottavilla,Alondra totovía,Alouette lulu,Cotovia-das-árvores
-471,Weißflügellerche,Alauda+leucoptera,White-winged Lark,Calandra siberiana,Calandria aliblanca,Alouette leucoptère,Calhandra-de-asa-branca
-472,Feldlerche,Alauda+arvensis,Eurasian Skylark,Allodola,Alondra común,Alouette des champs,Laverca
-473,Theklalerche,Galerida+theklae,Thekla's Lark,Cappellaccia di Thekla,Cogujada montesina,Cochevis de Thékla,Cotovia-escura
-474,Haubenlerche,Galerida+cristata,Crested Lark,Cappellaccia,Cogujada común,Cochevis huppé,Cotovia-de-poupa
-475,Ohrenlerche,Eremophila+alpestris,Horned Lark,Allodola golagialla,Alondra cornuda,Alouette hausse-col,Calhandra-cornuda
-476,Kurzzehenlerche,Calandrella+brachydactyla,Greater Short-toed Lark,Calandrella,Terrera común,Alouette calandrelle,Calhandrinha-galucha
-477,Bergkalanderlerche,Melanocorypha+bimaculata,Bimaculated Lark,Calandra asiatica,Calandria bimaculada,Alouette monticole,Calhandra-bimaculada
-478,Kalanderlerche,Melanocorypha+calandra,Calandra Lark,Calandra,Calandria común,Alouette calandre,Calhandra-real
-479,Schwarzsteppenlerche,Melanocorypha+yeltoniensis,Black Lark,Calandra nera,Calandria negra,Alouette nègre,Calhandra-negra
-480,Stummellerche,Alaudala+rufescens,Lesser Short-toed Lark,Calandrina,Terrera marismeña,Alouette pispolette,Calhandrinha-das-marismas
-481,Gelbsteißbülbül,Pycnonotus+xanthopygos,White-spectacled Bulbul,Bulbul occhibianchi,Bulbul árabe,Bulbul d'Arabie,Tuta-de-lunetas
-482,Uferschwalbe,Riparia+riparia,Sand Martin,Topino,Avión zapador,Hirondelle de rivage,Andorinha-das-barreiras
-483,Rauchschwalbe,Hirundo+rustica,Barn Swallow,Rondine,Golondrina común,Hirondelle rustique,Andorinha-das-chaminés
-484,Felsenschwalbe,Ptyonoprogne+rupestris,Eurasian Crag Martin,Rondine montana,Avión roquero,Hirondelle de rochers,Andorinha-das-rochas
-485,Steinschwalbe,Ptyonoprogne+fuligula,Rock Martin,Rondine montana pallida,Avión isabel,Hirondelle isabelline,Andorinha-das-rochas-africana
-486,Mehlschwalbe,Delichon+urbicum,Common House Martin,Balestruccio,Avión común,Hirondelle de fenêtre,Andorinha-dos-beirais-ocidental
-487,Rötelschwalbe,Cecropis+daurica,Red-rumped Swallow,Rondine rossiccia,Golondrina dáurica,Hirondelle rousseline,Andorinha-dáurica-oriental
-488,Fahlstirnschwalbe,Petrochelidon+pyrrhonota,Cliff Swallow,Rondine rupestre americana,Golondrina risquera,Hirondelle à front blanc,Andorinha-de-testa-branca
-489,Seidensänger,Cettia+cetti,Cetti's Warbler,Usignolo di fiume,Cetia ruiseñor,Bouscarle de Cetti,Rouxinol-bravo
-490,Schwanzmeise,Aegithalos+caudatus,Long-tailed Tit,Codibugnolo,Mito común,Orite à longue queue,Chapim-rabilongo
-491,Waldlaubsänger,Phylloscopus+sibilatrix,Wood Warbler,Luì verde,Mosquitero silbador,Pouillot siffleur,Felosa-assobiadeira
-492,Berglaubsänger,Phylloscopus+bonelli,Western Bonelli's Warbler,Luì bianco,Mosquitero papialbo,Pouillot de Bonelli,Felosa-de-papo-branco
-493,Balkanlaubsänger,Phylloscopus+orientalis,Eastern Bonelli's Warbler,Luì bianco orientale,Mosquitero oriental,Pouillot oriental,Felosa-do-levante
-494,Tienschan-Laubsänger,Phylloscopus+humei,Hume's Leaf Warbler,Luì di Hume,Mosquitero de Hume,Pouillot de Hume,Felosa-de-hume
-495,Gelbbrauen-Laubsänger,Phylloscopus+inornatus,Yellow-browed Warbler,Luì forestiero,Mosquitero bilistado,Pouillot à grands sourcils,Felosa-listada
-496,Goldhähnchen-Laubsänger,Phylloscopus+proregulus,Pallas's Leaf Warbler,Luì di Pallas,Mosquitero de Pallas,Pouillot de Pallas,Felosa-de-pallas
-497,Bartlaubsänger,Phylloscopus+schwarzi,Radde's Warbler,Luì di Radde,Mosquitero de Schwarz,Pouillot de Schwarz,Felosa-de-radde
-498,Dunkellaubsänger,Phylloscopus+fuscatus,Dusky Warbler,Luì scuro,Mosquitero sombrío,Pouillot brun,Felosa-sombria
-499,Fitis,Phylloscopus+trochilus,Willow Warbler,Luì grosso,Mosquitero musical,Pouillot fitis,Felosa-musical
-500,Bergzilpzalp,Phylloscopus+sindianus,Mountain Chiffchaff,Luì piccolo montano,Mosquitero montano,Pouillot montagnard,Felosinha-da-montanha
-501,Zilpzalp,Phylloscopus+collybita,Common Chiffchaff,Luì piccolo,Mosquitero común,Pouillot véloce,Felosinha-comum
-502,Iberienzilpzalp,Phylloscopus+ibericus,Iberian Chiffchaff,Luì iberico,Mosquitero ibérico,Pouillot ibérique,Felosinha-ibérica
-503,Kronenlaubsänger,Phylloscopus+coronatus,Eastern Crowned Warbler,Luì coronato,Mosquitero coronado,Pouillot de Temminck,Felosa-coroada-oriental
-504,Grünlaubsänger,Phylloscopus+trochiloides,Greenish Warbler,Luì verdastro,Mosquitero verdoso,Pouillot verdâtre,Felosa-verde
-505,Wanderlaubsänger,Phylloscopus+borealis,Arctic Warbler,Luì boreale,Mosquitero boreal,Pouillot boréal,Felosa-boreal
-506,Drosselrohrsänger,Acrocephalus+arundinaceus,Great Reed Warbler,Cannareccione,Carricero tordal,Rousserolle turdoïde,Rouxinol-grande-dos-caniços
-507,Mariskenrohrsänger,Acrocephalus+melanopogon,Moustached Warbler,Forapaglie castagnolo,Carricerín real,Lusciniole à moustaches,Felosa-real
-508,Seggenrohrsänger,Acrocephalus+paludicola,Aquatic Warbler,Pagliarolo,Carricerín cejudo,Phragmite aquatique,Felosa-aquática
-509,Schilfrohrsänger,Acrocephalus+schoenobaenus,Sedge Warbler,Forapaglie comune,Carricerín común,Phragmite des joncs,Felosa-dos-juncos
-510,Feldrohrsänger,Acrocephalus+agricola,Paddyfield Warbler,Cannaiola di Jerdon,Carricero agrícola,Rousserolle isabelle,Felosa-agrícola
-511,Buschrohrsänger,Acrocephalus+dumetorum,Blyth's Reed Warbler,Cannaiola di Blyth,Carricero de Blyth,Rousserolle des buissons,Felosa-das-moitas
-512,Teichrohrsänger,Acrocephalus+scirpaceus,Eurasian Reed Warbler,Cannaiola comune,Carricero común,Rousserolle effarvatte,Rouxinol-pequeno-dos-caniços
-513,Sumpfrohrsänger,Acrocephalus+palustris,Marsh Warbler,Cannaiola verdognola,Carricero políglota,Rousserolle verderolle,Felosa-palustre
-514,Buschspötter,Iduna+caligata,Booted Warbler,Canapino asiatico,Zarcero escita,Hypolaïs bottée,Felosa-calçada-do-norte
-515,Steppenspötter,Iduna+rama,Sykes's Warbler,Canapino di Sykes,Zarcero de Sykes,Hypolaïs rama,Felosa-calçada-do-sul
-516,Blassspötter,Iduna+pallida,Eastern Olivaceous Warbler,Canapino pallido orientale,Zarcero pálido,Hypolaïs pâle,Felosa-pálida-oriental
-517,Isabellspötter,Iduna+opaca,Western Olivaceous Warbler,Canapino pallido occidentale,Zarcero bereber,Hypolaïs obscure,Felosa-pálida-ocidental
-518,Dornspötter,Hippolais+languida,Upcher's Warbler,Canapino di Upcher,Zarcero lánguido,Hypolaïs d'Upcher,Felosa-de-upcher
-519,Olivenspötter,Hippolais+olivetorum,Olive-tree Warbler,Canapino levantino,Zarcero grande,Hypolaïs des oliviers,Felosa-das-oliveiras
-520,Orpheusspötter,Hippolais+polyglotta,Melodious Warbler,Canapino comune,Zarcero políglota,Hypolaïs polyglotte,Felosa-poliglota
-521,Gelbspötter,Hippolais+icterina,Icterine Warbler,Canapino maggiore,Zarcero icterino,Hypolaïs ictérine,Felosa-icterina
-522,Streifenschwirl,Helopsaltes+certhiola,Pallas's Grasshopper Warbler,Locustella di Pallas,Buscarla de Pallas,Locustelle de Pallas,Cigarrinha-de-pallas
-523,Strichelschwirl,Locustella+lanceolata,Lanceolated Warbler,Forapaglie lanceolato,Buscarla lanceolada,Locustelle lancéolée,Cigarrinha-lanceolada
-524,Feldschwirl,Locustella+naevia,Common Grasshopper Warbler,Forapaglie macchiettato,Buscarla pintoja,Locustelle tachetée,Cigarrinha-malhada
-525,Schlagschwirl,Locustella+fluviatilis,River Warbler,Locustella fluviatile,Buscarla fluvial,Locustelle fluviatile,Cigarrinha-ribeirinha
-526,Rohrschwirl,Locustella+luscinioides,Savi's Warbler,Salciaiola,Buscarla unicolor,Locustelle luscinioïde,Cigarrinha-ruiva
-527,Zistensänger,Cisticola+juncidis,Zitting Cisticola,Beccamoschino,Cistícola buitrón,Cisticole des joncs,Fuinha-dos-juncos
-528,Streifenprinie,Prinia+gracilis,Graceful Prinia,Prinia gracile,Prinia grácil,Prinia gracile,Fuinha-elegante
-529,Riedelsterhäherling,Argya+altirostris,Iraq Babbler,Garrulo dell'Iraq,Tordalino iraquí,Cratérope d'Irak,Zaragateiro-do-iraque
-530,Mönchsgrasmücke,Sylvia+atricapilla,Eurasian Blackcap,Capinera,Curruca capirotada,Fauvette à tête noire,Toutinegra-de-barrete
-531,Gartengrasmücke,Sylvia+borin,Garden Warbler,Beccafico,Curruca mosquitera,Fauvette des jardins,Toutinegra-das-figueiras
-532,Sperbergrasmücke,Curruca+nisoria,Barred Warbler,Bigia padovana,Curruca gavilana,Fauvette épervière,Toutinegra-barrada
-533,Klappergrasmücke,Curruca+curruca,Lesser Whitethroat,Bigiarella,Curruca zarcerilla,Fauvette babillarde,Papa-amoras-cinzento
-534,Orpheusgrasmücke,Sylvia+hortensis,Western Orphean Warbler,Bigia grossa,Curruca mirlona occidental,Fauvette orphée,Toutinegra-real-ocidental
-535,Nachtigallengrasmücke,Sylvia+crassirostris,Eastern Orphean Warbler,Bigia grossa orientale,Curruca mirlona oriental,Fauvette orphéane,Toutinegra-real-oriental
-536,Wüstengrasmücke,Sylvia+nana,Asian Desert Warbler,Sterpazzola nana,Curruca del desierto asiática,Fauvette naine,Toutinegra-do-deserto-asiática
-537,Dorngrasmücke,Curruca+communis,Common Whitethroat,Sterpazzola,Curruca zarcera,Fauvette grisette,Papa-amoras-comum
-538,Provencegrasmücke,Sylvia+undata,Dartford Warbler,Magnanina comune,Curruca rabilarga,Fauvette pitchou,Felosa-do-mato
-539,Sardengrasmücke,Sylvia+sarda,Marmora's Warbler,Magnanina sarda,Curruca sarda,Fauvette sarde,Toutinegra-sarda
-540,Balearengrasmücke,Sylvia+balearica,Balearic Warbler,Magnanina balearica,Curruca balear,Fauvette des Baléares,Toutinegra-das-baleares
-541,Brillengrasmücke,Sylvia+conspicillata,Spectacled Warbler,Sterpazzola della Sardegna,Curruca tomillera,Fauvette à lunettes,Toutinegra-tomilheira
-542,Weißbart-Grasmücke,Sylvia+cantillans,Subalpine Warbler,Sterpazzolina comune,Curruca carrasqueña,Fauvette passerinette,Toutinegra-carrasqueira
-543,Ligurien-Bartgrasmücke,Sylvia+subalpina,Moltoni's Warbler,Sterpazzolina di Moltoni,Curruca de Moltoni,Fauvette de Moltoni,Toutinegra-de-moltoni
-544,Samtkopf-Grasmücke,Sylvia+melanocephala,Sardinian Warbler,Occhiocotto,Curruca cabecinegra,Fauvette mélanocéphale,Toutinegra-de-cabeça-preta
-545,Tamariskengrasmücke,Sylvia+mystacea,Menetries's Warbler,Occhiocotto di Ménétries,Curruca de Ménétries,Fauvette de Ménétries,Toutinegra-de-ménétries
-546,Maskengrasmücke,Sylvia+ruppeli,Rüppell's Warbler,Sterpazzola di Rüppell,Curruca de Rüppell,Fauvette de Rüppell,Toutinegra-de-rüppell
-547,Schuppengrasmücke,Sylvia+melanothorax,Cyprus Warbler,Sterpazzola di Cipro,Curruca chipriota,Fauvette de Chypre,Toutinegra-de-chipre
-548,Sommergoldhähnchen,Regulus+ignicapilla,Common Firecrest,Fiorrancino,Reyezuelo listado,Roitelet triple-bandeau,Estrelinha-real
-549,Wintergoldhähnchen,Regulus+regulus,Goldcrest,Regolo,Reyezuelo sencillo,Roitelet huppé,Estrelinha-de-poupa
-550,Zaunkönig,Troglodytes+troglodytes,Eurasian Wren,Scricciolo,Chochín paleártico,Troglodyte mignon,Carriça
-551,Kleiber,Sitta+europaea,Eurasian Nuthatch,Picchio muratore,Trepador azul,Sittelle torchepot,Trepadeira-azul
-552,Türkenkleiber,Sitta+krueperi,Krüper's Nuthatch,Picchio muratore di Krüper,Trepador de Krüper,Sittelle de Krüper,Trepadeira-azul-do-levante
-553,Felsenkleiber,Sitta+neumayer,Western Rock Nuthatch,Picchio muratore di roccia,Trepador rupestre occidental,Sittelle de Neumayer,Trepadeira-rupestre-do-levante
-554,Klippenkleiber,Sitta+tephronota,Eastern Rock Nuthatch,Picchio muratore di roccia orientale,Trepador rupestre oriental,Sittelle des rochers,Trepadeira-rupestre-oriental
-555,Mauerläufer,Tichodroma+muraria,Wallcreeper,Picchio muraiolo,Treparriscos,Tichodrome échelette,Trepa-fragas
-556,Waldbaumläufer,Certhia+familiaris,Eurasian Treecreeper,Rampichino alpestre,Agateador euroasiático,Grimpereau des bois,Trepadeira-do-norte
-557,Gartenbaumläufer,Certhia+brachydactyla,Short-toed Treecreeper,Rampichino comune,Agateador europeo,Grimpereau des jardins,Trepadeira-do-sul
-558,Katzenspottdrossel,Dumetella+carolinensis,Gray Catbird,Uccello gatto,Pájaro gato gris,Moqueur chat,Pássaro-gato
-559,Spottdrossel,Mimus+polyglottos,Northern Mockingbird,Mimo poliglotto,Sinsonte norteño,Moqueur polyglotte,Tordo-imitador
-560,Rotspottdrossel,Toxostoma+rufum,Brown Thrasher,Mimo rossiccio,Cuitlacoche rojizo,Moqueur roux,Debulhador
-561,Rosenstar,Pastor+roseus,Rosy Starling,Storno roseo,Estornino rosado,Étourneau roselin,Estorninho-rosado
-562,Star,Sturnus+vulgaris,Common Starling,Storno,Estornino pinto,Étourneau sansonnet,Estorninho-malhado
-563,Einfarbstar,Sturnus+unicolor,Spotless Starling,Storno nero,Estornino negro,Étourneau unicolore,Estorninho-preto
-564,Schieferdrossel,Geokichla+sibirica,Siberian Thrush,Tordo siberiano,Zorzal siberiano,Grive de Sibérie,Tordo-siberiano
-565,Himalajaerddrossel,Zoothera+dauma,Scaly Thrush,Tordo squamato,Zorzal escamoso,Grive dama,Tordo-escamoso
-566,Halsbanddrossel,Ixoreus+naevius,Varied Thrush,Tordo variegato,Zorzal pinto,Grive à collier,Tordo-variegado
-567,Weidenmusendrossel,Catharus+fuscescens,Veery,Tordo fulvo,Zorzalito rojizo,Grive fauve,Tordo-fulvo
-568,Grauwangen-Musendrossel,Catharus+minimus,Grey-cheeked Thrush,Tordo di Baird,Zorzalito carigrís,Grive à joues grises,Tordo-de-faces-cinzentas
-569,Zwergmusendrossel,Catharus+ustulatus,Swainson's Thrush,Tordo di Swainson,Zorzalito de Swainson,Grive à dos olive,Tordo-dos-pântanos
-570,Einsiedler-Musendrossel,Catharus+guttatus,Hermit Thrush,Tordo di Pallas,Zorzalito colirrufo,Grive solitaire,Tordo-eremita
-571,Ringdrossel,Turdus+torquatus,Ring Ouzel,Merlo dal collare,Mirlo capiblanco,Merle à plastron,Melro-de-colar
-572,Amsel,Turdus+merula,Common Blackbird,Merlo,Mirlo común,Merle noir,Melro
-573,Weißbrauendrossel,Turdus+obscurus,Eyebrowed Thrush,Tordo oscuro,Zorzal rojigrís,Merle obscur,Tordo-escuro
-574,Schwarzkehldrossel,Turdus+atrogularis,Black-throated Thrush,Tordo golanera,Zorzal papinegro,Grive à gorge noire,Tordo-de-garganta-preta
-575,Rostflügeldrossel,Turdus+eunomus,Red-throated Thrush,Cesena fosca,Zorzal eunomo,Grive à ailes rousses,Tordo-sombrio
-576,Wacholderdrossel,Turdus+pilaris,Fieldfare,Cesena,Zorzal real,Grive litorne,Tordo-zornal
-577,Rotdrossel,Turdus+iliacus,Redwing,Tordo sassello,Zorzal alirrojo,Grive mauvis,Tordo-ruivo
-578,Singdrossel,Turdus+philomelos,Song Thrush,Tordo bottaccio,Zorzal común,Grive musicienne,Tordo-pinto
-579,Misteldrossel,Turdus+viscivorus,Mistle Thrush,Tordela,Zorzal charlo,Grive draine,Tordoveia
-580,Wanderdrossel,Turdus+migratorius,American Robin,Pettirosso americano,Zorzal americano,Merle d'Amérique,Tordo-americano
-581,Heckensänger,Cercotrichas+galactotes,Rufous-tailed Scrub Robin,Usignolo d'Africa,Alzacola rojizo,Agrobate roux,Solitário
-582,Grauschnäpper,Muscicapa+striata,Spotted Flycatcher,Pigliamosche/Pigliamosche tirrenico,Papamoscas gris,Gobemouche gris,Taralhão-cinzento
-583,Braunschnäpper,Muscicapa+dauurica,Asian Brown Flycatcher,Pigliamosche bruno asiatico,Papamoscas asiático,Gobemouche brun,Taralhão-castanho
-584,Rotkehlchen,Erithacus+rubecula,European Robin,Pettirosso,Petirrojo europeo,Rougegorge familier,Pisco-de-peito-ruivo
-585,Blaukehlchen,Luscinia+svecica,Bluethroat,Pettazzurro,Ruiseñor pechiazul,Gorgebleue à miroir,Pisco-de-peito-azul
-586,Sprosser,Luscinia+luscinia,Thrush Nightingale,Usignolo maggiore,Ruiseñor ruso,Rossignol progné,Rouxinol-oriental
-587,Nachtigall,Luscinia+megarhynchos,Common Nightingale,Usignolo,Ruiseñor común,Rossignol philomèle,Rouxinol
-588,Weißkehlsänger,Irania+gutturalis,White-throated Robin,Pettirosso golabianca,Petirrojo de Irán,Iranie à gorge blanche,Pisco-de-garganta-branca
-589,Rubinkehlchen,Calliope+calliope,Siberian Rubythroat,Calliope,Ruiseñor calíope,Rossignol calliope,Pisco-de-garganta-vermelha
-590,Blauschwanz,Tarsiger+cyanurus,Red-flanked Bluetail,Codazzurro,Ruiseñor coliazul,Robin à flancs roux,Pisco-de-flanco-ruivo
-591,Trauerschnäpper,Ficedula+hypoleuca,European Pied Flycatcher,Balia nera,Papamoscas cerrojillo,Gobemouche noir,Papa-moscas-preto
-592,Halsbandschnäpper,Ficedula+albicollis,Collared Flycatcher,Balia dal collare,Papamoscas acollarado,Gobemouche à collier,Papa-moscas-de-colar
-593,Halbringschnäpper,Ficedula+semitorquata,Semi-collared Flycatcher,Balia caucasica,Papamoscas semiacollarado,Gobemouche à demi-collier,Papa-moscas-de-meio-colar
-594,Zwergschnäpper,Ficedula+parva,Red-breasted Flycatcher,Pigliamosche pettirosso,Papamoscas papirrojo,Gobemouche nain,Papa-moscas-real
-595,Taigaschnäpper,Ficedula+albicilla,Taiga Flycatcher,Pigliamosche della taiga,Papamoscas boreal,Gobemouche de la taïga,Papa-moscas-real-oriental
-596,Sprosserrotschwanz,Phoenicurus+erythronotus,Eversmann's Redstart,Codirosso di Eversmann,Colirrojo de Eversmann,Rougequeue d'Eversmann,Rabirruivo-de-eversmann
-597,Hausrotschwanz,Phoenicurus+ochruros,Black Redstart,Codirosso spazzacamino,Colirrojo tizón,Rougequeue noir,Rabirruivo
-598,Gartenrotschwanz,Phoenicurus+phoenicurus,Common Redstart,Codirosso comune,Colirrojo real,Rougequeue à front blanc,Rabirruivo-de-testa-branca
-599,Diademrotschwanz,Phoenicurus+moussieri,Moussier's Redstart,Codirosso algerino,Colirrojo diademado,Rougequeue de Moussier,Rabirruivo-mourisco
-600,Steinrötel,Monticola+saxatilis,Common Rock Thrush,Codirossone,Roquero rojo,Monticole de roche,Melro-das-rochas
-601,Blaumerle,Monticola+solitarius,Blue Rock Thrush,Passero solitario,Roquero solitario,Monticole bleu,Melro-azul
-602,Braunkehlchen,Saxicola+rubetra,Whinchat,Stiaccino,Tarabilla norteña,Tarier des prés,Cartaxo-nortenho
-603,Schwarzkehlchen,Saxicola+rubicola,European Stonechat,Saltimpalo,Tarabilla europea,Tarier pâtre,Cartaxo
-604,Pallasschwarzkehlchen,Saxicola+maurus,Siberian Stonechat,Saltimpalo siberiano,Tarabilla siberiana,Tarier de Sibérie,Cartaxo-siberiano
-605,Steinschmätzer,Oenanthe+oenanthe,Northern Wheatear,Culbianco,Collalba gris,Traquet motteux,Chasco-cinzento
-606,Isabellsteinschmätzer,Oenanthe+isabellina,Isabelline Wheatear,Culbianco isabellino,Collalba isabel,Traquet isabelle,Chasco-isabel
-607,Wüstensteinschmätzer,Oenanthe+deserti,Desert Wheatear,Monachella del deserto,Collalba desértica,Traquet du désert,Chasco-do-deserto
-608,Mittelmeer-Steinschmätzer,Oenanthe+hispanica,Western Black-eared Wheatear,Monachella occidentale,Collalba rubia occidental,Traquet oreillard,Chasco-ruivo-ocidental
-609,Zypernsteinschmätzer,Oenanthe+cypriaca,Cyprus Wheatear,Monachella di Cipro,Collalba chipriota,Traquet de Chypre,Chasco-de-chipre
-610,Nonnensteinschmätzer,Oenanthe+pleschanka,Pied Wheatear,Monachella dorsonero,Collalba pía,Traquet pie,Chasco-malhado
-611,Fahlbürzel-Steinschmätzer,Oenanthe+moesta,Red-rumped Wheatear,Monachella groppone rossiccio,Collalba de Tristram,Traquet à tête grise,Chasco-de-tristram
-612,Schwarzschwanz-Steinschmätzer,Oenanthe+melanura,Blackstart,Monachella codanera,Colinegro común,Traquet à queue noire,Rabinegro
-613,Trauersteinschmätzer,Oenanthe+leucura,White-crowned Wheatear,Monachella nera,Collalba negra,Traquet rieur,Chasco-preto
-614,Saharasteinschmätzer,Oenanthe+leucopyga,Hooded Wheatear,Monachella testabianca,Collalba yebélica,Traquet à tête blanche,Chasco-de-barrete-branco
-615,Felsensteinschmätzer,Oenanthe+finschii,Finsch's Wheatear,Monachella di Finsch,Collalba de Finsch,Traquet de Finsch,Chasco-de-finsch
-616,Schwarzrücken-Steinschmätzer,Oenanthe+lugens,Mourning Wheatear,Monachella lugubre,Collalba fúnebre,Traquet deuil,Chasco-fúnebre
-617,Kaukasussteinschmätzer,Oenanthe+chrysopygia,Red-tailed Wheatear,Monachella codarossa,Collalba irania,Traquet à queue rousse,Chasco-de-cauda-ruiva
-618,Wasseramsel,Cinclus+cinclus,White-throated Dipper,Merlo acquaiolo,Mirlo acuático europeo,Cincle plongeur,Melro-d'água
-619,Jerichonektarvogel,Cinnyris+osea,Palestine Sunbird,Nettarinia di Palestina,Suimanga palestino,Souimanga de Palestine,Beija-flor-da-palestina
-620,Haussperling,Passer+domesticus,House Sparrow,Passera oltremontana,Gorrión común,Moineau domestique,Pardal-do-telhado
-621,Weidensperling,Passer+hispaniolensis,Spanish Sparrow,Passera sarda,Gorrión moruno,Moineau espagnol,Pardal-espanhol
-622,Moabsperling,Passer+moabiticus,Dead Sea Sparrow,Passera del Mar Morto,Gorrión del Mar Muerto,Moineau de la mer Morte,Pardal-do-levante
-623,Feldsperling,Passer+montanus,Eurasian Tree Sparrow,Passera mattugia,Gorrión molinero,Moineau friquet,Pardal-montês
-624,Fahlsperling,Carpospiza+brachydactyla,Pale Rockfinch,Passera pallida,Gorrión pálido,Moineau pâle,Pardal-pálido
-625,Steinsperling,Petronia+petronia,Rock Sparrow,Passera lagia,Gorrión chillón,Moineau soulcie,Pardal-francês
-626,Gelbkehlsperling,Gymnoris+xanthocollis,Yellow-throated Sparrow,Passera golagialla,Gorrión cuelligualdo,Moineau à gorge jaune,Pardal-de-garganta-amarela
-627,Schneesperling,Montifringilla+nivalis,White-winged Snowfinch,Fringuello alpino,Gorrión alpino,Niverolle alpine,Pardal-alpino
-628,Wellenastrild,Estrilda+astrild,Common Waxbill,Astrilde comune,Estrilda común,Astrild ondulé,Bico-de-lacre
-629,Tüpfelastrild,Amandava+amandava,Red Avadavat,Bengalino comune,Bengalí rojo,Bengali rouge,Bengali-mosqueado
-630,Alpenbraunelle,Prunella+collaris,Alpine Accentor,Sordone,Acentor alpino,Accenteur alpin,Ferreirinha-serrana
-631,Bergbraunelle,Prunella+montanella,Siberian Accentor,Passera scopaiola asiatica,Acentor siberiano,Accenteur montanelle,Ferreirinha-siberiana
-632,Steinbraunelle,Prunella+ocularis,Radde's Accentor,Passera scopaiola di Radde,Acentor de Radde,Accenteur de Radde,Ferreirinha-do-cáucaso
-633,Heckenbraunelle,Prunella+modularis,Dunnock,Passera scopaiola,Acentor común,Accenteur mouchet,Ferreirinha
-634,Schafstelze,Motacilla+flava,Western Yellow Wagtail,Cutrettola,Lavandera boyera,Bergeronnette printanière,Alvéola-amarela
-635,Zitronenstelze,Motacilla+citreola,Citrine Wagtail,Cutrettola testagialla orientale,Lavandera cetrina,Bergeronnette citrine,Alvéola-citrina
-636,Gebirgsstelze,Motacilla+cinerea,Grey Wagtail,Ballerina gialla,Lavandera cascadeña,Bergeronnette des ruisseaux,Alvéola-cinzenta
-637,Bachstelze,Motacilla+alba,White Wagtail,Ballerina bianca,Lavandera blanca,Bergeronnette grise,Alvéola-branca
-638,Spornpieper,Anthus+richardi,Richard's Pipit,Calandro maggiore,Bisbita de Richard,Pipit de Richard,Petinha-de-richard
-639,Steppenpieper,Anthus+godlewskii,Blyth's Pipit,Calandro di Blyth,Bisbita estepario,Pipit de Godlewski,Petinha-de-blyth
-640,Brachpieper,Anthus+campestris,Tawny Pipit,Calandro,Bisbita campestre,Pipit rousseline,Petinha-dos-campos
-641,Wiesenpieper,Anthus+pratensis,Meadow Pipit,Pispola,Bisbita pratense,Pipit farlouse,Petinha-dos-prados
-642,Baumpieper,Anthus+trivialis,Tree Pipit,Prispolone,Bisbita arbóreo,Pipit des arbres,Petinha-das-árvores
-643,Waldpieper,Anthus+hodgsoni,Olive-backed Pipit,Prispolone indiano,Bisbita de Hodgson,Pipit à dos olive,Petinha-silvestre
-644,Petschorapieper,Anthus+gustavi,Pechora Pipit,Pispola della Pechora,Bisbita del Pechora,Pipit de la Petchora,Petinha-da-sibéria
-645,Rotkehlpieper,Anthus+cervinus,Red-throated Pipit,Pispola golarossa,Bisbita gorjirrojo,Pipit à gorge rousse,Petinha-de-garganta-ruiva
-646,Pazifikpieper,Anthus+rubescens,Buff-bellied Pipit,Spioncello del Pacifico,Bisbita pechianteado,Pipit d'Amérique,Petinha-fulva
-647,Bergpieper,Anthus+spinoletta,Water Pipit,Spioncello,Bisbita alpino,Pipit spioncelle,Petinha-ribeirinha
-648,Strandpieper,Anthus+petrosus,Rock Pipit,Spioncello marino,Bisbita costero,Pipit maritime,Petinha-marítima
-649,Buchfink,Fringilla+coelebs,Common Chaffinch,Fringuello,Pinzón vulgar,Pinson des arbres,Tentilhão
-650,Bergfink,Fringilla+montifringilla,Brambling,Peppola,Pinzón real,Pinson du Nord,Tentilhão-montês
-651,Kernbeißer,Coccothraustes+coccothraustes,Hawfinch,Frosone,Picogordo común,Gros-bec casse-noyaux,Bico-grossudo
-652,Hakengimpel,Pinicola+enucleator,Pine Grosbeak,Ciuffolotto delle pinete,Camachuelo picogrueso,Durbec des sapins,Bico-duro
-653,Gimpel,Pyrrhula+pyrrhula,Eurasian Bullfinch,Ciuffolotto,Camachuelo común,Bouvreuil pivoine,Dom-fafe
-654,Rotflügelgimpel,Rhodopechys+sanguineus,Eurasian Crimson-winged Finch,Trombettiere alirosse,Camachuelo alirrojo,Roselin à ailes roses,Pintarroxo-de-asa-vermelha
-655,Wüstengimpel,Bucanetes+githagineus,Trumpeter Finch,Trombettiere,Camachuelo trompetero,Roselin githagine,Trombeteiro
-656,Karmingimpel,Carpodacus+erythrinus,Common Rosefinch,Ciuffolotto scarlatto,Camachuelo carminoso,Roselin cramoisi,Peito-carmim
-657,Berggimpel,Carpodacus+rubicilla,Great Rosefinch,Ciuffolotto scarlatto maggiore,Camachuelo grande,Roselin tacheté,Peito-carmim-grande
-658,Rosengimpel,Carpodacus+roseus,Pallas's Rosefinch,Ciuffolotto roseo,Camachuelo rosado,Roselin rose,Pintarroxo-rosado
-659,Hausgimpel,Haemorhous+mexicanus,House Finch,Ciuffolotto messicano,Camachuelo mexicano,Roselin familier,House finch
-660,Grünfink,Chloris+chloris,European Greenfinch,Verdone,Verderón común,Verdier d'Europe,Verdilhão
-661,Chinagrünfink,Chloris+sinica,Oriental Greenfinch,Verdone orientale,Verderón chino,Verdier de Chine,Oriental greenfinch
-662,Weißflügelgimpel,Rhodospiza+obsoleta,Desert Finch,Fringuello del deserto,Camachuelo desertícola,Roselin de Lichtenstein,Asa-rosada
-663,Berghänfling,Linaria+flavirostris,Twite,Fanello nordico,Pardillo piquigualdo,Linotte à bec jaune,Pintarroxo-de-bico-amarelo
-664,Bluthänfling,Linaria+cannabina,Common Linnet,Fanello,Pardillo común,Linotte mélodieuse,Pintarroxo-de-bico-escuro
-665,Taigabirkenzeisig,Acanthis+flammea,Common Redpoll,Organetto,Pardillo norteño,Sizerin flammé,Pintarroxo-de-queixo-preto
-666,Polarbirkenzeisig,Acanthis+hornemanni,Arctic Redpoll,Organetto artico,Pardillo ártico,Sizerin blanchâtre,Pintarroxo-ártico
-667,Kiefernkreuzschnabel,Loxia+pytyopsittacus,Parrot Crossbill,Crociere delle pinete,Piquituerto lorito,Bec-croisé perroquet,Cruza-bico-papagaio
-668,Schottlandkreuzschnabel,Loxia+scotica,Scottish Crossbill,Crociere di Scozia,Piquituerto escocés,Bec-croisé d'Écosse,Cruza-bico-escocês
-669,Fichtenkreuzschnabel,Loxia+curvirostra,Red Crossbill,Crociere comune,Piquituerto común,Bec-croisé des sapins,Cruza-bico
-670,Bindenkreuzschnabel,Loxia+leucoptera,Two-barred Crossbill,Crociere fasciato,Piquituerto aliblanco,Bec-croisé bifascié,Cruza-bico-listado
-671,Stieglitz,Carduelis+carduelis,European Goldfinch,Cardellino,Jilguero europeo,Chardonneret élégant,Pintassilgo
-672,Zitronenzeisig,Carduelis+citrinella,Citril Finch,Venturone alpino,Verderón serrano,Venturon montagnard,Milheirinha-serrana
-673,Rotstirngirlitz,Serinus+pusillus,Red-fronted Serin,Verzellino fronterossa,Serín frentirrojo,Serin à front d'or,Milheirinha-de-testa-vermelha
-674,Girlitz,Serinus+serinus,European Serin,Verzellino,Serín verdecillo,Serin cini,Milheirinha-europeia
-675,Erlenzeisig,Spinus+spinus,Eurasian Siskin,Lucherino,Jilguero lúgano,Tarin des aulnes,Lugre
-676,Spornammer,Calcarius+lapponicus,Lapland Bunting,Zigolo della Lapponia,Escribano lapón,Plectrophane lapon,Escrevedeira-da-lapónia
-677,Schneeammer,Plectrophenax+nivalis,Snow Bunting,Zigolo delle nevi,Escribano nival,Plectrophane des neiges,Escrevedeira-das-neves
-678,Grauammer,Emberiza+calandra,Corn Bunting,Strillozzo,Escribano triguero,Bruant proyer,Trigueirão
-679,Goldammer,Emberiza+citrinella,Yellowhammer,Zigolo giallo,Escribano cerillo,Bruant jaune,Escrevedeira-amarela
-680,Fichtenammer,Emberiza+leucocephalos,Pine Bunting,Zigolo golarossa,Escribano cabeciblanco,Bruant à calotte blanche,Escrevedeira-de-barrete-branco
-681,Zippammer,Emberiza+cia,Rock Bunting,Zigolo muciatto,Escribano montesino,Bruant fou,Cia
-682,Steinortolan,Emberiza+buchanani,Grey-necked Bunting,Ortolano collogrigio,Escribano cabecigrís,Bruant à cou gris,Sombria-de-pescoço-cinzento
-683,Türkenammer,Emberiza+cineracea,Cinereous Bunting,Zigolo cinerino,Escribano cinéreo,Bruant cendré,Escrevedeira-cinzenta
-684,Ortolan,Emberiza+hortulana,Ortolan Bunting,Ortolano,Escribano hortelano,Bruant ortolan,Sombria
-685,Grauortolan,Emberiza+caesia,Cretzschmar's Bunting,Ortolano grigio,Escribano ceniciento,Bruant cendrillard,Sombria-de-capuz
-686,Zaunammer,Emberiza+cirlus,Cirl Bunting,Zigolo nero,Escribano soteño,Bruant zizi,Escrevedeira
-687,Wüstenammer,Emberiza+striolata,Striolated Bunting,Zigolo striolato,Escribano estriado,Bruant striolé,Escrevedeira-doméstica-do-levante
-688,Zwergammer,Emberiza+pusilla,Little Bunting,Zigolo minore,Escribano pigmeo,Bruant nain,Escrevedeira-pequena
-689,Gelbbrauenammer,Emberiza+chrysophrys,Yellow-browed Bunting,Zigolo sopraccigli gialli,Escribano cejigualdo,Bruant à sourcils jaunes,Escrevedeira-de-sobrolho
-690,Waldammer,Emberiza+rustica,Rustic Bunting,Zigolo boschereccio,Escribano rústico,Bruant rustique,Escrevedeira-rústica
-691,Gelbkehlammer,Emberiza+elegans,Yellow-throated Bunting,Zigolo elegante,Escribano elegante,Bruant élégant,Yellow-throated bunting
-692,Weidenammer,Emberiza+aureola,Yellow-breasted Bunting,Zigolo dal collare,Escribano aureolado,Bruant auréole,Escrevedeira-de-barriga-amarela
-693,Rötelammer,Emberiza+rutila,Chestnut Bunting,Zigolo castano,Escribano castaño,Bruant roux,Escrevedeira-castanha
-694,Kappenammer,Emberiza+melanocephala,Black-headed Bunting,Zigolo capinero,Escribano cabecinegro,Bruant mélanocéphale,Escrevedeira-de-cabeça-preta
-695,Braunkopfammer,Emberiza+bruniceps,Red-headed Bunting,Zigolo testaranciata,Escribano carirrojo,Bruant à tête rousse,Escrevedeira-de-cabeça-ruiva
-696,Maskenammer,Emberiza+spodocephala,Black-faced Bunting,Zigolo mascherato,Escribano enmascarado (spodocephala/sordida),Bruant masqué,Escrevedeira-de-faces-pretas
-697,Rohrammer,Emberiza+schoeniclus,Common Reed Bunting,Migliarino di palude,Escribano palustre,Bruant des roseaux,Escrevedeira-dos-caniços
-698,Fuchsammer,Passerella+iliaca,Fox Sparrow,Passerella variabile,Chingolo zorruno,Bruant fauve,Tico-tico-raposino
-699,Singammer,Melospiza+melodia,Song Sparrow,Passero cantore,Chingolo cantor,Bruant chanteur,Tico-tico-musical
-700,Dachsammer,Zonotrichia+leucophrys,White-crowned Sparrow,Passero corona bianca,Chingolo coroniblanco,Bruant à couronne blanche,Tico-tico-coroado
-701,Weißkehlammer,Zonotrichia+albicollis,White-throated Sparrow,Passero golabianca,Chingolo gorjiblanco,Bruant à gorge blanche,Chingolito
-702,Winterammer,Junco+hyemalis,Dark-eyed Junco,Junco occhiscuri,Junco ojioscuro,Junco ardoisé,Junco-de-olho-escuro
-703,Grasammer,Passerculus+sandwichensis,Savannah Sparrow,Passero delle savane,Chingolo sabanero,Bruant des prés,Tico-tico-dos-prados
-704,Rötelgrundammer,Pipilo+erythrophthalmus,Eastern Towhee,Towhee fianchirossi,Toquí flanquirrufo,Tohi à flancs roux,Pipilo-d'olho-vermelho
-705,Reisstärling,Dolichonyx+oryzivorus,Bobolink,Bobolink,Tordo charlatán,Goglu des prés,Triste-pia
-706,Baltimoretrupial,Icterus+galbula,Baltimore Oriole,Ittero di Baltimora,Turpial de Baltimore,Oriole de Baltimore,Corrupião-laranja
-707,Braunkopf-Kuhstärling,Molothrus+ater,Brown-headed Cowbird,Vaccaro testabruna,Tordo cabecipardo,Vacher à tête brune,Chopim-mulato
-708,Pieperwaldsänger,Seiurus+aurocapilla,Ovenbird,Seiuro,Reinita hornera,Paruline couronnée,Mariquita-de-coroa-ruiva
-709,Drosselwaldsänger,Parkesia+noveboracensis,Northern Waterthrush,Tordo acquaiolo settentrionale,Reinita charquera norteña,Paruline des ruisseaux,Mariquita-boreal
-710,Blauflügel-Waldsänger,Vermivora+cyanoptera,Blue-winged Warbler,Parula aliazzurre,Reinita aliazul,Paruline à ailes bleues,Mariquita-d'asas-azuis
-711,Kletterwaldsänger,Mniotilta+varia,Black-and-white Warbler,Parula bianconera,Reinita trepadora,Paruline noir et blanc,Riscadinha
-712,Weidengelbkehlchen,Geothlypis+trichas,Common Yellowthroat,Golagialla comune,Mascarita común,Paruline masquée,Mariquita-de-mascarilha
-713,Rotschwanz-Waldsänger,Setophaga+ruticilla,American Redstart,Codirosso americano,Candelita norteña,Paruline flamboyante,Mariquita-de-rabo-vermelho
-714,Tigerwaldsänger,Setophaga+tigrina,Cape May Warbler,Parula tigrina,Reinita atigrada,Paruline tigrée,Mariquita-do-cabo-may
-715,Meisenwaldsänger,Setophaga+americana,Northern Parula,Parula settentrionale,Parula norteña,Paruline à collier,Mariquita-azul
-716,Braunkehl-Waldsänger,Setophaga+castanea,Bay-breasted Warbler,Parula pettocastano,Reinita castaña,Paruline à poitrine baie,Mariquita-de-peito-castanho
-717,Fichtenwaldsänger,Setophaga+fusca,Blackburnian Warbler,Parula di Blackburn,Reinita gorjinaranja,Paruline à gorge orangée,Mariquita-papo-de-fogo
-718,Goldwaldsänger,Setophaga+petechia,Yellow Warbler,Parula gialla,Reinita de manglar,Paruline jaune,Mariquita-dos-mangais
-719,Gelbscheitel-Waldsänger,Setophaga+pensylvanica,Chestnut-sided Warbler,Parula fianchicastani,Reinita de Pensilvania,Paruline à flancs marron,Mariquita-de-flancos-castanhos
-720,Streifenwaldsänger,Setophaga+striata,Blackpoll Warbler,Parula striata,Reinita estriada,Paruline rayée,Mariquita-de-perna-clara
-721,Kronenwaldsänger,Setophaga+coronata,Yellow-rumped Warbler,Parula coronata,Reinita coronada,Paruline à croupion jaune,Mariquita-coroada
-722,Kanadawaldsänger,Cardellina+canadensis,Canada Warbler,Parula del Canada,Reinita canadiense,Paruline du Canada,Mariquita-do-canadá
-723,Mönchswaldsänger,Cardellina+pusilla,Wilson's Warbler,Parula di Wilson,Reinita de Wilson,Paruline à calotte noire,Mariquita-de-barrete-preto
-724,Sommerkardinal,Piranga+rubra,Summer Tanager,Tangara estiva,Piranga roja,Piranga vermillon,Sanhaço-de-fogo-migrador
-725,Scharlachkardinal,Piranga+olivacea,Scarlet Tanager,Tangara scarlatta,Piranga escarlata,Piranga écarlate,Sanhaço-d'asa-preta
-726,Rosenbrust-Kernknacker,Pheucticus+ludovicianus,Rose-breasted Grosbeak,Beccogrosso pettorosa,Picogrueso pechirrosado,Cardinal à poitrine rose,Realejo
-727,Indigofink,Passerina+cyanea,Indigo Bunting,Passerina indaco,Azulillo índigo,Passerin indigo,Mariposa-azul
+ID,Deutsch,Wissenschaftlich,Englisch,Italienisch,Spanisch,Französisch,Portugiesisch,Gruppe
+0,Haselhuhn,Tetrastes+bonasia,Hazel Grouse,Francolino di monte,Grévol común,Gélinotte des bois,Galinha-montês,birds
+1,Auerhuhn,Tetrao+urogallus,Western Capercaillie,Gallo cedrone,Urogallo común,Grand Tétras,Galo-montês,birds
+2,Birkhuhn,Lyrurus+tetrix,Black Grouse,Fagiano di monte,Gallo lira común,Tétras lyre,Tetraz-lira,birds
+3,Kaukasusbirkhuhn,Lyrurus+mlokosiewiczi,Caucasian Grouse,Fagiano di monte del Caucaso,Gallo lira caucásico,Tétras du Caucase,Galo-lira-do-cáucaso,birds
+4,Alpenschneehuhn,Lagopus+muta,Rock Ptarmigan,Pernice bianca,Lagópodo alpino,Lagopède alpin,Lagopo-cinzento,birds
+5,Moorschneehuhn,Lagopus+lagopus,Willow Ptarmigan,Pernice bianca nordica,Lagópodo común,Lagopède des saules,Lagopo-ruivo,birds
+6,Kaspikönigshuhn,Tetraogallus+caspius,Caspian Snowcock,Tetraogallo del Caspio,Perdigallo caspio,Tétraogalle de Perse,Perdiz-das-neves-do-cáspio,birds
+7,Chukarhuhn,Alectoris+chukar,Chukar Partridge,Coturnice orientale,Perdiz chucar,Perdrix choukar,Perdiz-chucar,birds
+8,Felsenhuhn,Alectoris+barbara,Barbary Partridge,Pernice sarda,Perdiz moruna,Perdrix gambra,Perdiz-mourisca,birds
+9,Rothuhn,Alectoris+rufa,Red-legged Partridge,Pernice rossa,Perdiz roja,Perdrix rouge,Perdiz-comum,birds
+10,Persienwüstenhuhn,Ammoperdix+griseogularis,See-see Partridge,Pernice del See-see,Perdiz persa,Ammoperdrix de Bonham,Perdiz-persa,birds
+11,Halsbandfrankolin,Francolinus+francolinus,Black Francolin,Francolino,Francolín ventrinegro,Francolin noir,Francolim-escuro,birds
+12,Rebhuhn,Perdix+perdix,Grey Partridge,Starna,Perdiz pardilla,Perdrix grise,Charrela,birds
+13,Bartrebhuhn,Perdix+dauurica,Daurian Partridge,Starna barbata,Perdiz dáurica,Perdrix de Daourie,Perdiz-dáurica,birds
+14,Wachtel,Coturnix+coturnix,Common Quail,Quaglia,Codorniz común,Caille des blés,Codorniz,birds
+15,Königsfasan,Syrmaticus+reevesii,Reeves's Pheasant,Fagiano venerato,Faisán venerado,Faisan vénéré,Faisão-venerado,birds
+16,Jagdfasan,Phasianus+colchicus,Common Pheasant,Fagiano comune,Faisán vulgar,Faisan de Colchide,Faisão,birds
+17,Goldfasan,Chrysolophus+pictus,Golden Pheasant,Fagiano dorato,Faisán dorado,Faisan doré,Faisão-dourado,birds
+18,Diamantfasan,Chrysolophus+amherstiae,Lady Amherst's Pheasant,Fagiano di Lady Amherst,Faisán de Lady Amherst,Faisan de Lady Amherst,Faisão-de-lady-amherst,birds
+19,Witwenpfeifgans,Dendrocygna+viduata,White-faced Whistling Duck,Dendrocigna facciabianca,Suirirí cariblanco,Dendrocygne veuf,Irerê,birds
+20,Ringelgans,Branta+bernicla,Brent Goose,Oca colombaccio,Barnacla carinegra,Bernache cravant,Ganso-de-faces-pretas,birds
+21,Rothalsgans,Branta+ruficollis,Red-breasted Goose,Oca collorosso,Barnacla cuellirroja,Bernache à cou roux,Ganso-de-pescoço-ruivo,birds
+22,Kanadagans,Branta+canadensis,Canada Goose,Oca canadese maggiore,Barnacla canadiense grande,Bernache du Canada,Ganso-do-canadá,birds
+23,Weißwangengans,Branta+leucopsis,Barnacle Goose,Oca facciabianca,Barnacla cariblanca,Bernache nonnette,Ganso-marisco,birds
+24,Zwergkanadagans,Branta+hutchinsii,Cackling Goose,Oca canadese minore,Barnacla canadiense chica,Bernache de Hutchins,Ganso-palrador,birds
+25,Streifengans,Anser+indicus,Bar-headed Goose,Oca indiana,Ánsar indio,Oie à tête barrée,Ganso-de-cabeça-listada,birds
+26,Kaisergans,Anser+canagicus,Emperor Goose,Oca imperatore,Ánsar emperador,Oie empereur,Ganso-imperial,birds
+27,Zwergschneegans,Anser+rossii,Ross's Goose,Oca di Ross,Ánsar de Ross,Oie de Ross,Ganso-das-neves-pequeno,birds
+28,Schneegans,Anser+caerulescens,Snow Goose,Oca delle nevi,Ánsar nival,Oie des neiges,Ganso-das-neves,birds
+29,Graugans,Anser+anser,Greylag Goose,Oca selvatica,Ánsar común,Oie cendrée,Ganso-bravo,birds
+30,Schwanengans,Anser+cygnoides,Swan Goose,Oca cigno,Ánsar cisnal,Oie cygnoïde,Ganso-africano,birds
+31,Waldsaatgans,Anser+fabalis,Bean Goose,Oca granaiola della taiga,Ánsar campestre de la taiga,Oie des moissons,Ganso-campestre-da-taiga,birds
+32,Kurzschnabelgans,Anser+brachyrhynchus,Pink-footed Goose,Oca zamperosee,Ánsar piquicorto,Oie à bec court,Ganso-de-bico-curto,birds
+33,Tundrasaatgans,Anser+serrirostris,Tundra Bean Goose,Oca granaiola della tundra,Ánsar campestre de la tundra,Oie de la toundra,Ganso-campestre-da-tundra,birds
+34,Blässgans,Anser+albifrons,White-fronted Goose,Oca lombardella,Ánsar careto,Oie rieuse,Ganso-de-testa-branca,birds
+35,Zwerggans,Anser+erythropus,Lesser White-fronted Goose,Oca lombardella minore,Ánsar chico,Oie naine,Ganso-pequeno,birds
+36,Schwarzschwan,Cygnus+atratus,Black Swan,Cigno nero,Cisne negro,Cygne noir,Cisne-preto,birds
+37,Höckerschwan,Cygnus+olor,Mute Swan,Cigno reale,Cisne vulgar,Cygne tuberculé,Cisne-mudo,birds
+38,Zwergschwan,Cygnus+columbianus,Tundra Swan,Cigno minore,Cisne chico,Cygne siffleur,Cisne-pequeno,birds
+39,Singschwan,Cygnus+cygnus,Whooper Swan,Cigno selvatico,Cisne cantor,Cygne chanteur,Cisne-bravo,birds
+40,Nilgans,Alopochen+aegyptiaca,Egyptian Goose,Oca egiziana,Ganso del Nilo,Ouette d'Égypte,Ganso-do-egipto,birds
+41,Magellangans,Chloephaga+picta,Magellanic Goose,Oca di Magellano,Cauquén común,Ouette de Magellan,Ganso-de-magalhães,birds
+42,Brandgans,Tadorna+tadorna,Common Shelduck,Volpoca,Tarro blanco,Tadorne de Belon,Tadorna,birds
+43,Rostgans,Tadorna+ferruginea,Ruddy Shelduck,Casarca,Tarro canelo,Tadorne casarca,Pato-casarca,birds
+44,Kapgans,Tadorna+cana,South African Shelduck,Casarca del Capo,Tarro sudafricano,Tadorne à tête grise,Tadorna-do-cabo,birds
+45,Moschusente,Cairina+moschata,Muscovy Duck,Anatra muta,Pato criollo,Canard musqué,Pato-do-mato,birds
+46,Brautente,Aix+sponsa,Wood Duck,Anatra sposa,Pato joyuyo,Canard branchu,Pato-carolino,birds
+47,Mandarinente,Aix+galericulata,Mandarin Duck,Anatra mandarina,Pato mandarín,Canard mandarin,Pato-mandarim,birds
+48,Gluckente,Sibirionetta+formosa,Baikal Teal,Alzavola del Baikal,Cerceta del Baikal,Sarcelle élégante,Marrequinha-do-baikal,birds
+49,Knäkente,Spatula+querquedula,Garganey,Marzaiola,Cerceta carretona,Sarcelle d'été,Marreco,birds
+50,Blauflügelente,Spatula+discors,Blue-winged Teal,Marzaiola americana,Cerceta aliazul,Sarcelle à ailes bleues,Marreca-d'asa-azul,birds
+51,Löffelente,Spatula+clypeata,Northern Shoveler,Mestolone,Cuchara común,Canard souchet,Pato-colhereiro,birds
+52,Schnatterente,Mareca+strepera,Gadwall,Canapiglia,Ánade friso,Canard chipeau,Frisada,birds
+53,Sichelente,Mareca+falcata,Falcated Duck,Anatra falcata,Cerceta de alfanjes,Canard à faucilles,Pato-falcado,birds
+54,Pfeifente,Mareca+penelope,Eurasian Wigeon,Fischione,Silbón europeo,Canard siffleur,Piadeira,birds
+55,Kanadapfeifente,Mareca+americana,American Wigeon,Fischione americano,Silbón americano,Canard d'Amérique,Piadeira-americana,birds
+56,Stockente,Anas+platyrhynchos,Mallard,Germano reale,Ánade azulón,Canard colvert,Pato-real,birds
+57,Dunkelente,Anas+rubripes,American Black Duck,Germano nero americano,Ánade sombrío,Canard noir,Pato-escuro-americano,birds
+58,Fahlente,Anas+capensis,Cape Teal,Alzavola del Capo,Cerceta de El Cabo,Canard du Cap,Marreco-do-cabo,birds
+59,Spießente,Anas+acuta,Northern Pintail,Codone,Ánade rabudo,Canard pilet,Arrábio,birds
+60,Krickente,Anas+crecca,Eurasian Teal,Alzavola,Cerceta común,Sarcelle d'hiver,Marrequinha,birds
+61,Carolinakrickente,Anas+carolinensis,Green-winged Teal,Alzavola americana,Cerceta americana,Sarcelle à ailes vertes,Marrequinha-americana,birds
+62,Marmelente,Marmaronetta+angustirostris,Marbled Duck,Anatra marmorizzata,Cerceta pardilla,Marmaronette marbrée,Pato-marmorado,birds
+63,Kolbenente,Netta+rufina,Red-crested Pochard,Fistione turco,Pato colorado,Nette rousse,Pato-de-bico-vermelho,birds
+64,Riesentafelente,Aythya+valisineria,Canvasback,Moriglione dorsotelato,Porrón coacoxtle,Fuligule à dos blanc,Zarro-grande,birds
+65,Rotkopfente,Aythya+americana,Redhead,Moriglione americano,Porrón americano,Fuligule à tête rouge,Zarro-americano,birds
+66,Tafelente,Aythya+ferina,Common Pochard,Moriglione,Porrón europeo,Fuligule milouin,Zarro,birds
+67,Moorente,Aythya+nyroca,Ferruginous Duck,Moretta tabaccata,Porrón pardo,Fuligule nyroca,Pêrra,birds
+68,Ringschnabelente,Aythya+collaris,Ring-necked Duck,Moretta dal collare,Porrón acollarado,Fuligule à collier,Caturro,birds
+69,Reiherente,Aythya+fuligula,Tufted Duck,Moretta,Porrón moñudo,Fuligule morillon,Negrinha,birds
+70,Bergente,Aythya+marila,Greater Scaup,Moretta grigia,Porrón bastardo,Fuligule milouinan,Negrelho,birds
+71,Kanadabergente,Aythya+affinis,Lesser Scaup,Moretta grigia minore,Porrón bola,Petit Fuligule,Negrelho-americano,birds
+72,Scheckente,Polysticta+stelleri,Steller's Eider,Edredone di Steller,Eider menor,Eider de Steller,Eider-de-steller,birds
+73,Prachteiderente,Somateria+spectabilis,King Eider,Re degli edredoni,Éider real,Eider à tête grise,Êider-real,birds
+74,Eiderente,Somateria+mollissima,Common Eider,Edredone,Éider común,Eider à duvet,Êider,birds
+75,Kragenente,Histrionicus+histrionicus,Harlequin Duck,Moretta arlecchino,Pato arlequín,Arlequin plongeur,Pato-arlequim,birds
+76,Brillenente,Melanitta+perspicillata,Surf Scoter,Orco marino dagli occhiali,Negrón careto,Macreuse à front blanc,Negrola-de-lunetas,birds
+77,Samtente,Melanitta+fusca,Velvet Scoter,Orco marino,Negrón especulado,Macreuse brune,Negrola-d'asa-branca,birds
+78,Höckersamtente,Melanitta+deglandi,White-winged Scoter,Orco marino americano,Negrón aliblanco,Macreuse à ailes blanches,Negrola-de-asa-branca,birds
+79,Trauerente,Melanitta+nigra,Common Scoter,Orchetto marino,Negrón común,Macreuse noire,Negrola-comum,birds
+80,Pazifiktrauerente,Melanitta+americana,Black Scoter,Orchetto marino americano,Negrón americano,Macreuse à bec jaune,Negrola-americana,birds
+81,Eisente,Clangula+hyemalis,Long-tailed Duck,Moretta codona,Pato havelda,Harelde kakawi,Pato-rabilongo,birds
+82,Büffelkopfente,Bucephala+albeola,Bufflehead,Quattrocchi minore,Porrón albeola,Petit Garrot,Olho-dourado-de-touca,birds
+83,Schellente,Bucephala+clangula,Common Goldeneye,Quattrocchi,Porrón osculado,Garrot à oeil d'or,Olho-dourado-comum,birds
+84,Spatelente,Bucephala+islandica,Barrow's Goldeneye,Quattrocchi d'Islanda,Porrón islándico,Garrot d'Islande,Olho-dourado-da-islândia,birds
+85,Zwergsäger,Mergellus+albellus,Smew,Pesciaiola,Serreta chica,Harle piette,Merganso-pequeno,birds
+86,Kappensäger,Lophodytes+cucullatus,Hooded Merganser,Smergo dal cappuccio,Serreta capuchona,Harle couronné,Merganso-capuchinho,birds
+87,Gänsesäger,Mergus+merganser,Common Merganser,Smergo maggiore,Serreta grande,Grand Harle,Merganso-grande,birds
+88,Mittelsäger,Mergus+serrator,Red-breasted Merganser,Smergo minore,Serreta mediana,Harle huppé,Merganso-de-poupa,birds
+89,Schwarzkopf-Ruderente,Oxyura+jamaicensis,Ruddy Duck,Gobbo della Giamaica,Malvasía canela,Érismature rousse,Pato-rabo-alçado-americano,birds
+90,Weißkopf-Ruderente,Oxyura+leucocephala,White-headed Duck,Gobbo rugginoso,Malvasía cabeciblanca,Érismature à tête blanche,Pato-de-rabo-alçado,birds
+91,Falkennachtschwalbe,Chordeiles+minor,Common Nighthawk,Succiacapre americano,Añapero yanqui,Engoulevent d'Amérique,Bacurau-norte-americano,birds
+92,Rothals-Ziegenmelker,Caprimulgus+ruficollis,Red-necked Nightjar,Succiacapre collorosso,Chotacabras cuellirrojo,Engoulevent à collier roux,Noitibó-de-nuca-vermelha,birds
+93,Nachtschwalbe,Caprimulgus+europaeus,European Nightjar,Succiacapre,Chotacabras europeo,Engoulevent d'Europe,Noitibó-cinzento,birds
+94,Pharaonennachtschwalbe,Caprimulgus+aegyptius,Egyptian Nightjar,Succiacapre isabellino,Chotacabras egipcio,Engoulevent du désert,Noitibó-egípcio,birds
+95,Stachelschwanzsegler,Hirundapus+caudacutus,White-throated Needletail,Rondone codacuta,Vencejo mongol,Martinet épineux,Andorinhão-de-ferradura,birds
+96,Schornsteinsegler,Chaetura+pelagica,Chimney Swift,Rondone dei camini,Vencejo de chimenea,Martinet ramoneur,Rabo-espinhoso,birds
+97,Alpensegler,Tachymarptis+melba,Alpine Swift,Rondone maggiore,Vencejo real,Martinet à ventre blanc,Andorinhão-real,birds
+98,Mauersegler,Apus+apus,Common Swift,Rondone comune,Vencejo común,Martinet noir,Andorinhão-preto,birds
+99,Fahlsegler,Apus+pallidus,Pallid Swift,Rondone pallido,Vencejo pálido,Martinet pâle,Andorinhão-pálido,birds
+100,Haussegler,Apus+affinis,Little Swift,Rondone indiano,Vencejo moro,Martinet des maisons,Andorinhão-pequeno,birds
+101,Kaffernsegler,Apus+caffer,White-rumped Swift,Rondone cafro,Vencejo cafre,Martinet cafre,Andorinhão-cafre,birds
+102,Großtrappe,Otis+tarda,Great Bustard,Otarda,Avutarda común,Grande Outarde,Abetarda,birds
+103,Steppenkragentrappe,Chlamydotis+macqueenii,Macqueen's Bustard,Ubara asiatica,Hubara asiática,Outarde de Macqueen,Abetarda-de-macqueen,birds
+104,Zwergtrappe,Tetrax+tetrax,Little Bustard,Gallina prataiola,Sisón común,Outarde canepetière,Sisão,birds
+105,Häherkuckuck,Clamator+glandarius,Great Spotted Cuckoo,Cuculo dal ciuffo,Críalo europeo,Coucou geai,Cuco-rabilongo,birds
+106,Gelbschnabelkuckuck,Coccyzus+americanus,Yellow-billed Cuckoo,Cuculo americano,Cuclillo piquigualdo,Coulicou à bec jaune,Papa-lagarta-norte-americano,birds
+107,Schwarzschnabelkuckuck,Coccyzus+erythropthalmus,Black-billed Cuckoo,Cuculo occhirossi,Cuclillo piquinegro,Coulicou à bec noir,Papa-lagarta-de-bico-preto,birds
+108,Hopfkuckuck,Cuculus+saturatus,Himalayan Cuckoo,Cuculo himalayano,Cuco del Himalaya,Coucou de l'Himalaya,Himalayan cuckoo,birds
+109,Kuckuck,Cuculus+canorus,Common Cuckoo,Cuculo,Cuco común,Coucou gris,Cuco-canoro,birds
+110,Steppenflughuhn,Syrrhaptes+paradoxus,Pallas's Sandgrouse,Sirratte,Ganga de Pallas,Syrrhapte paradoxal,Ganga-das-estepes,birds
+111,Spießflughuhn,Pterocles+alchata,Pin-tailed Sandgrouse,Grandule,Ganga ibérica,Ganga cata,Ganga,birds
+112,Tropfenflughuhn,Pterocles+senegallus,Spotted Sandgrouse,Grandule del Senegal,Ganga moteada,Ganga tacheté,Ganga-malhada,birds
+113,Sandflughuhn,Pterocles+orientalis,Black-bellied Sandgrouse,Grandule ventrenero,Ganga ortega,Ganga unibande,Cortiçol-de-barriga-preta,birds
+114,Felsentaube,Columba+livia,Rock Dove,Piccione selvatico,Paloma bravía,Pigeon biset,Pombo-das-rochas,birds
+115,Hohltaube,Columba+oenas,Stock Dove,Colombella,Paloma zurita,Pigeon colombin,Seixa,birds
+116,Ringeltaube,Columba+palumbus,Common Wood Pigeon,Colombaccio,Paloma torcaz,Pigeon ramier,Pombo-torcaz,birds
+117,Turteltaube,Streptopelia+turtur,European Turtle Dove,Tortora selvatica,Tórtola europea,Tourterelle des bois,Rola-brava,birds
+118,Orientturteltaube,Streptopelia+orientalis,Oriental Turtle Dove,Tortora orientale,Tórtola oriental,Tourterelle orientale,Rola-oriental,birds
+119,Türkentaube,Streptopelia+decaocto,Eurasian Collared Dove,Tortora dal collare,Tórtola turca,Tourterelle turque,Rola-de-colar,birds
+120,Lachtaube,Streptopelia+roseogrisea,African Collared Dove,Tortora dal collare africana,Tórtola rosigrís,Tourterelle rieuse,Rola-rosada,birds
+121,Palmtaube,Spilopelia+senegalensis,Laughing Dove,Tortora delle palme,Tórtola senegalesa,Tourterelle maillée,Rola-do-senegal,birds
+122,Kaptäubchen,Oena+capensis,Namaqua Dove,Tortora mascherata,Tortolita rabilarga,Tourtelette masquée,Rolinha-rabilonga,birds
+123,Carolinataube,Zenaida+macroura,Mourning Dove,Tortora triste,Zenaida huilota,Tourterelle triste,Rola-carpideira,birds
+124,Wasserralle,Rallus+aquaticus,Water Rail,Porciglione,Rascón europeo,Râle d'eau,Frango-d'água,birds
+125,Wachtelkönig,Crex+crex,Corn Crake,Re di quaglie,Guión de codornices,Râle des genêts,Codornizão,birds
+126,Kleinsumpfhuhn,Porzana+parva,Little Crake,Schiribilla,Polluela bastarda,Marouette poussin,Franga-d'água-bastarda,birds
+127,Zwergsumpfhuhn,Porzana+pusilla,Baillon's Crake,Schiribilla grigiata,Polluela chica,Marouette de Baillon,Franga-d'água-pequena,birds
+128,Tüpfelsumpfhuhn,Porzana+porzana,Spotted Crake,Voltolino,Polluela pintoja,Marouette ponctuée,Franga-d'água-malhada,birds
+129,Carolinasumpfhuhn,Porzana+carolina,Sora,Voltolino americano,Polluela sora,Marouette de Caroline,Franga-d'água-americana,birds
+130,Purpurhuhn,Porphyrio+porphyrio,Western Swamphen,Pollo sultano,Calamón común,Talève sultane,Camão,birds
+131,Bronzesultanshuhn,Porphyrio+alleni,Allen's Gallinule,Pollo sultano di Allen,Calamoncillo africano,Talève d'Allen,Caimão-de-allen,birds
+132,Zwergsultanshuhn,Porphyrio+martinica,Purple Gallinule,Pollo sultano della Martinica,Calamoncillo americano,Talève violacée,Camão-americano,birds
+133,Teichhuhn,Gallinula+chloropus,Common Moorhen,Gallinella d'acqua,Gallineta común,Gallinule poule-d'eau,Galinha-d'água,birds
+134,Kammblässhuhn,Fulica+cristata,Red-knobbed Coot,Folaga crestata,Focha moruna,Foulque à crête,Galeirão-de-crista,birds
+135,Blässhuhn,Fulica+atra,Eurasian Coot,Folaga,Focha común,Foulque macroule,Galeirão-comum,birds
+136,Amerikanisches Blässhuhn,Fulica+americana,American Coot,Folaga americana,Focha americana,Foulque d'Amérique,Galeirão-americano,birds
+137,Schneekranich,Leucogeranus+leucogeranus,Siberian Crane,Gru siberiana,Grulla siberiana,Grue de Sibérie,Grou-siberiano,birds
+138,Kanadakranich,Antigone+canadensis,Sandhill Crane,Gru canadese,Grulla canadiense,Grue du Canada,Grou-americano,birds
+139,Jungfernkranich,Grus+virgo,Demoiselle Crane,Damigella della Numidia,Grulla damisela,Grue demoiselle,Grou-pequeno,birds
+140,Kranich,Grus+grus,Common Crane,Gru,Grulla común,Grue cendrée,Grou-comum,birds
+141,Zwergtaucher,Tachybaptus+ruficollis,Little Grebe,Tuffetto,Zampullín común,Grèbe castagneux,Mergulhão-pequeno,birds
+142,Bindentaucher,Podilymbus+podiceps,Pied-billed Grebe,Podilimbo,Zampullín picogrueso,Grèbe à bec bigarré,Mergulhão-caçador,birds
+143,Rothalstaucher,Podiceps+grisegena,Red-necked Grebe,Svasso collorosso,Somormujo cuellirrojo,Grèbe jougris,Mergulhão-de-faces-brancas,birds
+144,Haubentaucher,Podiceps+cristatus,Great Crested Grebe,Svasso maggiore,Somormujo lavanco,Grèbe huppé,Mergulhão-de-crista,birds
+145,Ohrentaucher,Podiceps+auritus,Horned Grebe,Svasso cornuto,Zampullín cuellirrojo,Grèbe esclavon,Mergulhão-de-penachos,birds
+146,Schwarzhalstaucher,Podiceps+nigricollis,Black-necked Grebe,Svasso piccolo,Zampullín cuellinegro,Grèbe à cou noir,Cagarraz,birds
+147,Rosaflamingo,Phoenicopterus+roseus,Greater Flamingo,Fenicottero,Flamenco común,Flamant rose,Flamingo-comum,birds
+148,Zwergflamingo,Phoeniconaias+minor,Lesser Flamingo,Fenicottero minore,Flamenco enano,Flamant nain,Flamingo-pequeno,birds
+149,Laufhühnchen,Turnix+sylvaticus,Common Buttonquail,Quaglia tridattila,Torillo andaluz,Turnix d'Andalousie,Toirão,birds
+150,Triel,Burhinus+oedicnemus,Eurasian Stone-curlew,Occhione,Alcaraván común,Oedicnème criard,Alcaravão,birds
+151,Austernfischer,Haematopus+ostralegus,Eurasian Oystercatcher,Beccaccia di mare,Ostrero euroasiático,Huîtrier pie,Ostraceiro,birds
+152,Stelzenläufer,Himantopus+himantopus,Black-winged Stilt,Cavaliere d'Italia,Cigüeñuela común,Échasse blanche,Pernilongo,birds
+153,Säbelschnäbler,Recurvirostra+avosetta,Pied Avocet,Avocetta,Avoceta común,Avocette élégante,Alfaiate,birds
+154,Kiebitz,Vanellus+vanellus,Northern Lapwing,Pavoncella,Avefría europea,Vanneau huppé,Abibe,birds
+155,Spornkiebitz,Vanellus+spinosus,Spur-winged Lapwing,Pavoncella armata,Avefría espinosa,Vanneau à éperons,Tui-tui-ferrão,birds
+156,Rotlappenkiebitz,Vanellus+indicus,Red-wattled Lapwing,Pavoncella indiana,Avefría india,Vanneau indien,Abibe-do-índico,birds
+157,Steppenkiebitz,Vanellus+gregarius,Sociable Lapwing,Pavoncella gregaria,Avefría sociable,Vanneau sociable,Abibe-sociável,birds
+158,Weißschwanzkiebitz,Vanellus+leucurus,White-tailed Lapwing,Pavoncella codabianca,Avefría coliblanca,Vanneau à queue blanche,Abibe-de-cauda-branca,birds
+159,Goldregenpfeifer,Pluvialis+apricaria,European Golden Plover,Piviere dorato,Chorlito dorado europeo,Pluvier doré,Tarambola-dourada,birds
+160,Tundra-Goldregenpfeifer,Pluvialis+fulva,Pacific Golden Plover,Piviere orientale,Chorlito dorado siberiano,Pluvier fauve,Tarambola-dourada-siberiana,birds
+161,Prärie-Goldregenpfeifer,Pluvialis+dominica,American Golden Plover,Piviere americano,Chorlito dorado americano,Pluvier bronzé,Batuiruçu,birds
+162,Kiebitzregenpfeifer,Pluvialis+squatarola,Grey Plover,Pivieressa,Chorlito gris,Pluvier argenté,Tarambola-cinzenta,birds
+163,Sandregenpfeifer,Charadrius+hiaticula,Common Ringed Plover,Corriere grosso,Chorlitejo grande,Pluvier grand-gravelot,Borrelho-grande-de-coleira,birds
+164,Amerikanischer Sandregenpfeifer,Charadrius+semipalmatus,Semipalmated Plover,Corriere semipalmato,Chorlitejo semipalmeado,Pluvier semipalmé,Batuíra-de-bando,birds
+165,Flussregenpfeifer,Charadrius+dubius,Little Ringed Plover,Corriere piccolo,Chorlitejo chico,Pluvier petit-gravelot,Borrelho-pequeno-de-coleira,birds
+166,Keilschwanz-Regenpfeifer,Charadrius+vociferus,Killdeer,Corriere vociferatore,Chorlitejo culirrojo,Pluvier kildir,Borrelho-de-coleira-dupla,birds
+167,Seeregenpfeifer,Charadrius+alexandrinus,Kentish Plover,Fratino,Chorlitejo patinegro,Pluvier à collier interrompu,Borrelho-de-coleira-interrompida,birds
+168,Mongolenregenpfeifer,Charadrius+mongolus,Lesser Sand Plover,Corriere mongolo,Chorlitejo mongol chico,Pluvier de Mongolie,Borrelho-mongol,birds
+169,Wüstenregenpfeifer,Charadrius+leschenaultii,Greater Sand Plover,Corriere di Leschenault,Chorlitejo mongol grande,Pluvier de Leschenault,Borrelho-grande-de-areia,birds
+170,Wermutregenpfeifer,Charadrius+asiaticus,Caspian Plover,Corriere asiatico,Chorlitejo asiático,Pluvier asiatique,Borrelho-asiático,birds
+171,Mornellregenpfeifer,Charadrius+morinellus,Eurasian Dotterel,Piviere tortolino,Chorlito carambolo,Pluvier guignard,Borrelho-ruivo,birds
+172,Prärieläufer,Bartramia+longicauda,Upland Sandpiper,Piro piro codalunga,Correlimos batitú,Maubèche des champs,Maçarico-do-campo,birds
+173,Regenbrachvogel,Numenius+phaeopus,Whimbrel,Chiurlo piccolo,Zarapito trinador,Courlis corlieu,Maçarico-galego,birds
+174,Zwergbrachvogel,Numenius+minutus,Little Curlew,Chiurlo minimo,Zarapito chico,Courlis nain,Maçarico-pequeno,birds
+175,Eskimobrachvogel,Numenius+borealis,Eskimo Curlew,Chiurlo eschimese,Zarapito esquimal,Courlis esquimau,Maçarico-esquimó,birds
+176,Dünnschnabel-Brachvogel,Numenius+tenuirostris,Slender-billed Curlew,Chiurlottello,Zarapito fino,Courlis à bec grêle,Maçarico-de-bico-fino,birds
+177,Brachvogel,Numenius+arquata,Eurasian Curlew,Chiurlo maggiore,Zarapito real,Courlis cendré,Maçarico-real,birds
+178,Pfuhlschnepfe,Limosa+lapponica,Bar-tailed Godwit,Pittima minore,Aguja colipinta,Barge rousse,Fuselo,birds
+179,Uferschnepfe,Limosa+limosa,Black-tailed Godwit,Pittima reale,Aguja colinegra,Barge à queue noire,Milherango,birds
+180,Hudsonschnepfe,Limosa+haemastica,Hudsonian Godwit,Pittima hudsonica,Aguja café,Barge hudsonienne,Maçaricão-de-bico-virado,birds
+181,Steinwälzer,Arenaria+interpres,Ruddy Turnstone,Voltapietre,Vuelvepiedras común,Tournepierre à collier,Rola-do-mar,birds
+182,Anadyrknutt,Calidris+tenuirostris,Great Knot,Piovanello maggiore orientale,Correlimos grande,Bécasseau de l'Anadyr,Seixoeira-grande,birds
+183,Knutt,Calidris+canutus,Red Knot,Piovanello maggiore,Correlimos gordo,Bécasseau maubèche,Seixoeira,birds
+184,Kampfläufer,Calidris+pugnax,Ruff,Combattente,Combatiente,Combattant varié,Combatente,birds
+185,Sumpfläufer,Calidris+falcinellus,Broad-billed Sandpiper,Gambecchio frullino,Correlimos falcinelo,Bécasseau falcinelle,Pilrito-de-bico-grosso,birds
+186,Spitzschwanz-Strandläufer,Calidris+acuminata,Sharp-tailed Sandpiper,Piovanello acuminato,Correlimos acuminado,Bécasseau à queue pointue,Pilrito-acuminado,birds
+187,Bindenstrandläufer,Calidris+himantopus,Stilt Sandpiper,Piovanello zampelunghe,Correlimos zancolín,Bécasseau à échasses,Pilrito-pernilongo,birds
+188,Sichelstrandläufer,Calidris+ferruginea,Curlew Sandpiper,Piovanello comune,Correlimos zarapitín,Bécasseau cocorli,Pilrito-de-bico-comprido,birds
+189,Temminckstrandläufer,Calidris+temminckii,Temminck's Stint,Gambecchio nano,Correlimos de Temminck,Bécasseau de Temminck,Pilrito-de-temminck,birds
+190,Langzehen-Strandläufer,Calidris+subminuta,Long-toed Stint,Gambecchio dita lunghe,Correlimos dedilargo,Bécasseau à longs doigts,Pilrito-de-dedos-compridos,birds
+191,Rotkehl-Strandläufer,Calidris+ruficollis,Red-necked Stint,Gambecchio collorosso,Correlimos cuellirrojo,Bécasseau à col roux,Pilrito-de-pescoço-ruivo,birds
+192,Sanderling,Calidris+alba,Sanderling,Piovanello tridattilo,Correlimos tridáctilo,Bécasseau sanderling,Pilrito-das-praias,birds
+193,Alpenstrandläufer,Calidris+alpina,Dunlin,Piovanello pancianera,Correlimos común,Bécasseau variable,Pilrito-de-peito-preto,birds
+194,Meerstrandläufer,Calidris+maritima,Purple Sandpiper,Piovanello violetto,Correlimos oscuro,Bécasseau violet,Pilrito-escuro,birds
+195,Bairdstrandläufer,Calidris+bairdii,Baird's Sandpiper,Gambecchio di Baird,Correlimos de Baird,Bécasseau de Baird,Pilrito-de-bico-fino,birds
+196,Zwergstrandläufer,Calidris+minuta,Little Stint,Gambecchio comune,Correlimos menudo,Bécasseau minute,Pilrito-pequeno,birds
+197,Wiesenstrandläufer,Calidris+minutilla,Least Sandpiper,Gambecchio americano,Correlimos menudillo,Bécasseau minuscule,Pilrito-anão,birds
+198,Weißbürzel-Strandläufer,Calidris+fuscicollis,White-rumped Sandpiper,Gambecchio di Bonaparte,Correlimos culiblanco,Bécasseau à croupion blanc,Pilrito-de-sobre-branco,birds
+199,Grasläufer,Calidris+subruficollis,Buff-breasted Sandpiper,Piro piro fulvo,Correlimos canelo,Bécasseau roussâtre,Pilrito-acanelado,birds
+200,Graubrust-Strandläufer,Calidris+melanotos,Pectoral Sandpiper,Piovanello pettorale,Correlimos pectoral,Bécasseau à poitrine cendrée,Pilrito-de-colete,birds
+201,Sandstrandläufer,Calidris+pusilla,Semipalmated Sandpiper,Gambecchio semipalmato,Correlimos semipalmeado,Bécasseau semipalmé,Pilrito-rasteirinho,birds
+202,Bergstrandläufer,Calidris+mauri,Western Sandpiper,Gambecchio occidentale,Correlimos de Alaska,Bécasseau d'Alaska,Pilrito-miúdo,birds
+203,Tundraschlammläufer,Limnodromus+scolopaceus,Long-billed Dowitcher,Limnodromo pettorossiccio,Agujeta escolopácea,Bécassin à long bec,Maçarico-de-bico-comprido,birds
+204,Moorschlammläufer,Limnodromus+griseus,Short-billed Dowitcher,Limnodromo becco corto,Agujeta gris,Bécassin roux,Maçarico-de-bico-curto,birds
+205,Waldschnepfe,Scolopax+rusticola,Eurasian Woodcock,Beccaccia,Chocha perdiz,Bécasse des bois,Galinhola,birds
+206,Zwergschnepfe,Lymnocryptes+minimus,Jack Snipe,Frullino,Agachadiza chica,Bécassine sourde,Narceja-galega,birds
+207,Doppelschnepfe,Gallinago+media,Great Snipe,Croccolone,Agachadiza real,Bécassine double,Narceja-real,birds
+208,Bekassine,Gallinago+gallinago,Common Snipe,Beccaccino,Agachadiza común,Bécassine des marais,Narceja,birds
+209,Terekwasserläufer,Xenus+cinereus,Terek Sandpiper,Piro piro del Terek,Andarríos del Terek,Chevalier bargette,Maçarico-sovela,birds
+210,Wilsonwassertreter,Phalaropus+tricolor,Wilson's Phalarope,Falaropo di Wilson,Falaropo tricolor,Phalarope de Wilson,Pisa-n'água,birds
+211,Odinshühnchen,Phalaropus+lobatus,Red-necked Phalarope,Falaropo beccosottile,Falaropo picofino,Phalarope à bec étroit,Falaropo-de-bico-fino,birds
+212,Thorshühnchen,Phalaropus+fulicarius,Red Phalarope,Falaropo beccolargo,Falaropo picogrueso,Phalarope à bec large,Falaropo-de-bico-grosso,birds
+213,Flussuferläufer,Actitis+hypoleucos,Common Sandpiper,Piro piro piccolo,Andarríos chico,Chevalier guignette,Maçarico-das-rochas,birds
+214,Drosseluferläufer,Actitis+macularius,Spotted Sandpiper,Piro piro macchiato,Andarríos maculado,Chevalier grivelé,Maçarico-pintado,birds
+215,Waldwasserläufer,Tringa+ochropus,Green Sandpiper,Piro piro culbianco,Andarríos grande,Chevalier cul-blanc,Maçarico-bique-bique,birds
+216,Einsamer Wasserläufer,Tringa+solitaria,Solitary Sandpiper,Piro piro solitario,Andarríos solitario,Chevalier solitaire,Maçarico-solitário,birds
+217,Grauschwanz-Wasserläufer,Tringa+brevipes,Grey-tailed Tattler,Piro piro siberiano,Playero siberiano,Chevalier de Sibérie,Maçarico-de-cauda-cinzenta,birds
+218,Gelbschenkel,Tringa+flavipes,Lesser Yellowlegs,Totano zampegialle minore,Archibebe patigualdo chico,Petit Chevalier,Perna-amarela-pequeno,birds
+219,Rotschenkel,Tringa+totanus,Common Redshank,Pettegola,Archibebe común,Chevalier gambette,Perna-vermelha,birds
+220,Teichwasserläufer,Tringa+stagnatilis,Marsh Sandpiper,Albastrello,Archibebe fino,Chevalier stagnatile,Perna-verde-fino,birds
+221,Bruchwasserläufer,Tringa+glareola,Wood Sandpiper,Piro piro boschereccio,Andarríos bastardo,Chevalier sylvain,Maçarico-de-dorso-malhado,birds
+222,Dunkelwasserläufer,Tringa+erythropus,Spotted Redshank,Totano moro,Archibebe oscuro,Chevalier arlequin,Perna-vermelha-bastardo,birds
+223,Grünschenkel,Tringa+nebularia,Common Greenshank,Pantana,Archibebe claro,Chevalier aboyeur,Perna-verde-comum,birds
+224,Großer Gelbschenkel,Tringa+melanoleuca,Greater Yellowlegs,Totano zampegialle maggiore,Archibebe patigualdo grande,Grand Chevalier,Perna-amarela-grande,birds
+225,Reiherläufer,Dromas+ardeola,Crab Plover,Drome,Dromas,Drome ardéole,Caranguejeiro,birds
+226,Rennvogel,Cursorius+cursor,Cream-colored Courser,Corrione biondo,Corredor sahariano,Courvite isabelle,Corredor,birds
+227,Rotflügel-Brachschwalbe,Glareola+pratincola,Collared Pratincole,Pernice di mare,Canastera común,Glaréole à collier,Perdiz-do-mar,birds
+228,Orientbrachschwalbe,Glareola+maldivarum,Oriental Pratincole,Pernice di mare delle Maldive,Canastera oriental,Glaréole orientale,Perdiz-do-mar-oriental,birds
+229,Schwarzflügel-Brachschwalbe,Glareola+nordmanni,Black-winged Pratincole,Pernice di mare orientale,Canastera alinegra,Glaréole à ailes noires,Perdiz-do-mar-d'asa-preta,birds
+230,Dreizehenmöwe,Rissa+tridactyla,Black-legged Kittiwake,Gabbiano tridattilo,Gaviota tridáctila,Mouette tridactyle,Gaivota-tridáctila,birds
+231,Elfenbeinmöwe,Pagophila+eburnea,Ivory Gull,Gabbiano eburneo,Gaviota marfil,Mouette blanche,Gaivota-marfim,birds
+232,Schwalbenmöwe,Xema+sabini,Sabine's Gull,Gabbiano di Sabine,Gaviota de Sabine,Mouette de Sabine,Gaivota-de-sabine,birds
+233,Dünnschnabelmöwe,Chroicocephalus+genei,Slender-billed Gull,Gabbiano roseo,Gaviota picofina,Goéland railleur,Gaivota-de-bico-fino,birds
+234,Bonapartemöwe,Chroicocephalus+philadelphia,Bonaparte's Gull,Gabbiano di Bonaparte,Gaviota de Bonaparte,Mouette de Bonaparte,Guincho-americano,birds
+235,Lachmöwe,Chroicocephalus+ridibundus,Black-headed Gull,Gabbiano comune,Gaviota reidora,Mouette rieuse,Guincho-comum,birds
+236,Zwergmöwe,Hydrocoloeus+minutus,Little Gull,Gabbianello,Gaviota enana,Mouette pygmée,Gaivota-pequena,birds
+237,Rosenmöwe,Rhodostethia+rosea,Ross's Gull,Gabbiano di Ross,Gaviota rosada,Mouette rosée,Gaivota-rosada,birds
+238,Aztekenmöwe,Leucophaeus+atricilla,Laughing Gull,Gabbiano sghignazzante,Gaviota guanaguanare,Mouette atricille,Gaivota-alegre,birds
+239,Präriemöwe,Leucophaeus+pipixcan,Franklin's Gull,Gabbiano di Franklin,Gaviota pipizcan,Mouette de Franklin,Gaivota-das-pradarias,birds
+240,Korallenmöwe,Ichthyaetus+audouinii,Audouin's Gull,Gabbiano corso,Gaviota de Audouin,Goéland d'Audouin,Gaivota-de-audouin,birds
+241,Schwarzkopfmöwe,Ichthyaetus+melanocephalus,Mediterranean Gull,Gabbiano corallino,Gaviota cabecinegra,Mouette mélanocéphale,Gaivota-de-cabeça-preta,birds
+242,Fischmöwe,Ichthyaetus+ichthyaetus,Pallas's Gull,Gabbiano di Pallas,Gavión cabecinegro,Goéland ichthyaète,Gaivotão-de-cabeça-preta,birds
+243,Sturmmöwe,Larus+canus,Mew Gull,Gavina,Gaviota cana,Goéland cendré,Famego,birds
+244,Ringschnabelmöwe,Larus+delawarensis,Ring-billed Gull,Gavina americana,Gaviota de Delaware,Goéland à bec cerclé,Gaivota-de-bico-riscado,birds
+245,Mantelmöwe,Larus+marinus,Great Black-backed Gull,Mugnaiaccio,Gavión atlántico,Goéland marin,Gaivotão-real,birds
+246,Beringmöwe,Larus+glaucescens,Glaucous-winged Gull,Gabbiano ali glauche,Gaviota de Bering,Goéland à ailes grises,Gaivota-do-mar-de-bering,birds
+247,Eismöwe,Larus+hyperboreus,Glaucous Gull,Gabbiano glauco,Gavión hiperbóreo,Goéland bourgmestre,Gaivotão-branco,birds
+248,Polarmöwe,Larus+glaucoides,Iceland Gull,Gabbiano d'Islanda,Gaviota groenlandesa,Goéland arctique,Gaivota-branca,birds
+249,Silbermöwe,Larus+argentatus,European Herring Gull,Gabbiano reale nordico,Gaviota argéntea,Goéland argenté,Gaivota-prateada,birds
+250,Kanadamöwe,Larus+smithsonianus,American Herring Gull,Gabbiano americano,Gaviota argéntea americana,Goéland d'Amérique,Gaivota-prateada-americana,birds
+251,Steppenmöwe,Larus+cachinnans,Caspian Gull,Gabbiano reale pontico,Gaviota del Caspio,Goéland pontique,Gaivota-do-cáspio,birds
+252,Mittelmeermöwe,Larus+michahellis,Yellow-legged Gull,Gabbiano reale,Gaviota patiamarilla,Goéland leucophée,Gaivota-de-patas-amarelas,birds
+253,Armenienmöwe,Larus+armenicus,Armenian Gull,Gabbiano d'Armenia,Gaviota armenia,Goéland d'Arménie,Gaivota-arménia,birds
+254,Heringsmöwe,Larus+fuscus,Lesser Black-backed Gull,Zafferano,Gaviota sombría,Goéland brun,Gaivota-d'asa-escura,birds
+255,Lachseeschwalbe,Gelochelidon+nilotica,Gull-billed Tern,Sterna zampenere,Pagaza piconegra,Sterne hansel,Tagaz,birds
+256,Raubseeschwalbe,Hydroprogne+caspia,Caspian Tern,Sterna maggiore,Pagaza piquirroja,Sterne caspienne,Garajau-grande,birds
+257,Königsseeschwalbe,Thalasseus+maximus,Royal Tern,Sterna reale,Charrán real americano,Sterne royale,Garajau-real,birds
+258,Rüppellseeschwalbe,Thalasseus+bengalensis,Lesser Crested Tern,Sterna di Rueppell,Charrán bengalí,Sterne voyageuse,Garajau-pequeno,birds
+259,Brandseeschwalbe,Thalasseus+sandvicensis,Sandwich Tern,Beccapesci,Charrán patinegro,Sterne caugek,Garajau-de-bico-preto,birds
+260,Schmuckseeschwalbe,Thalasseus+elegans,Elegant Tern,Sterna elegante,Charrán elegante,Sterne élégante,Garajau-elegante,birds
+261,Zwergseeschwalbe,Sternula+albifrons,Little Tern,Fraticello,Charrancito común,Sterne naine,Chilreta,birds
+262,Zügelseeschwalbe,Onychoprion+anaethetus,Bridled Tern,Sterna dalle redini,Charrán embridado,Sterne bridée,Garajau-de-dorso-castanho,birds
+263,Rußseeschwalbe,Onychoprion+fuscatus,Sooty Tern,Sterna scura,Charrán sombrío,Sterne fuligineuse,Garajau-de-dorso-preto,birds
+264,Rosenseeschwalbe,Sterna+dougallii,Roseate Tern,Sterna di Dougall,Charrán rosado,Sterne de Dougall,Garajau-rosado,birds
+265,Flussseeschwalbe,Sterna+hirundo,Common Tern,Sterna comune,Charrán común,Sterne pierregarin,Gaivina-comum,birds
+266,Küstenseeschwalbe,Sterna+paradisaea,Arctic Tern,Sterna codalunga,Charrán ártico,Sterne arctique,Gaivina-do-árctico,birds
+267,Forsterseeschwalbe,Sterna+forsteri,Forster's Tern,Sterna di Forster,Charrán de Forster,Sterne de Forster,Gaivina-de-forster,birds
+268,Weißbart-Seeschwalbe,Chlidonias+hybrida,Whiskered Tern,Mignattino piombato,Fumarel cariblanco,Guifette moustac,Gaivina-dos-pauis,birds
+269,Weißflügel-Seeschwalbe,Chlidonias+leucopterus,White-winged Tern,Mignattino alibianche,Fumarel aliblanco,Guifette leucoptère,Gaivina-d'asa-branca,birds
+270,Trauerseeschwalbe,Chlidonias+niger,Black Tern,Mignattino comune,Fumarel común,Guifette noire,Gaivina-preta,birds
+271,Antarktikskua,Stercorarius+maccormicki,South Polar Skua,Stercorario di McCormick,Págalo polar,Labbe de McCormick,Alcaide-do-antárctico,birds
+272,Subantarktikskua,Stercorarius+antarcticus,Brown Skua,Stercorario antartico,Págalo subantártico,Labbe antarctique,Alcaide-castanho,birds
+273,Skua,Stercorarius+skua,Great Skua,Stercorario maggiore,Págalo grande,Grand Labbe,Alcaide,birds
+274,Spatelraubmöwe,Stercorarius+pomarinus,Pomarine Jaeger,Stercorario mezzano,Págalo pomarino,Labbe pomarin,Moleiro-do-árctico,birds
+275,Schmarotzerraubmöwe,Stercorarius+parasiticus,Parasitic Jaeger,Labbo,Págalo parásito,Labbe parasite,Moleiro-pequeno,birds
+276,Falkenraubmöwe,Stercorarius+longicaudus,Long-tailed Jaeger,Labbo codalunga,Págalo rabero,Labbe à longue queue,Moleiro-rabilongo,birds
+277,Krabbentaucher,Alle+alle,Little Auk,Gazza marina minore,Mérgulo atlántico,Mergule nain,Torda-anã,birds
+278,Dickschnabellumme,Uria+lomvia,Thick-billed Murre,Uria di Brünnich,Arao de Brünnich,Guillemot de Brünnich,Airo-de-freio,birds
+279,Trottellumme,Uria+aalge,Common Murre,Uria,Arao común,Guillemot marmette,Airo,birds
+280,Tordalk,Alca+torda,Razorbill,Gazza marina,Alca común,Petit Pingouin,Torda-mergulheira,birds
+281,Gryllteiste,Cepphus+grylle,Black Guillemot,Uria nera,Arao aliblanco,Guillemot à miroir,Airo-d'asa-branca,birds
+282,Langschnabelalk,Brachyramphus+perdix,Long-billed Murrelet,Urietta beccolungo,Mérgulo jaspeado asiático,Guillemot à long bec,Torda-marmorada-de-bico-longo,birds
+283,Silberalk,Synthliboramphus+antiquus,Ancient Murrelet,Urietta antica,Mérgulo antiguo,Guillemot à cou blanc,Torda-antiga,birds
+284,Papageitaucher,Fratercula+arctica,Atlantic Puffin,Pulcinella di mare,Frailecillo atlántico,Macareux moine,Papagaio-do-mar,birds
+285,Rotschnabel-Tropikvogel,Phaethon+aethereus,Red-billed Tropicbird,Fetonte becco rosso,Rabijunco etéreo,Phaéton à bec rouge,Rabijunco,birds
+286,Sterntaucher,Gavia+stellata,Red-throated Loon,Strolaga minore,Colimbo chico,Plongeon catmarin,Mobelha-pequena,birds
+287,Prachttaucher,Gavia+arctica,Black-throated Loon,Strolaga mezzana,Colimbo ártico,Plongeon arctique,Mobelha-de-garganta-preta,birds
+288,Pazifiktaucher,Gavia+pacifica,Pacific Loon,Strolaga del Pacifico,Colimbo del Pacífico,Plongeon du Pacifique,Mobelha-do-pacífico,birds
+289,Eistaucher,Gavia+immer,Common Loon,Strolaga maggiore,Colimbo grande,Plongeon huard,Mobelha-grande,birds
+290,Gelbschnabeltaucher,Gavia+adamsii,Yellow-billed Loon,Strolaga beccogiallo,Colimbo de Adams,Plongeon à bec blanc,Mobelha-de-bico-amarelo,birds
+291,Buntfuß-Sturmschwalbe,Oceanites+oceanicus,Wilson's Storm Petrel,Uccello delle tempeste di Wilson,Paíño de Wilson,Océanite de Wilson,Casquilho,birds
+292,Weißgesicht-Sturmschwalbe,Pelagodroma+marina,White-faced Storm Petrel,Uccello delle tempeste facciabianca,Paíño pechialbo,Océanite frégate,Calca-mar,birds
+293,Schwarzbrauenalbatros,Thalassarche+melanophris,Black-browed Albatross,Albatro sopracciglineri,Albatros ojeroso,Albatros à sourcils noirs,Albatroz-de-sobrancelha,birds
+294,Atlantik-Gelbnasenalbatros,Thalassarche+chlororhynchos,Atlantic Yellow-nosed Albatross,Albatro beccogiallo atlantico,Albatros clororrinco,Albatros à nez jaune,Albatroz-de-nariz-amarelo,birds
+295,Sturmschwalbe,Hydrobates+pelagicus,European Storm Petrel,Uccello delle tempeste,Paíño europeo,Océanite tempête,Alma-de-mestre,birds
+296,Madeirawellenläufer,Oceanodroma+castro,Band-rumped Storm Petrel,Uccello delle tempeste di Madeira,Paíño de Madeira,Océanite de Castro,Roquinho,birds
+297,Swinhoewellenläufer,Oceanodroma+monorhis,Swinhoe's Storm Petrel,Uccello delle tempeste di Swinhoe,Paíño de Swinhoe,Océanite de Swinhoe,Painho-de-swinhoe,birds
+298,Wellenläufer,Oceanodroma+leucorhoa,Leach's Storm Petrel,Uccello delle tempeste codaforcuta,Paíño boreal,Océanite cul-blanc,Painho-de-cauda-forcada,birds
+299,Eissturmvogel,Fulmarus+glacialis,Northern Fulmar,Fulmaro,Fulmar boreal,Fulmar boréal,Pombalete,birds
+300,Kapverdensturmvogel,Pterodroma+feae,Fea's Petrel,Petrello di Fea,Petrel gon-gon,Pétrel gongon,Freira-do-bugio,birds
+301,Corysturmtaucher,Calonectris+borealis,Cory's Shearwater,Berta maggiore atlantica,Pardela cenicienta atlántica,Puffin cendré,Cagarra,birds
+302,Dunkelsturmtaucher,Ardenna+grisea,Sooty Shearwater,Berta grigia,Pardela sombría,Puffin fuligineux,Pardela-preta,birds
+303,Kappensturmtaucher,Ardenna+gravis,Great Shearwater,Berta dell'Atlantico,Pardela capirotada,Puffin majeur,Pardela-de-barrete,birds
+304,Atlantiksturmtaucher,Puffinus+puffinus,Manx Shearwater,Berta minore atlantica,Pardela pichoneta,Puffin des Anglais,Fura-bucho-do-atlântico,birds
+305,Mittelmeer-Sturmtaucher,Puffinus+yelkouan,Yelkouan Shearwater,Berta minore,Pardela mediterránea,Puffin yelkouan,Fura-bucho-do-mediterrâneo,birds
+306,Balearensturmtaucher,Puffinus+mauretanicus,Balearic Shearwater,Berta delle Baleari,Pardela balear,Puffin des Baléares,Fura-bucho-das-baleares,birds
+307,Barolosturmtaucher,Puffinus+baroli,Barolo Shearwater,Berta di Macaronesia,Pardela chica,Puffin de Macaronésie,Pintainho,birds
+308,Bulwersturmvogel,Bulweria+bulwerii,Bulwer's Petrel,Berta di Bulwer,Petrel de Bulwer,Pétrel de Bulwer,Alma-negra,birds
+309,Nimmersatt,Mycteria+ibis,Yellow-billed Stork,Tantalo africano,Tántalo africano,Tantale ibis,Cegonha-de-bico-amarelo,birds
+310,Schwarzstorch,Ciconia+nigra,Black Stork,Cicogna nera,Cigüeña negra,Cigogne noire,Cegonha-preta,birds
+311,Weißstorch,Ciconia+ciconia,White Stork,Cicogna bianca,Cigüeña blanca,Cigogne blanche,Cegonha-branca,birds
+312,Adlerfregattvogel,Fregata+aquila,Ascension Frigatebird,Fregata dell'Ascensione,Rabihorcado de Ascensión,Frégate aigle-de-mer,Fragata-da-ascensão,birds
+313,Prachtfregattvogel,Fregata+magnificens,Magnificent Frigatebird,Fregata magnifica,Rabihorcado magnífico,Frégate superbe,Rabiforcado-magnífico,birds
+314,Basstölpel,Morus+bassanus,Northern Gannet,Sula,Alcatraz atlántico,Fou de Bassan,Alcatraz,birds
+315,Zwergscharbe,Microcarbo+pygmaeus,Pygmy Cormorant,Marangone minore,Cormorán pigmeo,Cormoran pygmée,Corvo-marinho-pigmeu,birds
+316,Ohrenscharbe,Phalacrocorax+auritus,Double-crested Cormorant,Marangone orecchiuto,Cormorán orejudo,Cormoran à aigrettes,Corvo-marinho-d'orelhas,birds
+317,Krähenscharbe,Phalacrocorax+aristotelis,European Shag,Marangone dal ciuffo,Cormorán moñudo,Cormoran huppé,Galheta,birds
+318,Kormoran,Phalacrocorax+carbo,Great Cormorant,Cormorano,Cormorán grande,Grand Cormoran,Corvo-marinho-comum,birds
+319,Waldrapp,Geronticus+eremita,Northern Bald Ibis,Ibis eremita,Ibis eremita,Ibis chauve,Íbis-pelada,birds
+320,Sichler,Plegadis+falcinellus,Glossy Ibis,Mignattaio,Morito común,Ibis falcinelle,Íbis-preta,birds
+321,Löffler,Platalea+leucorodia,Eurasian Spoonbill,Spatola,Espátula común,Spatule blanche,Colhereiro,birds
+322,Rohrdommel,Botaurus+stellaris,Eurasian Bittern,Tarabuso,Avetoro común,Butor étoilé,Abetouro,birds
+323,Nordamerikanische Rohrdommel,Botaurus+lentiginosus,American Bittern,Tarabuso americano,Avetoro lentiginoso,Butor d'Amérique,Abetouro-americano,birds
+324,Zwergdommel,Ixobrychus+minutus,Little Bittern,Tarabusino,Avetorillo común,Blongios nain,Garçote,birds
+325,Nachtreiher,Nycticorax+nycticorax,Black-crowned Night Heron,Nitticora,Martinete común,Bihoreau gris,Goraz,birds
+326,Grünreiher,Butorides+virescens,Green Heron,Airone verde,Garcilla verde,Héron vert,Socó-mirim,birds
+327,Rallenreiher,Ardeola+ralloides,Squacco Heron,Sgarza ciuffetto,Garcilla cangrejera,Crabier chevelu,Papa-ratos,birds
+328,Kuhreiher,Bubulcus+ibis,Western Cattle Egret,Airone guardabuoi,Garcilla bueyera,Héron garde-boeufs,Carraceiro,birds
+329,Graureiher,Ardea+cinerea,Grey Heron,Airone cenerino,Garza real,Héron cendré,Garça-real,birds
+330,Purpurreiher,Ardea+purpurea,Purple Heron,Airone rosso,Garza imperial,Héron pourpré,Garça-vermelha,birds
+331,Silberreiher,Ardea+alba,Great Egret,Airone bianco maggiore,Garceta grande,Grande Aigrette,Garça-branca-grande,birds
+332,Blaureiher,Egretta+caerulea,Little Blue Heron,Airone azzurro minore,Garceta azul,Aigrette bleue,Garça-morena,birds
+333,Schmuckreiher,Egretta+thula,Snowy Egret,Garzetta americana,Garceta nívea,Aigrette neigeuse,Garça-branca-americana,birds
+334,Seidenreiher,Egretta+garzetta,Little Egret,Garzetta,Garceta común,Aigrette garzette,Garça-branca-pequena,birds
+335,Küstenreiher,Egretta+gularis,Western Reef Heron,Airone schistaceo,Garceta dimorfa,Aigrette à gorge blanche,Garça-dos-recifes-ocidental,birds
+336,Rosapelikan,Pelecanus+onocrotalus,Great White Pelican,Pellicano comune,Pelícano común,Pélican blanc,Pelicano-branco,birds
+337,Rötelpelikan,Pelecanus+rufescens,Pink-backed Pelican,Pellicano rossiccio,Pelícano rosado,Pélican gris,Pelicano-cinzento,birds
+338,Krauskopfpelikan,Pelecanus+crispus,Dalmatian Pelican,Pellicano riccio,Pelícano ceñudo,Pélican frisé,Pelicano-crespo,birds
+339,Rabengeier,Coragyps+atratus,Black Vulture,Urubù testanera,Zopilote negro,Urubu noir,Urubu-de-cabeça-preta,birds
+340,Fischadler,Pandion+haliaetus,Osprey,Falco pescatore,Águila pescadora,Balbuzard pêcheur,Águia-pesqueira,birds
+341,Gleitaar,Elanus+caeruleus,Black-winged Kite,Nibbio bianco,Elanio común,Élanion blanc,Peneireiro-cinzento,birds
+342,Bartgeier,Gypaetus+barbatus,Bearded Vulture,Gipeto,Quebrantahuesos,Gypaète barbu,Quebra-ossos,birds
+343,Schmutzgeier,Neophron+percnopterus,Egyptian Vulture,Capovaccaio,Alimoche común,Vautour percnoptère,Britango,birds
+344,Wespenbussard,Pernis+apivorus,European Honey Buzzard,Falco pecchiaiolo,Abejero europeo,Bondrée apivore,Bútio-vespeiro-ocidental,birds
+345,Weißrückengeier,Gyps+africanus,White-backed Vulture,Grifone dorsobianco africano,Buitre dorsiblanco africano,Vautour africain,Grifo-africano,birds
+346,Gänsegeier,Gyps+fulvus,Griffon Vulture,Grifone,Buitre leonado,Vautour fauve,Grifo-comum,birds
+347,Mönchsgeier,Aegypius+monachus,Cinereous Vulture,Avvoltoio monaco,Buitre negro,Vautour moine,Abutre-preto,birds
+348,Schlangenadler,Circaetus+gallicus,Short-toed Snake Eagle,Biancone,Culebrera europea,Circaète Jean-le-Blanc,Águia-cobreira,birds
+349,Schreiadler,Clanga+pomarina,Lesser Spotted Eagle,Aquila anatraia minore,Águila pomerana,Aigle pomarin,Águia-da-pomerânia,birds
+350,Schelladler,Clanga+clanga,Greater Spotted Eagle,Aquila anatraia maggiore,Águila moteada,Aigle criard,Águia-malhada,birds
+351,Zwergadler,Hieraaetus+pennatus,Booted Eagle,Aquila minore,Águila calzada,Aigle botté,Águia-calçada,birds
+352,Savannenadler,Aquila+rapax,Tawny Eagle,Aquila rapace,Águila rapaz,Aigle ravisseur,Águia-rapace,birds
+353,Steppenadler,Aquila+nipalensis,Steppe Eagle,Aquila delle steppe,Águila esteparia,Aigle des steppes,Águia-das-estepes,birds
+354,Spanischer Kaiseradler,Aquila+adalberti,Spanish Imperial Eagle,Aquila imperiale iberica,Águila imperial ibérica,Aigle ibérique,Águia-imperial-ibérica,birds
+355,Kaiseradler,Aquila+heliaca,Eastern Imperial Eagle,Aquila imperiale,Águila imperial oriental,Aigle impérial,Águia-imperial-oriental,birds
+356,Steinadler,Aquila+chrysaetos,Golden Eagle,Aquila reale,Águila real,Aigle royal,Águia-real,birds
+357,Habichtsadler,Aquila+fasciata,Bonelli's Eagle,Aquila di Bonelli,Águila perdicera,Aigle de Bonelli,Águia-perdigueira,birds
+358,Schikrasperber,Accipiter+badius,Shikra,Sparviero shikra,Gavilán chikra,Épervier shikra,Gavião-chicra,birds
+359,Kurzfangsperber,Accipiter+brevipes,Levant Sparrowhawk,Sparviero levantino,Gavilán griego,Épervier à pieds courts,Gavião-grego,birds
+360,Sperber,Accipiter+nisus,Eurasian Sparrowhawk,Sparviere,Gavilán común,Épervier d'Europe,Gavião,birds
+361,Habicht,Accipiter+gentilis,Northern Goshawk,Astore,Azor común,Autour des palombes,Northern Goshawk,birds
+362,Rohrweihe,Circus+aeruginosus,Western Marsh Harrier,Falco di palude,Aguilucho lagunero occidental,Busard des roseaux,Águia-sapeira,birds
+363,Kornweihe,Circus+cyaneus,Hen Harrier,Albanella reale,Aguilucho pálido,Busard Saint-Martin,Tartaranhão-cinzento,birds
+364,Hudsonweihe,Circus+hudsonius,Northern Harrier,Albanella americana,Aguilucho de Hudson,Busard des marais,Tartaranhão-cinzento-americano,birds
+365,Steppenweihe,Circus+macrourus,Pallid Harrier,Albanella pallida,Aguilucho papialbo,Busard pâle,Tartaranhão-pálido,birds
+366,Wiesenweihe,Circus+pygargus,Montagu's Harrier,Albanella minore,Aguilucho cenizo,Busard cendré,Águia-caçadeira,birds
+367,Rotmilan,Milvus+milvus,Red Kite,Nibbio reale,Milano real,Milan royal,Milhafre-real,birds
+368,Schwarzmilan,Milvus+migrans,Black Kite,Nibbio bruno,Milano negro,Milan noir,Milhafre-preto,birds
+369,Bindenseeadler,Haliaeetus+leucoryphus,Pallas's Fish Eagle,Aquila di mare di Pallas,Pigargo de Pallas,Pygargue de Pallas,Pigargo-de-pallas,birds
+370,Seeadler,Haliaeetus+albicilla,White-tailed Eagle,Aquila di mare,Pigargo europeo,Pygargue à queue blanche,Pigargo,birds
+371,Weißkopf-Seeadler,Haliaeetus+leucocephalus,Bald Eagle,Aquila di mare testabianca,Pigargo americano,Pygargue à tête blanche,Pigargo-americano,birds
+372,Raufußbussard,Buteo+lagopus,Rough-legged Buzzard,Poiana calzata,Busardo calzado,Buse pattue,Bútio-calçado,birds
+373,Adlerbussard,Buteo+rufinus,Long-legged Buzzard,Poiana codabianca,Busardo moro,Buse féroce,Búteo-mouro,birds
+374,Mäusebussard,Buteo+buteo,Common Buzzard,Poiana,Busardo ratonero,Buse variable,Águia-d'asa-redonda,birds
+375,Schleiereule,Tyto+alba,Barn Owl,Barbagianni,Lechuza común,Effraie des clochers,Coruja-das-torres,birds
+376,Streifen-Zwergohreule,Otus+brucei,Pallid Scops Owl,Assiolo pallido,Autillo pálido,Petit-duc de Bruce,Mocho-pálido,birds
+377,Zwergohreule,Otus+scops,Eurasian Scops Owl,Assiolo,Autillo europeo,Petit-duc scops,Mocho-d'orelhas,birds
+378,Schneeeule,Bubo+scandiacus,Snowy Owl,Civetta delle nevi,Búho nival,Harfang des neiges,Coruja-das-neves,birds
+379,Uhu,Bubo+bubo,Eurasian Eagle-Owl,Gufo reale,Búho real,Grand-duc d'Europe,Bufo-real,birds
+380,Fischuhu,Ketupa+zeylonensis,Brown Fish Owl,Gufo pescatore bruno,Búho pescador de Ceilán,Kétoupa brun,Bufo-pescador,birds
+381,Waldkauz,Strix+aluco,Tawny Owl,Allocco,Cárabo común,Chouette hulotte,Coruja-do-mato,birds
+382,Habichtskauz,Strix+uralensis,Ural Owl,Allocco degli Urali,Cárabo uralense,Chouette de l'Oural,Coruja-dos-urales,birds
+383,Bartkauz,Strix+nebulosa,Great Grey Owl,Allocco di Lapponia,Cárabo lapón,Chouette lapone,Coruja-cinzenta,birds
+384,Sperbereule,Surnia+ulula,Northern Hawk Owl,Ulula,Lechuza gavilana,Épervière boréale,Mocho-rabilongo,birds
+385,Sperlingskauz,Glaucidium+passerinum,Eurasian Pygmy Owl,Civetta nana,Mochuelo chico,Chevêchette d'Europe,Mocho-anão,birds
+386,Steinkauz,Athene+noctua,Little Owl,Civetta,Mochuelo europeo,Chevêche d'Athéna,Mocho-galego,birds
+387,Raufußkauz,Aegolius+funereus,Boreal Owl,Civetta capogrosso,Mochuelo boreal,Nyctale de Tengmalm,Mocho-funéreo,birds
+388,Waldohreule,Asio+otus,Long-eared Owl,Gufo comune,Búho chico,Hibou moyen-duc,Bufo-pequeno,birds
+389,Sumpfohreule,Asio+flammeus,Short-eared Owl,Gufo di palude,Búho campestre,Hibou des marais,Coruja-do-nabal,birds
+390,Wiedehopf,Upupa+epops,Eurasian Hoopoe,Upupa,Abubilla común,Huppe fasciée,Poupa,birds
+391,Bengalenracke,Coracias+benghalensis,Indian Roller,Ghiandaia marina indiana,Carraca india,Rollier indien,Indian roller,birds
+392,Blauracke,Coracias+garrulus,European Roller,Ghiandaia marina,Carraca europea,Rollier d'Europe,Rolieiro,birds
+393,Braunliest,Halcyon+smyrnensis,White-throated Kingfisher,Martin pescatore di Smirne,Alción de Esmirna,Martin-chasseur de Smyrne,Guarda-rios-de-papo-branco,birds
+394,Eisvogel,Alcedo+atthis,Common Kingfisher,Martin pescatore,Martín pescador común,Martin-pêcheur d'Europe,Guarda-rios,birds
+395,Gürtelfischer,Megaceryle+alcyon,Belted Kingfisher,Martin pescatore cinturato,Martín gigante norteamericano,Martin-pêcheur d'Amérique,Guarda-rios-cintado,birds
+396,Graufischer,Ceryle+rudis,Pied Kingfisher,Martin pescatore bianconero,Martín pescador pío,Martin-pêcheur pie,Guarda-rios-malhado,birds
+397,Blauwangenspint,Merops+persicus,Blue-cheeked Bee-eater,Gruccione egiziano,Abejaruco persa,Guêpier de Perse,Abelharuco-de-faces-azuis,birds
+398,Bienenfresser,Merops+apiaster,European Bee-eater,Gruccione,Abejaruco europeo,Guêpier d'Europe,Abelharuco,birds
+399,Wendehals,Jynx+torquilla,Eurasian Wryneck,Torcicollo,Torcecuello euroasiático,Torcol fourmilier,Torcicolo,birds
+400,Gelbbauch-Saftlecker,Sphyrapicus+varius,Yellow-bellied Sapsucker,Picchio succhialinfa,Chupasavia norteño,Pic maculé,Pica-pau-de-barriga-amarela,birds
+401,Dreizehenspecht,Picoides+tridactylus,Eurasian Three-toed Woodpecker,Picchio tridattilo,Pico tridáctilo euroasiático,Pic tridactyle,Pica-pau-tridáctilo,birds
+402,Mittelspecht,Dendrocoptes+medius,Middle Spotted Woodpecker,Picchio rosso mezzano,Pico mediano,Pic mar,Pica-pau-médio,birds
+403,Kleinspecht,Dryobates+minor,Lesser Spotted Woodpecker,Picchio rosso minore,Pico menor,Pic épeichette,Pica-pau-galego,birds
+404,Blutspecht,Dendrocopos+syriacus,Syrian Woodpecker,Picchio siriaco,Pico sirio,Pic syriaque,Pica-pau-dos-balcãs,birds
+405,Buntspecht,Dendrocopos+major,Great Spotted Woodpecker,Picchio rosso maggiore,Pico picapinos,Pic épeiche,Pica-pau-malhado,birds
+406,Weißrückenspecht,Dendrocopos+leucotos,White-backed Woodpecker,Picchio dorsobianco,Pico dorsiblanco,Pic à dos blanc,Pica-pau-de-dorso-branco,birds
+407,Schwarzspecht,Dryocopus+martius,Black Woodpecker,Picchio nero,Picamaderos negro,Pic noir,Pica-pau-preto,birds
+408,Grünspecht,Picus+viridis,European Green Woodpecker,Picchio verde,Pito euroasiático,Pic vert,Peto-real,birds
+409,Grauspecht,Picus+canus,Grey-headed Woodpecker,Picchio cenerino,Pito cano,Pic cendré,Peto-cinzento,birds
+410,Rötelfalke,Falco+naumanni,Lesser Kestrel,Grillaio,Cernícalo primilla,Faucon crécerellette,Francelho,birds
+411,Turmfalke,Falco+tinnunculus,Common Kestrel,Gheppio,Cernícalo vulgar,Faucon crécerelle,Peneireiro-de-dorso-malhado,birds
+412,Buntfalke,Falco+sparverius,American Kestrel,Gheppio americano,Cernícalo americano,Crécerelle d'Amérique,Peneireiro-americano,birds
+413,Rotfußfalke,Falco+vespertinus,Red-footed Falcon,Falco cuculo,Cernícalo patirrojo,Faucon kobez,Falcão-vespertino,birds
+414,Amurfalke,Falco+amurensis,Amur Falcon,Falco dell'Amur,Cernícalo del Amur,Faucon de l'Amour,Falcão-do-amur,birds
+415,Eleonorenfalke,Falco+eleonorae,Eleonora's Falcon,Falco della regina,Halcón de Eleonora,Faucon d'Éléonore,Falcão-da-rainha,birds
+416,Schieferfalke,Falco+concolor,Sooty Falcon,Falco unicolore,Halcón sombrío,Faucon concolore,Falcão-sombrio,birds
+417,Merlin,Falco+columbarius,Merlin,Smeriglio,Esmerejón,Faucon émerillon,Esmerilhão,birds
+418,Baumfalke,Falco+subbuteo,Eurasian Hobby,Lodolaio,Alcotán europeo,Faucon hobereau,Ógea,birds
+419,Lannerfalke,Falco+biarmicus,Lanner Falcon,Lanario,Halcón borní,Faucon lanier,Alfaneque,birds
+420,Würgfalke,Falco+cherrug,Saker Falcon,Sacro,Halcón sacre,Faucon sacre,Falcão-sacre,birds
+421,Gerfalke,Falco+rusticolus,Gyrfalcon,Girfalco,Halcón gerifalte,Faucon gerfaut,Gerifalte,birds
+422,Wanderfalke,Falco+peregrinus,Peregrine Falcon,Falco pellegrino,Halcón peregrino,Faucon pèlerin,Falcão-peregrino,birds
+423,Mönchssittich,Myiopsitta+monachus,Monk Parakeet,Parrocchetto monaco,Cotorra argentina,Perriche veuve,Caturrita,birds
+424,Alexandersittich,Psittacula+eupatria,Alexandrine Parakeet,Parrocchetto alessandrino,Cotorra alejandrina,Perruche alexandre,Periquito-alexandrino,birds
+425,Halsbandsittich,Psittacula+krameri,Rose-ringed Parakeet,Parrocchetto dal collare,Cotorra de Kramer,Perruche à collier,Periquito-rabijunco,birds
+426,Weißbauch-Phoebetyrann,Sayornis+phoebe,Eastern Phoebe,Febe orientale,Mosquero fibí,Moucherolle phébi,Eastern phoebe,birds
+427,Erlenschnäppertyrann,Empidonax+alnorum,Alder Flycatcher,Pigliamosche dell'ontano,Mosquero alisero,Moucherolle des aulnes,Papa-mosquitos-de-alder,birds
+428,Braunwürger,Lanius+cristatus,Brown Shrike,Averla bruna,Alcaudón pardo,Pie-grièche brune,Picanço-castanho,birds
+429,Neuntöter,Lanius+collurio,Red-backed Shrike,Averla piccola,Alcaudón dorsirrojo,Pie-grièche écorcheur,Picanço-de-dorso-ruivo,birds
+430,Isabellwürger,Lanius+isabellinus,Isabelline Shrike,Averla isabellina,Alcaudón isabel,Pie-grièche isabelle,Picanço-isabel,birds
+431,Rotschwanzwürger,Lanius+phoenicuroides,Turkestan Shrike,Averla codirossa,Alcaudón colirrojo,Pie-grièche du Turkestan,Picanço-do-turquestão,birds
+432,Schachwürger,Lanius+schach,Long-tailed Shrike,Averla codalunga,Alcaudón schach,Pie-grièche schach,Picanço-rabilongo,birds
+433,Schwarzstirnwürger,Lanius+minor,Lesser Grey Shrike,Averla cenerina,Alcaudón chico,Pie-grièche à poitrine rose,Picanço-de-mascarilha,birds
+434,Raubwürger,Lanius+excubitor,Great Grey Shrike,Averla maggiore,Alcaudón norteño,Pie-grièche grise,Picanço-real,birds
+435,Iberienraubwürger,Lanius+meridionalis,Iberian Grey Shrike,Averla meridionale,Alcaudón real,Pie-grièche méridionale,Picanço-real-meridional,birds
+436,Rotkopfwürger,Lanius+senator,Woodchat Shrike,Averla capirossa,Alcaudón común,Pie-grièche à tête rousse,Picanço-barreteiro,birds
+437,Maskenwürger,Lanius+nubicus,Masked Shrike,Averla mascherata,Alcaudón núbico,Pie-grièche masquée,Picanço-da-núbia,birds
+438,Gelbkehlvireo,Vireo+flavifrons,Yellow-throated Vireo,Vireo golagialla,Vireo gorjiamarillo,Viréo à gorge jaune,Juruviara-de-garganta-amarela,birds
+439,Philadelphiavireo,Vireo+philadelphicus,Philadelphia Vireo,Vireo di Filadelfia,Vireo de Filadelfia,Viréo de Philadelphie,Juruviara-da-filadélfia,birds
+440,Rotaugenvireo,Vireo+olivaceus,Red-eyed Vireo,Vireo occhirossi,Vireo ojirrojo,Viréo aux yeux rouges,Juruviara-norte-americano,birds
+441,Pirol,Oriolus+oriolus,Eurasian Golden Oriole,Rigogolo,Oropéndola europea,Loriot d'Europe,Papa-figos,birds
+442,Unglückshäher,Perisoreus+infaustus,Siberian Jay,Ghiandaia siberiana,Arrendajo siberiano,Mésangeai imitateur,Gaio-siberiano,birds
+443,Eichelhäher,Garrulus+glandarius,Eurasian Jay,Ghiandaia,Arrendajo euroasiático,Geai des chênes,Gaio,birds
+444,Blauelster,Cyanopica+cooki,Iberian Magpie,Gazza azzurra,Rabilargo ibérico,Pie-bleue ibérique,Charneco,birds
+445,Elster,Pica+pica,Eurasian Magpie,Gazza,Urraca común,Pie bavarde,Pega,birds
+446,Tannenhäher,Nucifraga+caryocatactes,Spotted Nutcracker,Nocciolaia,Cascanueces común,Cassenoix moucheté,Quebra-nozes,birds
+447,Alpenkrähe,Pyrrhocorax+pyrrhocorax,Red-billed Chough,Gracchio corallino,Chova piquirroja,Crave à bec rouge,Gralha-de-bico-vermelho,birds
+448,Alpendohle,Pyrrhocorax+graculus,Alpine Chough,Gracchio alpino,Chova piquigualda,Chocard à bec jaune,Gralha-de-bico-amarelo,birds
+449,Dohle,Coloeus+monedula,Western Jackdaw,Taccola,Grajilla occidental,Choucas des tours,Gralha-de-nuca-cinzenta,birds
+450,Glanzkrähe,Corvus+splendens,House Crow,Corvo indiano,Cuervo indio,Corbeau familier,Gralha-indiana,birds
+451,Saatkrähe,Corvus+frugilegus,Rook,Corvo comune,Graja,Corbeau freux,Gralha-calva,birds
+452,Rabenkrähe,Corvus+corone,Carrion Crow,Cornacchia nera,Corneja negra,Corneille noire,Gralha-preta,birds
+453,Nebelkrähe,Corvus+cornix,Hooded Crow,Cornacchia grigia,Corneja cenicienta,Corneille mantelée,Gralha-cinzenta,birds
+454,Wüstenrabe,Corvus+ruficollis,Brown-necked Raven,Corvo collobruno,Cuervo desertícola,Corbeau brun,Corvo-do-deserto,birds
+455,Kolkrabe,Corvus+corax,Common Raven,Corvo imperiale,Cuervo grande,Grand Corbeau,Corvo,birds
+456,Borstenrabe,Corvus+rhipidurus,Fan-tailed Raven,Corvo codaventaglio,Cuervo colicorto,Corbeau à queue courte,Corvo-de-cauda-curta,birds
+457,Seidenschwanz,Bombycilla+garrulus,Bohemian Waxwing,Beccofrusone,Ampelis europeo,Jaseur boréal,Picoteiro,birds
+458,Tannenmeise,Periparus+ater,Coal Tit,Cincia mora,Carbonero garrapinos,Mésange noire,Chapim-carvoeiro,birds
+459,Haubenmeise,Lophophanes+cristatus,Crested Tit,Cincia dal ciuffo,Herrerillo capuchino,Mésange huppée,Chapim-de-poupa,birds
+460,Balkanmeise,Poecile+lugubris,Sombre Tit,Cincia dalmatina,Carbonero lúgubre,Mésange lugubre,Chapim-sombrio,birds
+461,Sumpfmeise,Poecile+palustris,Marsh Tit,Cincia bigia,Carbonero palustre,Mésange nonnette,Chapim-palustre,birds
+462,Weidenmeise,Poecile+montanus,Willow Tit,Cincia alpestre,Carbonero montano,Mésange boréale,Chapim-montês,birds
+463,Blaumeise,Cyanistes+caeruleus,Eurasian Blue Tit,Cinciarella,Herrerillo común,Mésange bleue,Chapim-azul,birds
+464,Lasurmeise,Cyanistes+cyanus,Azure Tit,Cinciarella azzurra,Herrerillo azul,Mésange azurée,Chapim-de-cabeça-branca,birds
+465,Kohlmeise,Parus+major,Great Tit,Cinciallegra,Carbonero común,Mésange charbonnière,Chapim-real,birds
+466,Beutelmeise,Remiz+pendulinus,Eurasian Penduline Tit,Pendolino,Pájaro moscón europeo,Rémiz penduline,Chapim-de-mascarilha,birds
+467,Bartmeise,Panurus+biarmicus,Bearded Reedling,Basettino,Bigotudo,Panure à moustaches,Chapim-de-bigodes,birds
+468,Steinlerche,Ammomanes+deserti,Desert Lark,Ammomane del deserto,Terrera sahariana,Ammomane isabelline,Calhandra-do-deserto,birds
+469,Sandlerche,Ammomanes+cinctura,Bar-tailed Lark,Allodola del deserto minore,Terrera colinegra,Ammomane élégante,Calhandra-das-dunas,birds
+470,Heidelerche,Lullula+arborea,Wood Lark,Tottavilla,Alondra totovía,Alouette lulu,Cotovia-das-árvores,birds
+471,Weißflügellerche,Alauda+leucoptera,White-winged Lark,Calandra siberiana,Calandria aliblanca,Alouette leucoptère,Calhandra-de-asa-branca,birds
+472,Feldlerche,Alauda+arvensis,Eurasian Skylark,Allodola,Alondra común,Alouette des champs,Laverca,birds
+473,Theklalerche,Galerida+theklae,Thekla's Lark,Cappellaccia di Thekla,Cogujada montesina,Cochevis de Thékla,Cotovia-escura,birds
+474,Haubenlerche,Galerida+cristata,Crested Lark,Cappellaccia,Cogujada común,Cochevis huppé,Cotovia-de-poupa,birds
+475,Ohrenlerche,Eremophila+alpestris,Horned Lark,Allodola golagialla,Alondra cornuda,Alouette hausse-col,Calhandra-cornuda,birds
+476,Kurzzehenlerche,Calandrella+brachydactyla,Greater Short-toed Lark,Calandrella,Terrera común,Alouette calandrelle,Calhandrinha-galucha,birds
+477,Bergkalanderlerche,Melanocorypha+bimaculata,Bimaculated Lark,Calandra asiatica,Calandria bimaculada,Alouette monticole,Calhandra-bimaculada,birds
+478,Kalanderlerche,Melanocorypha+calandra,Calandra Lark,Calandra,Calandria común,Alouette calandre,Calhandra-real,birds
+479,Schwarzsteppenlerche,Melanocorypha+yeltoniensis,Black Lark,Calandra nera,Calandria negra,Alouette nègre,Calhandra-negra,birds
+480,Stummellerche,Alaudala+rufescens,Lesser Short-toed Lark,Calandrina,Terrera marismeña,Alouette pispolette,Calhandrinha-das-marismas,birds
+481,Gelbsteißbülbül,Pycnonotus+xanthopygos,White-spectacled Bulbul,Bulbul occhibianchi,Bulbul árabe,Bulbul d'Arabie,Tuta-de-lunetas,birds
+482,Uferschwalbe,Riparia+riparia,Sand Martin,Topino,Avión zapador,Hirondelle de rivage,Andorinha-das-barreiras,birds
+483,Rauchschwalbe,Hirundo+rustica,Barn Swallow,Rondine,Golondrina común,Hirondelle rustique,Andorinha-das-chaminés,birds
+484,Felsenschwalbe,Ptyonoprogne+rupestris,Eurasian Crag Martin,Rondine montana,Avión roquero,Hirondelle de rochers,Andorinha-das-rochas,birds
+485,Steinschwalbe,Ptyonoprogne+fuligula,Rock Martin,Rondine montana pallida,Avión isabel,Hirondelle isabelline,Andorinha-das-rochas-africana,birds
+486,Mehlschwalbe,Delichon+urbicum,Common House Martin,Balestruccio,Avión común,Hirondelle de fenêtre,Andorinha-dos-beirais-ocidental,birds
+487,Rötelschwalbe,Cecropis+daurica,Red-rumped Swallow,Rondine rossiccia,Golondrina dáurica,Hirondelle rousseline,Andorinha-dáurica-oriental,birds
+488,Fahlstirnschwalbe,Petrochelidon+pyrrhonota,Cliff Swallow,Rondine rupestre americana,Golondrina risquera,Hirondelle à front blanc,Andorinha-de-testa-branca,birds
+489,Seidensänger,Cettia+cetti,Cetti's Warbler,Usignolo di fiume,Cetia ruiseñor,Bouscarle de Cetti,Rouxinol-bravo,birds
+490,Schwanzmeise,Aegithalos+caudatus,Long-tailed Tit,Codibugnolo,Mito común,Orite à longue queue,Chapim-rabilongo,birds
+491,Waldlaubsänger,Phylloscopus+sibilatrix,Wood Warbler,Luì verde,Mosquitero silbador,Pouillot siffleur,Felosa-assobiadeira,birds
+492,Berglaubsänger,Phylloscopus+bonelli,Western Bonelli's Warbler,Luì bianco,Mosquitero papialbo,Pouillot de Bonelli,Felosa-de-papo-branco,birds
+493,Balkanlaubsänger,Phylloscopus+orientalis,Eastern Bonelli's Warbler,Luì bianco orientale,Mosquitero oriental,Pouillot oriental,Felosa-do-levante,birds
+494,Tienschan-Laubsänger,Phylloscopus+humei,Hume's Leaf Warbler,Luì di Hume,Mosquitero de Hume,Pouillot de Hume,Felosa-de-hume,birds
+495,Gelbbrauen-Laubsänger,Phylloscopus+inornatus,Yellow-browed Warbler,Luì forestiero,Mosquitero bilistado,Pouillot à grands sourcils,Felosa-listada,birds
+496,Goldhähnchen-Laubsänger,Phylloscopus+proregulus,Pallas's Leaf Warbler,Luì di Pallas,Mosquitero de Pallas,Pouillot de Pallas,Felosa-de-pallas,birds
+497,Bartlaubsänger,Phylloscopus+schwarzi,Radde's Warbler,Luì di Radde,Mosquitero de Schwarz,Pouillot de Schwarz,Felosa-de-radde,birds
+498,Dunkellaubsänger,Phylloscopus+fuscatus,Dusky Warbler,Luì scuro,Mosquitero sombrío,Pouillot brun,Felosa-sombria,birds
+499,Fitis,Phylloscopus+trochilus,Willow Warbler,Luì grosso,Mosquitero musical,Pouillot fitis,Felosa-musical,birds
+500,Bergzilpzalp,Phylloscopus+sindianus,Mountain Chiffchaff,Luì piccolo montano,Mosquitero montano,Pouillot montagnard,Felosinha-da-montanha,birds
+501,Zilpzalp,Phylloscopus+collybita,Common Chiffchaff,Luì piccolo,Mosquitero común,Pouillot véloce,Felosinha-comum,birds
+502,Iberienzilpzalp,Phylloscopus+ibericus,Iberian Chiffchaff,Luì iberico,Mosquitero ibérico,Pouillot ibérique,Felosinha-ibérica,birds
+503,Kronenlaubsänger,Phylloscopus+coronatus,Eastern Crowned Warbler,Luì coronato,Mosquitero coronado,Pouillot de Temminck,Felosa-coroada-oriental,birds
+504,Grünlaubsänger,Phylloscopus+trochiloides,Greenish Warbler,Luì verdastro,Mosquitero verdoso,Pouillot verdâtre,Felosa-verde,birds
+505,Wanderlaubsänger,Phylloscopus+borealis,Arctic Warbler,Luì boreale,Mosquitero boreal,Pouillot boréal,Felosa-boreal,birds
+506,Drosselrohrsänger,Acrocephalus+arundinaceus,Great Reed Warbler,Cannareccione,Carricero tordal,Rousserolle turdoïde,Rouxinol-grande-dos-caniços,birds
+507,Mariskenrohrsänger,Acrocephalus+melanopogon,Moustached Warbler,Forapaglie castagnolo,Carricerín real,Lusciniole à moustaches,Felosa-real,birds
+508,Seggenrohrsänger,Acrocephalus+paludicola,Aquatic Warbler,Pagliarolo,Carricerín cejudo,Phragmite aquatique,Felosa-aquática,birds
+509,Schilfrohrsänger,Acrocephalus+schoenobaenus,Sedge Warbler,Forapaglie comune,Carricerín común,Phragmite des joncs,Felosa-dos-juncos,birds
+510,Feldrohrsänger,Acrocephalus+agricola,Paddyfield Warbler,Cannaiola di Jerdon,Carricero agrícola,Rousserolle isabelle,Felosa-agrícola,birds
+511,Buschrohrsänger,Acrocephalus+dumetorum,Blyth's Reed Warbler,Cannaiola di Blyth,Carricero de Blyth,Rousserolle des buissons,Felosa-das-moitas,birds
+512,Teichrohrsänger,Acrocephalus+scirpaceus,Eurasian Reed Warbler,Cannaiola comune,Carricero común,Rousserolle effarvatte,Rouxinol-pequeno-dos-caniços,birds
+513,Sumpfrohrsänger,Acrocephalus+palustris,Marsh Warbler,Cannaiola verdognola,Carricero políglota,Rousserolle verderolle,Felosa-palustre,birds
+514,Buschspötter,Iduna+caligata,Booted Warbler,Canapino asiatico,Zarcero escita,Hypolaïs bottée,Felosa-calçada-do-norte,birds
+515,Steppenspötter,Iduna+rama,Sykes's Warbler,Canapino di Sykes,Zarcero de Sykes,Hypolaïs rama,Felosa-calçada-do-sul,birds
+516,Blassspötter,Iduna+pallida,Eastern Olivaceous Warbler,Canapino pallido orientale,Zarcero pálido,Hypolaïs pâle,Felosa-pálida-oriental,birds
+517,Isabellspötter,Iduna+opaca,Western Olivaceous Warbler,Canapino pallido occidentale,Zarcero bereber,Hypolaïs obscure,Felosa-pálida-ocidental,birds
+518,Dornspötter,Hippolais+languida,Upcher's Warbler,Canapino di Upcher,Zarcero lánguido,Hypolaïs d'Upcher,Felosa-de-upcher,birds
+519,Olivenspötter,Hippolais+olivetorum,Olive-tree Warbler,Canapino levantino,Zarcero grande,Hypolaïs des oliviers,Felosa-das-oliveiras,birds
+520,Orpheusspötter,Hippolais+polyglotta,Melodious Warbler,Canapino comune,Zarcero políglota,Hypolaïs polyglotte,Felosa-poliglota,birds
+521,Gelbspötter,Hippolais+icterina,Icterine Warbler,Canapino maggiore,Zarcero icterino,Hypolaïs ictérine,Felosa-icterina,birds
+522,Streifenschwirl,Helopsaltes+certhiola,Pallas's Grasshopper Warbler,Locustella di Pallas,Buscarla de Pallas,Locustelle de Pallas,Cigarrinha-de-pallas,birds
+523,Strichelschwirl,Locustella+lanceolata,Lanceolated Warbler,Forapaglie lanceolato,Buscarla lanceolada,Locustelle lancéolée,Cigarrinha-lanceolada,birds
+524,Feldschwirl,Locustella+naevia,Common Grasshopper Warbler,Forapaglie macchiettato,Buscarla pintoja,Locustelle tachetée,Cigarrinha-malhada,birds
+525,Schlagschwirl,Locustella+fluviatilis,River Warbler,Locustella fluviatile,Buscarla fluvial,Locustelle fluviatile,Cigarrinha-ribeirinha,birds
+526,Rohrschwirl,Locustella+luscinioides,Savi's Warbler,Salciaiola,Buscarla unicolor,Locustelle luscinioïde,Cigarrinha-ruiva,birds
+527,Zistensänger,Cisticola+juncidis,Zitting Cisticola,Beccamoschino,Cistícola buitrón,Cisticole des joncs,Fuinha-dos-juncos,birds
+528,Streifenprinie,Prinia+gracilis,Graceful Prinia,Prinia gracile,Prinia grácil,Prinia gracile,Fuinha-elegante,birds
+529,Riedelsterhäherling,Argya+altirostris,Iraq Babbler,Garrulo dell'Iraq,Tordalino iraquí,Cratérope d'Irak,Zaragateiro-do-iraque,birds
+530,Mönchsgrasmücke,Sylvia+atricapilla,Eurasian Blackcap,Capinera,Curruca capirotada,Fauvette à tête noire,Toutinegra-de-barrete,birds
+531,Gartengrasmücke,Sylvia+borin,Garden Warbler,Beccafico,Curruca mosquitera,Fauvette des jardins,Toutinegra-das-figueiras,birds
+532,Sperbergrasmücke,Curruca+nisoria,Barred Warbler,Bigia padovana,Curruca gavilana,Fauvette épervière,Toutinegra-barrada,birds
+533,Klappergrasmücke,Curruca+curruca,Lesser Whitethroat,Bigiarella,Curruca zarcerilla,Fauvette babillarde,Papa-amoras-cinzento,birds
+534,Orpheusgrasmücke,Sylvia+hortensis,Western Orphean Warbler,Bigia grossa,Curruca mirlona occidental,Fauvette orphée,Toutinegra-real-ocidental,birds
+535,Nachtigallengrasmücke,Sylvia+crassirostris,Eastern Orphean Warbler,Bigia grossa orientale,Curruca mirlona oriental,Fauvette orphéane,Toutinegra-real-oriental,birds
+536,Wüstengrasmücke,Sylvia+nana,Asian Desert Warbler,Sterpazzola nana,Curruca del desierto asiática,Fauvette naine,Toutinegra-do-deserto-asiática,birds
+537,Dorngrasmücke,Curruca+communis,Common Whitethroat,Sterpazzola,Curruca zarcera,Fauvette grisette,Papa-amoras-comum,birds
+538,Provencegrasmücke,Sylvia+undata,Dartford Warbler,Magnanina comune,Curruca rabilarga,Fauvette pitchou,Felosa-do-mato,birds
+539,Sardengrasmücke,Sylvia+sarda,Marmora's Warbler,Magnanina sarda,Curruca sarda,Fauvette sarde,Toutinegra-sarda,birds
+540,Balearengrasmücke,Sylvia+balearica,Balearic Warbler,Magnanina balearica,Curruca balear,Fauvette des Baléares,Toutinegra-das-baleares,birds
+541,Brillengrasmücke,Sylvia+conspicillata,Spectacled Warbler,Sterpazzola della Sardegna,Curruca tomillera,Fauvette à lunettes,Toutinegra-tomilheira,birds
+542,Weißbart-Grasmücke,Sylvia+cantillans,Subalpine Warbler,Sterpazzolina comune,Curruca carrasqueña,Fauvette passerinette,Toutinegra-carrasqueira,birds
+543,Ligurien-Bartgrasmücke,Sylvia+subalpina,Moltoni's Warbler,Sterpazzolina di Moltoni,Curruca de Moltoni,Fauvette de Moltoni,Toutinegra-de-moltoni,birds
+544,Samtkopf-Grasmücke,Sylvia+melanocephala,Sardinian Warbler,Occhiocotto,Curruca cabecinegra,Fauvette mélanocéphale,Toutinegra-de-cabeça-preta,birds
+545,Tamariskengrasmücke,Sylvia+mystacea,Menetries's Warbler,Occhiocotto di Ménétries,Curruca de Ménétries,Fauvette de Ménétries,Toutinegra-de-ménétries,birds
+546,Maskengrasmücke,Sylvia+ruppeli,Rüppell's Warbler,Sterpazzola di Rüppell,Curruca de Rüppell,Fauvette de Rüppell,Toutinegra-de-rüppell,birds
+547,Schuppengrasmücke,Sylvia+melanothorax,Cyprus Warbler,Sterpazzola di Cipro,Curruca chipriota,Fauvette de Chypre,Toutinegra-de-chipre,birds
+548,Sommergoldhähnchen,Regulus+ignicapilla,Common Firecrest,Fiorrancino,Reyezuelo listado,Roitelet triple-bandeau,Estrelinha-real,birds
+549,Wintergoldhähnchen,Regulus+regulus,Goldcrest,Regolo,Reyezuelo sencillo,Roitelet huppé,Estrelinha-de-poupa,birds
+550,Zaunkönig,Troglodytes+troglodytes,Eurasian Wren,Scricciolo,Chochín paleártico,Troglodyte mignon,Carriça,birds
+551,Kleiber,Sitta+europaea,Eurasian Nuthatch,Picchio muratore,Trepador azul,Sittelle torchepot,Trepadeira-azul,birds
+552,Türkenkleiber,Sitta+krueperi,Krüper's Nuthatch,Picchio muratore di Krüper,Trepador de Krüper,Sittelle de Krüper,Trepadeira-azul-do-levante,birds
+553,Felsenkleiber,Sitta+neumayer,Western Rock Nuthatch,Picchio muratore di roccia,Trepador rupestre occidental,Sittelle de Neumayer,Trepadeira-rupestre-do-levante,birds
+554,Klippenkleiber,Sitta+tephronota,Eastern Rock Nuthatch,Picchio muratore di roccia orientale,Trepador rupestre oriental,Sittelle des rochers,Trepadeira-rupestre-oriental,birds
+555,Mauerläufer,Tichodroma+muraria,Wallcreeper,Picchio muraiolo,Treparriscos,Tichodrome échelette,Trepa-fragas,birds
+556,Waldbaumläufer,Certhia+familiaris,Eurasian Treecreeper,Rampichino alpestre,Agateador euroasiático,Grimpereau des bois,Trepadeira-do-norte,birds
+557,Gartenbaumläufer,Certhia+brachydactyla,Short-toed Treecreeper,Rampichino comune,Agateador europeo,Grimpereau des jardins,Trepadeira-do-sul,birds
+558,Katzenspottdrossel,Dumetella+carolinensis,Gray Catbird,Uccello gatto,Pájaro gato gris,Moqueur chat,Pássaro-gato,birds
+559,Spottdrossel,Mimus+polyglottos,Northern Mockingbird,Mimo poliglotto,Sinsonte norteño,Moqueur polyglotte,Tordo-imitador,birds
+560,Rotspottdrossel,Toxostoma+rufum,Brown Thrasher,Mimo rossiccio,Cuitlacoche rojizo,Moqueur roux,Debulhador,birds
+561,Rosenstar,Pastor+roseus,Rosy Starling,Storno roseo,Estornino rosado,Étourneau roselin,Estorninho-rosado,birds
+562,Star,Sturnus+vulgaris,Common Starling,Storno,Estornino pinto,Étourneau sansonnet,Estorninho-malhado,birds
+563,Einfarbstar,Sturnus+unicolor,Spotless Starling,Storno nero,Estornino negro,Étourneau unicolore,Estorninho-preto,birds
+564,Schieferdrossel,Geokichla+sibirica,Siberian Thrush,Tordo siberiano,Zorzal siberiano,Grive de Sibérie,Tordo-siberiano,birds
+565,Himalajaerddrossel,Zoothera+dauma,Scaly Thrush,Tordo squamato,Zorzal escamoso,Grive dama,Tordo-escamoso,birds
+566,Halsbanddrossel,Ixoreus+naevius,Varied Thrush,Tordo variegato,Zorzal pinto,Grive à collier,Tordo-variegado,birds
+567,Weidenmusendrossel,Catharus+fuscescens,Veery,Tordo fulvo,Zorzalito rojizo,Grive fauve,Tordo-fulvo,birds
+568,Grauwangen-Musendrossel,Catharus+minimus,Grey-cheeked Thrush,Tordo di Baird,Zorzalito carigrís,Grive à joues grises,Tordo-de-faces-cinzentas,birds
+569,Zwergmusendrossel,Catharus+ustulatus,Swainson's Thrush,Tordo di Swainson,Zorzalito de Swainson,Grive à dos olive,Tordo-dos-pântanos,birds
+570,Einsiedler-Musendrossel,Catharus+guttatus,Hermit Thrush,Tordo di Pallas,Zorzalito colirrufo,Grive solitaire,Tordo-eremita,birds
+571,Ringdrossel,Turdus+torquatus,Ring Ouzel,Merlo dal collare,Mirlo capiblanco,Merle à plastron,Melro-de-colar,birds
+572,Amsel,Turdus+merula,Common Blackbird,Merlo,Mirlo común,Merle noir,Melro,birds
+573,Weißbrauendrossel,Turdus+obscurus,Eyebrowed Thrush,Tordo oscuro,Zorzal rojigrís,Merle obscur,Tordo-escuro,birds
+574,Schwarzkehldrossel,Turdus+atrogularis,Black-throated Thrush,Tordo golanera,Zorzal papinegro,Grive à gorge noire,Tordo-de-garganta-preta,birds
+575,Rostflügeldrossel,Turdus+eunomus,Red-throated Thrush,Cesena fosca,Zorzal eunomo,Grive à ailes rousses,Tordo-sombrio,birds
+576,Wacholderdrossel,Turdus+pilaris,Fieldfare,Cesena,Zorzal real,Grive litorne,Tordo-zornal,birds
+577,Rotdrossel,Turdus+iliacus,Redwing,Tordo sassello,Zorzal alirrojo,Grive mauvis,Tordo-ruivo,birds
+578,Singdrossel,Turdus+philomelos,Song Thrush,Tordo bottaccio,Zorzal común,Grive musicienne,Tordo-pinto,birds
+579,Misteldrossel,Turdus+viscivorus,Mistle Thrush,Tordela,Zorzal charlo,Grive draine,Tordoveia,birds
+580,Wanderdrossel,Turdus+migratorius,American Robin,Pettirosso americano,Zorzal americano,Merle d'Amérique,Tordo-americano,birds
+581,Heckensänger,Cercotrichas+galactotes,Rufous-tailed Scrub Robin,Usignolo d'Africa,Alzacola rojizo,Agrobate roux,Solitário,birds
+582,Grauschnäpper,Muscicapa+striata,Spotted Flycatcher,Pigliamosche/Pigliamosche tirrenico,Papamoscas gris,Gobemouche gris,Taralhão-cinzento,birds
+583,Braunschnäpper,Muscicapa+dauurica,Asian Brown Flycatcher,Pigliamosche bruno asiatico,Papamoscas asiático,Gobemouche brun,Taralhão-castanho,birds
+584,Rotkehlchen,Erithacus+rubecula,European Robin,Pettirosso,Petirrojo europeo,Rougegorge familier,Pisco-de-peito-ruivo,birds
+585,Blaukehlchen,Luscinia+svecica,Bluethroat,Pettazzurro,Ruiseñor pechiazul,Gorgebleue à miroir,Pisco-de-peito-azul,birds
+586,Sprosser,Luscinia+luscinia,Thrush Nightingale,Usignolo maggiore,Ruiseñor ruso,Rossignol progné,Rouxinol-oriental,birds
+587,Nachtigall,Luscinia+megarhynchos,Common Nightingale,Usignolo,Ruiseñor común,Rossignol philomèle,Rouxinol,birds
+588,Weißkehlsänger,Irania+gutturalis,White-throated Robin,Pettirosso golabianca,Petirrojo de Irán,Iranie à gorge blanche,Pisco-de-garganta-branca,birds
+589,Rubinkehlchen,Calliope+calliope,Siberian Rubythroat,Calliope,Ruiseñor calíope,Rossignol calliope,Pisco-de-garganta-vermelha,birds
+590,Blauschwanz,Tarsiger+cyanurus,Red-flanked Bluetail,Codazzurro,Ruiseñor coliazul,Robin à flancs roux,Pisco-de-flanco-ruivo,birds
+591,Trauerschnäpper,Ficedula+hypoleuca,European Pied Flycatcher,Balia nera,Papamoscas cerrojillo,Gobemouche noir,Papa-moscas-preto,birds
+592,Halsbandschnäpper,Ficedula+albicollis,Collared Flycatcher,Balia dal collare,Papamoscas acollarado,Gobemouche à collier,Papa-moscas-de-colar,birds
+593,Halbringschnäpper,Ficedula+semitorquata,Semi-collared Flycatcher,Balia caucasica,Papamoscas semiacollarado,Gobemouche à demi-collier,Papa-moscas-de-meio-colar,birds
+594,Zwergschnäpper,Ficedula+parva,Red-breasted Flycatcher,Pigliamosche pettirosso,Papamoscas papirrojo,Gobemouche nain,Papa-moscas-real,birds
+595,Taigaschnäpper,Ficedula+albicilla,Taiga Flycatcher,Pigliamosche della taiga,Papamoscas boreal,Gobemouche de la taïga,Papa-moscas-real-oriental,birds
+596,Sprosserrotschwanz,Phoenicurus+erythronotus,Eversmann's Redstart,Codirosso di Eversmann,Colirrojo de Eversmann,Rougequeue d'Eversmann,Rabirruivo-de-eversmann,birds
+597,Hausrotschwanz,Phoenicurus+ochruros,Black Redstart,Codirosso spazzacamino,Colirrojo tizón,Rougequeue noir,Rabirruivo,birds
+598,Gartenrotschwanz,Phoenicurus+phoenicurus,Common Redstart,Codirosso comune,Colirrojo real,Rougequeue à front blanc,Rabirruivo-de-testa-branca,birds
+599,Diademrotschwanz,Phoenicurus+moussieri,Moussier's Redstart,Codirosso algerino,Colirrojo diademado,Rougequeue de Moussier,Rabirruivo-mourisco,birds
+600,Steinrötel,Monticola+saxatilis,Common Rock Thrush,Codirossone,Roquero rojo,Monticole de roche,Melro-das-rochas,birds
+601,Blaumerle,Monticola+solitarius,Blue Rock Thrush,Passero solitario,Roquero solitario,Monticole bleu,Melro-azul,birds
+602,Braunkehlchen,Saxicola+rubetra,Whinchat,Stiaccino,Tarabilla norteña,Tarier des prés,Cartaxo-nortenho,birds
+603,Schwarzkehlchen,Saxicola+rubicola,European Stonechat,Saltimpalo,Tarabilla europea,Tarier pâtre,Cartaxo,birds
+604,Pallasschwarzkehlchen,Saxicola+maurus,Siberian Stonechat,Saltimpalo siberiano,Tarabilla siberiana,Tarier de Sibérie,Cartaxo-siberiano,birds
+605,Steinschmätzer,Oenanthe+oenanthe,Northern Wheatear,Culbianco,Collalba gris,Traquet motteux,Chasco-cinzento,birds
+606,Isabellsteinschmätzer,Oenanthe+isabellina,Isabelline Wheatear,Culbianco isabellino,Collalba isabel,Traquet isabelle,Chasco-isabel,birds
+607,Wüstensteinschmätzer,Oenanthe+deserti,Desert Wheatear,Monachella del deserto,Collalba desértica,Traquet du désert,Chasco-do-deserto,birds
+608,Mittelmeer-Steinschmätzer,Oenanthe+hispanica,Western Black-eared Wheatear,Monachella occidentale,Collalba rubia occidental,Traquet oreillard,Chasco-ruivo-ocidental,birds
+609,Zypernsteinschmätzer,Oenanthe+cypriaca,Cyprus Wheatear,Monachella di Cipro,Collalba chipriota,Traquet de Chypre,Chasco-de-chipre,birds
+610,Nonnensteinschmätzer,Oenanthe+pleschanka,Pied Wheatear,Monachella dorsonero,Collalba pía,Traquet pie,Chasco-malhado,birds
+611,Fahlbürzel-Steinschmätzer,Oenanthe+moesta,Red-rumped Wheatear,Monachella groppone rossiccio,Collalba de Tristram,Traquet à tête grise,Chasco-de-tristram,birds
+612,Schwarzschwanz-Steinschmätzer,Oenanthe+melanura,Blackstart,Monachella codanera,Colinegro común,Traquet à queue noire,Rabinegro,birds
+613,Trauersteinschmätzer,Oenanthe+leucura,White-crowned Wheatear,Monachella nera,Collalba negra,Traquet rieur,Chasco-preto,birds
+614,Saharasteinschmätzer,Oenanthe+leucopyga,Hooded Wheatear,Monachella testabianca,Collalba yebélica,Traquet à tête blanche,Chasco-de-barrete-branco,birds
+615,Felsensteinschmätzer,Oenanthe+finschii,Finsch's Wheatear,Monachella di Finsch,Collalba de Finsch,Traquet de Finsch,Chasco-de-finsch,birds
+616,Schwarzrücken-Steinschmätzer,Oenanthe+lugens,Mourning Wheatear,Monachella lugubre,Collalba fúnebre,Traquet deuil,Chasco-fúnebre,birds
+617,Kaukasussteinschmätzer,Oenanthe+chrysopygia,Red-tailed Wheatear,Monachella codarossa,Collalba irania,Traquet à queue rousse,Chasco-de-cauda-ruiva,birds
+618,Wasseramsel,Cinclus+cinclus,White-throated Dipper,Merlo acquaiolo,Mirlo acuático europeo,Cincle plongeur,Melro-d'água,birds
+619,Jerichonektarvogel,Cinnyris+osea,Palestine Sunbird,Nettarinia di Palestina,Suimanga palestino,Souimanga de Palestine,Beija-flor-da-palestina,birds
+620,Haussperling,Passer+domesticus,House Sparrow,Passera oltremontana,Gorrión común,Moineau domestique,Pardal-do-telhado,birds
+621,Weidensperling,Passer+hispaniolensis,Spanish Sparrow,Passera sarda,Gorrión moruno,Moineau espagnol,Pardal-espanhol,birds
+622,Moabsperling,Passer+moabiticus,Dead Sea Sparrow,Passera del Mar Morto,Gorrión del Mar Muerto,Moineau de la mer Morte,Pardal-do-levante,birds
+623,Feldsperling,Passer+montanus,Eurasian Tree Sparrow,Passera mattugia,Gorrión molinero,Moineau friquet,Pardal-montês,birds
+624,Fahlsperling,Carpospiza+brachydactyla,Pale Rockfinch,Passera pallida,Gorrión pálido,Moineau pâle,Pardal-pálido,birds
+625,Steinsperling,Petronia+petronia,Rock Sparrow,Passera lagia,Gorrión chillón,Moineau soulcie,Pardal-francês,birds
+626,Gelbkehlsperling,Gymnoris+xanthocollis,Yellow-throated Sparrow,Passera golagialla,Gorrión cuelligualdo,Moineau à gorge jaune,Pardal-de-garganta-amarela,birds
+627,Schneesperling,Montifringilla+nivalis,White-winged Snowfinch,Fringuello alpino,Gorrión alpino,Niverolle alpine,Pardal-alpino,birds
+628,Wellenastrild,Estrilda+astrild,Common Waxbill,Astrilde comune,Estrilda común,Astrild ondulé,Bico-de-lacre,birds
+629,Tüpfelastrild,Amandava+amandava,Red Avadavat,Bengalino comune,Bengalí rojo,Bengali rouge,Bengali-mosqueado,birds
+630,Alpenbraunelle,Prunella+collaris,Alpine Accentor,Sordone,Acentor alpino,Accenteur alpin,Ferreirinha-serrana,birds
+631,Bergbraunelle,Prunella+montanella,Siberian Accentor,Passera scopaiola asiatica,Acentor siberiano,Accenteur montanelle,Ferreirinha-siberiana,birds
+632,Steinbraunelle,Prunella+ocularis,Radde's Accentor,Passera scopaiola di Radde,Acentor de Radde,Accenteur de Radde,Ferreirinha-do-cáucaso,birds
+633,Heckenbraunelle,Prunella+modularis,Dunnock,Passera scopaiola,Acentor común,Accenteur mouchet,Ferreirinha,birds
+634,Schafstelze,Motacilla+flava,Western Yellow Wagtail,Cutrettola,Lavandera boyera,Bergeronnette printanière,Alvéola-amarela,birds
+635,Zitronenstelze,Motacilla+citreola,Citrine Wagtail,Cutrettola testagialla orientale,Lavandera cetrina,Bergeronnette citrine,Alvéola-citrina,birds
+636,Gebirgsstelze,Motacilla+cinerea,Grey Wagtail,Ballerina gialla,Lavandera cascadeña,Bergeronnette des ruisseaux,Alvéola-cinzenta,birds
+637,Bachstelze,Motacilla+alba,White Wagtail,Ballerina bianca,Lavandera blanca,Bergeronnette grise,Alvéola-branca,birds
+638,Spornpieper,Anthus+richardi,Richard's Pipit,Calandro maggiore,Bisbita de Richard,Pipit de Richard,Petinha-de-richard,birds
+639,Steppenpieper,Anthus+godlewskii,Blyth's Pipit,Calandro di Blyth,Bisbita estepario,Pipit de Godlewski,Petinha-de-blyth,birds
+640,Brachpieper,Anthus+campestris,Tawny Pipit,Calandro,Bisbita campestre,Pipit rousseline,Petinha-dos-campos,birds
+641,Wiesenpieper,Anthus+pratensis,Meadow Pipit,Pispola,Bisbita pratense,Pipit farlouse,Petinha-dos-prados,birds
+642,Baumpieper,Anthus+trivialis,Tree Pipit,Prispolone,Bisbita arbóreo,Pipit des arbres,Petinha-das-árvores,birds
+643,Waldpieper,Anthus+hodgsoni,Olive-backed Pipit,Prispolone indiano,Bisbita de Hodgson,Pipit à dos olive,Petinha-silvestre,birds
+644,Petschorapieper,Anthus+gustavi,Pechora Pipit,Pispola della Pechora,Bisbita del Pechora,Pipit de la Petchora,Petinha-da-sibéria,birds
+645,Rotkehlpieper,Anthus+cervinus,Red-throated Pipit,Pispola golarossa,Bisbita gorjirrojo,Pipit à gorge rousse,Petinha-de-garganta-ruiva,birds
+646,Pazifikpieper,Anthus+rubescens,Buff-bellied Pipit,Spioncello del Pacifico,Bisbita pechianteado,Pipit d'Amérique,Petinha-fulva,birds
+647,Bergpieper,Anthus+spinoletta,Water Pipit,Spioncello,Bisbita alpino,Pipit spioncelle,Petinha-ribeirinha,birds
+648,Strandpieper,Anthus+petrosus,Rock Pipit,Spioncello marino,Bisbita costero,Pipit maritime,Petinha-marítima,birds
+649,Buchfink,Fringilla+coelebs,Common Chaffinch,Fringuello,Pinzón vulgar,Pinson des arbres,Tentilhão,birds
+650,Bergfink,Fringilla+montifringilla,Brambling,Peppola,Pinzón real,Pinson du Nord,Tentilhão-montês,birds
+651,Kernbeißer,Coccothraustes+coccothraustes,Hawfinch,Frosone,Picogordo común,Gros-bec casse-noyaux,Bico-grossudo,birds
+652,Hakengimpel,Pinicola+enucleator,Pine Grosbeak,Ciuffolotto delle pinete,Camachuelo picogrueso,Durbec des sapins,Bico-duro,birds
+653,Gimpel,Pyrrhula+pyrrhula,Eurasian Bullfinch,Ciuffolotto,Camachuelo común,Bouvreuil pivoine,Dom-fafe,birds
+654,Rotflügelgimpel,Rhodopechys+sanguineus,Eurasian Crimson-winged Finch,Trombettiere alirosse,Camachuelo alirrojo,Roselin à ailes roses,Pintarroxo-de-asa-vermelha,birds
+655,Wüstengimpel,Bucanetes+githagineus,Trumpeter Finch,Trombettiere,Camachuelo trompetero,Roselin githagine,Trombeteiro,birds
+656,Karmingimpel,Carpodacus+erythrinus,Common Rosefinch,Ciuffolotto scarlatto,Camachuelo carminoso,Roselin cramoisi,Peito-carmim,birds
+657,Berggimpel,Carpodacus+rubicilla,Great Rosefinch,Ciuffolotto scarlatto maggiore,Camachuelo grande,Roselin tacheté,Peito-carmim-grande,birds
+658,Rosengimpel,Carpodacus+roseus,Pallas's Rosefinch,Ciuffolotto roseo,Camachuelo rosado,Roselin rose,Pintarroxo-rosado,birds
+659,Hausgimpel,Haemorhous+mexicanus,House Finch,Ciuffolotto messicano,Camachuelo mexicano,Roselin familier,House finch,birds
+660,Grünfink,Chloris+chloris,European Greenfinch,Verdone,Verderón común,Verdier d'Europe,Verdilhão,birds
+661,Chinagrünfink,Chloris+sinica,Oriental Greenfinch,Verdone orientale,Verderón chino,Verdier de Chine,Oriental greenfinch,birds
+662,Weißflügelgimpel,Rhodospiza+obsoleta,Desert Finch,Fringuello del deserto,Camachuelo desertícola,Roselin de Lichtenstein,Asa-rosada,birds
+663,Berghänfling,Linaria+flavirostris,Twite,Fanello nordico,Pardillo piquigualdo,Linotte à bec jaune,Pintarroxo-de-bico-amarelo,birds
+664,Bluthänfling,Linaria+cannabina,Common Linnet,Fanello,Pardillo común,Linotte mélodieuse,Pintarroxo-de-bico-escuro,birds
+665,Taigabirkenzeisig,Acanthis+flammea,Common Redpoll,Organetto,Pardillo norteño,Sizerin flammé,Pintarroxo-de-queixo-preto,birds
+666,Polarbirkenzeisig,Acanthis+hornemanni,Arctic Redpoll,Organetto artico,Pardillo ártico,Sizerin blanchâtre,Pintarroxo-ártico,birds
+667,Kiefernkreuzschnabel,Loxia+pytyopsittacus,Parrot Crossbill,Crociere delle pinete,Piquituerto lorito,Bec-croisé perroquet,Cruza-bico-papagaio,birds
+668,Schottlandkreuzschnabel,Loxia+scotica,Scottish Crossbill,Crociere di Scozia,Piquituerto escocés,Bec-croisé d'Écosse,Cruza-bico-escocês,birds
+669,Fichtenkreuzschnabel,Loxia+curvirostra,Red Crossbill,Crociere comune,Piquituerto común,Bec-croisé des sapins,Cruza-bico,birds
+670,Bindenkreuzschnabel,Loxia+leucoptera,Two-barred Crossbill,Crociere fasciato,Piquituerto aliblanco,Bec-croisé bifascié,Cruza-bico-listado,birds
+671,Stieglitz,Carduelis+carduelis,European Goldfinch,Cardellino,Jilguero europeo,Chardonneret élégant,Pintassilgo,birds
+672,Zitronenzeisig,Carduelis+citrinella,Citril Finch,Venturone alpino,Verderón serrano,Venturon montagnard,Milheirinha-serrana,birds
+673,Rotstirngirlitz,Serinus+pusillus,Red-fronted Serin,Verzellino fronterossa,Serín frentirrojo,Serin à front d'or,Milheirinha-de-testa-vermelha,birds
+674,Girlitz,Serinus+serinus,European Serin,Verzellino,Serín verdecillo,Serin cini,Milheirinha-europeia,birds
+675,Erlenzeisig,Spinus+spinus,Eurasian Siskin,Lucherino,Jilguero lúgano,Tarin des aulnes,Lugre,birds
+676,Spornammer,Calcarius+lapponicus,Lapland Bunting,Zigolo della Lapponia,Escribano lapón,Plectrophane lapon,Escrevedeira-da-lapónia,birds
+677,Schneeammer,Plectrophenax+nivalis,Snow Bunting,Zigolo delle nevi,Escribano nival,Plectrophane des neiges,Escrevedeira-das-neves,birds
+678,Grauammer,Emberiza+calandra,Corn Bunting,Strillozzo,Escribano triguero,Bruant proyer,Trigueirão,birds
+679,Goldammer,Emberiza+citrinella,Yellowhammer,Zigolo giallo,Escribano cerillo,Bruant jaune,Escrevedeira-amarela,birds
+680,Fichtenammer,Emberiza+leucocephalos,Pine Bunting,Zigolo golarossa,Escribano cabeciblanco,Bruant à calotte blanche,Escrevedeira-de-barrete-branco,birds
+681,Zippammer,Emberiza+cia,Rock Bunting,Zigolo muciatto,Escribano montesino,Bruant fou,Cia,birds
+682,Steinortolan,Emberiza+buchanani,Grey-necked Bunting,Ortolano collogrigio,Escribano cabecigrís,Bruant à cou gris,Sombria-de-pescoço-cinzento,birds
+683,Türkenammer,Emberiza+cineracea,Cinereous Bunting,Zigolo cinerino,Escribano cinéreo,Bruant cendré,Escrevedeira-cinzenta,birds
+684,Ortolan,Emberiza+hortulana,Ortolan Bunting,Ortolano,Escribano hortelano,Bruant ortolan,Sombria,birds
+685,Grauortolan,Emberiza+caesia,Cretzschmar's Bunting,Ortolano grigio,Escribano ceniciento,Bruant cendrillard,Sombria-de-capuz,birds
+686,Zaunammer,Emberiza+cirlus,Cirl Bunting,Zigolo nero,Escribano soteño,Bruant zizi,Escrevedeira,birds
+687,Wüstenammer,Emberiza+striolata,Striolated Bunting,Zigolo striolato,Escribano estriado,Bruant striolé,Escrevedeira-doméstica-do-levante,birds
+688,Zwergammer,Emberiza+pusilla,Little Bunting,Zigolo minore,Escribano pigmeo,Bruant nain,Escrevedeira-pequena,birds
+689,Gelbbrauenammer,Emberiza+chrysophrys,Yellow-browed Bunting,Zigolo sopraccigli gialli,Escribano cejigualdo,Bruant à sourcils jaunes,Escrevedeira-de-sobrolho,birds
+690,Waldammer,Emberiza+rustica,Rustic Bunting,Zigolo boschereccio,Escribano rústico,Bruant rustique,Escrevedeira-rústica,birds
+691,Gelbkehlammer,Emberiza+elegans,Yellow-throated Bunting,Zigolo elegante,Escribano elegante,Bruant élégant,Yellow-throated bunting,birds
+692,Weidenammer,Emberiza+aureola,Yellow-breasted Bunting,Zigolo dal collare,Escribano aureolado,Bruant auréole,Escrevedeira-de-barriga-amarela,birds
+693,Rötelammer,Emberiza+rutila,Chestnut Bunting,Zigolo castano,Escribano castaño,Bruant roux,Escrevedeira-castanha,birds
+694,Kappenammer,Emberiza+melanocephala,Black-headed Bunting,Zigolo capinero,Escribano cabecinegro,Bruant mélanocéphale,Escrevedeira-de-cabeça-preta,birds
+695,Braunkopfammer,Emberiza+bruniceps,Red-headed Bunting,Zigolo testaranciata,Escribano carirrojo,Bruant à tête rousse,Escrevedeira-de-cabeça-ruiva,birds
+696,Maskenammer,Emberiza+spodocephala,Black-faced Bunting,Zigolo mascherato,Escribano enmascarado (spodocephala/sordida),Bruant masqué,Escrevedeira-de-faces-pretas,birds
+697,Rohrammer,Emberiza+schoeniclus,Common Reed Bunting,Migliarino di palude,Escribano palustre,Bruant des roseaux,Escrevedeira-dos-caniços,birds
+698,Fuchsammer,Passerella+iliaca,Fox Sparrow,Passerella variabile,Chingolo zorruno,Bruant fauve,Tico-tico-raposino,birds
+699,Singammer,Melospiza+melodia,Song Sparrow,Passero cantore,Chingolo cantor,Bruant chanteur,Tico-tico-musical,birds
+700,Dachsammer,Zonotrichia+leucophrys,White-crowned Sparrow,Passero corona bianca,Chingolo coroniblanco,Bruant à couronne blanche,Tico-tico-coroado,birds
+701,Weißkehlammer,Zonotrichia+albicollis,White-throated Sparrow,Passero golabianca,Chingolo gorjiblanco,Bruant à gorge blanche,Chingolito,birds
+702,Winterammer,Junco+hyemalis,Dark-eyed Junco,Junco occhiscuri,Junco ojioscuro,Junco ardoisé,Junco-de-olho-escuro,birds
+703,Grasammer,Passerculus+sandwichensis,Savannah Sparrow,Passero delle savane,Chingolo sabanero,Bruant des prés,Tico-tico-dos-prados,birds
+704,Rötelgrundammer,Pipilo+erythrophthalmus,Eastern Towhee,Towhee fianchirossi,Toquí flanquirrufo,Tohi à flancs roux,Pipilo-d'olho-vermelho,birds
+705,Reisstärling,Dolichonyx+oryzivorus,Bobolink,Bobolink,Tordo charlatán,Goglu des prés,Triste-pia,birds
+706,Baltimoretrupial,Icterus+galbula,Baltimore Oriole,Ittero di Baltimora,Turpial de Baltimore,Oriole de Baltimore,Corrupião-laranja,birds
+707,Braunkopf-Kuhstärling,Molothrus+ater,Brown-headed Cowbird,Vaccaro testabruna,Tordo cabecipardo,Vacher à tête brune,Chopim-mulato,birds
+708,Pieperwaldsänger,Seiurus+aurocapilla,Ovenbird,Seiuro,Reinita hornera,Paruline couronnée,Mariquita-de-coroa-ruiva,birds
+709,Drosselwaldsänger,Parkesia+noveboracensis,Northern Waterthrush,Tordo acquaiolo settentrionale,Reinita charquera norteña,Paruline des ruisseaux,Mariquita-boreal,birds
+710,Blauflügel-Waldsänger,Vermivora+cyanoptera,Blue-winged Warbler,Parula aliazzurre,Reinita aliazul,Paruline à ailes bleues,Mariquita-d'asas-azuis,birds
+711,Kletterwaldsänger,Mniotilta+varia,Black-and-white Warbler,Parula bianconera,Reinita trepadora,Paruline noir et blanc,Riscadinha,birds
+712,Weidengelbkehlchen,Geothlypis+trichas,Common Yellowthroat,Golagialla comune,Mascarita común,Paruline masquée,Mariquita-de-mascarilha,birds
+713,Rotschwanz-Waldsänger,Setophaga+ruticilla,American Redstart,Codirosso americano,Candelita norteña,Paruline flamboyante,Mariquita-de-rabo-vermelho,birds
+714,Tigerwaldsänger,Setophaga+tigrina,Cape May Warbler,Parula tigrina,Reinita atigrada,Paruline tigrée,Mariquita-do-cabo-may,birds
+715,Meisenwaldsänger,Setophaga+americana,Northern Parula,Parula settentrionale,Parula norteña,Paruline à collier,Mariquita-azul,birds
+716,Braunkehl-Waldsänger,Setophaga+castanea,Bay-breasted Warbler,Parula pettocastano,Reinita castaña,Paruline à poitrine baie,Mariquita-de-peito-castanho,birds
+717,Fichtenwaldsänger,Setophaga+fusca,Blackburnian Warbler,Parula di Blackburn,Reinita gorjinaranja,Paruline à gorge orangée,Mariquita-papo-de-fogo,birds
+718,Goldwaldsänger,Setophaga+petechia,Yellow Warbler,Parula gialla,Reinita de manglar,Paruline jaune,Mariquita-dos-mangais,birds
+719,Gelbscheitel-Waldsänger,Setophaga+pensylvanica,Chestnut-sided Warbler,Parula fianchicastani,Reinita de Pensilvania,Paruline à flancs marron,Mariquita-de-flancos-castanhos,birds
+720,Streifenwaldsänger,Setophaga+striata,Blackpoll Warbler,Parula striata,Reinita estriada,Paruline rayée,Mariquita-de-perna-clara,birds
+721,Kronenwaldsänger,Setophaga+coronata,Yellow-rumped Warbler,Parula coronata,Reinita coronada,Paruline à croupion jaune,Mariquita-coroada,birds
+722,Kanadawaldsänger,Cardellina+canadensis,Canada Warbler,Parula del Canada,Reinita canadiense,Paruline du Canada,Mariquita-do-canadá,birds
+723,Mönchswaldsänger,Cardellina+pusilla,Wilson's Warbler,Parula di Wilson,Reinita de Wilson,Paruline à calotte noire,Mariquita-de-barrete-preto,birds
+724,Sommerkardinal,Piranga+rubra,Summer Tanager,Tangara estiva,Piranga roja,Piranga vermillon,Sanhaço-de-fogo-migrador,birds
+725,Scharlachkardinal,Piranga+olivacea,Scarlet Tanager,Tangara scarlatta,Piranga escarlata,Piranga écarlate,Sanhaço-d'asa-preta,birds
+726,Rosenbrust-Kernknacker,Pheucticus+ludovicianus,Rose-breasted Grosbeak,Beccogrosso pettorosa,Picogrueso pechirrosado,Cardinal à poitrine rose,Realejo,birds
+727,Indigofink,Passerina+cyanea,Indigo Bunting,Passerina indaco,Azulillo índigo,Passerin indigo,Mariposa-azul,birds
+728,Zwergfledermaus,Pipistrellus+pipistrellus,Common Pipistrelle,Pipistrello nano,Murciélago enano,Pipistrelle commune,Morcego-anão,bats
+729,Mückenfledermaus,Pipistrellus+pygmaeus,Soprano Pipistrelle,Pipistrello pigmeo,Murciélago de Cabrera,Pipistrelle pygmée,Morcego-pigmeu,bats
+730,Rauhautfledermaus,Pipistrellus+nathusii,Nathusius's Pipistrelle,Pipistrello di Nathusius,Murciélago de Nathusius,Pipistrelle de Nathusius,Morcego-de-nathusius,bats
+731,Großer Abendsegler,Nyctalus+noctula,Common Noctule,Nottola comune,Nóctulo mediano,Noctule commune,Morcego-arborícola-grande,bats
+732,Kleiner Abendsegler,Nyctalus+leisleri,Leisler's Bat,Nottola di Leisler,Nóctulo pequeño,Noctule de Leisler,Morcego-arborícola-pequeno,bats
+733,Breitflügelfledermaus,Eptesicus+serotinus,Serotine Bat,Serotino comune,Murciélago hortelano,Sérotine commune,Morcego-hortelão,bats
+734,Wasserfledermaus,Myotis+daubentonii,Daubenton's Bat,Vespertilio di Daubenton,Murciélago ratonero ribereño,Murin de Daubenton,Morcego-de-água,bats
+735,Großes Mausohr,Myotis+myotis,Greater Mouse-eared Bat,Vespertilio maggiore,Murciélago ratonero grande,Grand Murin,Morcego-rato-grande,bats
+736,Fransenfledermaus,Myotis+nattereri,Natterer's Bat,Vespertilio di Natterer,Murciélago ratonero gris,Murin de Natterer,Morcego-de-franja,bats
+737,Kleine Bartfledermaus,Myotis+mystacinus,Whiskered Bat,Vespertilio mustacchino,Murciélago ratonero bigotudo,Murin à moustaches,Morcego-de-bigodes,bats
+738,Braunes Langohr,Plecotus+auritus,Brown Long-eared Bat,Orecchione bruno,Orejudo dorado,Oreillard roux,Morcego-orelhudo-castanho,bats
+739,Mopsfledermaus,Barbastella+barbastellus,Western Barbastelle,Barbastello,Murciélago de bosque,Barbastelle d'Europe,Morcego-negro,bats
+740,Große Hufeisennase,Rhinolophus+ferrumequinum,Greater Horseshoe Bat,Ferro di cavallo maggiore,Murciélago grande de herradura,Grand Rhinolophe,Morcego-de-ferradura-grande,bats
+741,Grünes Heupferd,Tettigonia+viridissima,Great Green Bush-cricket,Cavalletta verde,,Grande Sauterelle verte,,grasshoppers
+742,Zwitscherschrecke,Tettigonia+cantans,Upland Green Bush-cricket,,,Sauterelle cymbalière,,grasshoppers
+743,Gemeine Strauchschrecke,Pholidoptera+griseoaptera,Dark Bush-cricket,,,Decticelle cendrée,,grasshoppers
+744,Roesels Beißschrecke,Roeseliana+roeselii,Roesel's Bush-cricket,,,Decticelle bariolée,,grasshoppers
+745,Punktierte Zartschrecke,Leptophyes+punctatissima,Speckled Bush-cricket,,,Leptophye ponctuée,,grasshoppers
+746,Feldgrille,Gryllus+campestris,Field Cricket,Grillo campestre,Grillo campestre,Grillon champêtre,Grilo-do-campo,grasshoppers
+747,Heimchen,Acheta+domesticus,House Cricket,Grillo domestico,Grillo doméstico,Grillon domestique,Grilo-doméstico,grasshoppers
+748,Waldgrille,Nemobius+sylvestris,Wood Cricket,,,Grillon des bois,,grasshoppers
+749,Weinhähnchen,Oecanthus+pellucens,Italian Tree Cricket,,,Grillon d'Italie,,grasshoppers
+750,Maulwurfsgrille,Gryllotalpa+gryllotalpa,European Mole Cricket,Grillotalpa,Grillo topo,Courtilière commune,Ralo,grasshoppers
+751,Nachtigall-Grashüpfer,Chorthippus+biguttulus,Bow-winged Grasshopper,,,Criquet mélodieux,,grasshoppers
+752,Brauner Grashüpfer,Chorthippus+brunneus,Common Field Grasshopper,,,Criquet duettiste,,grasshoppers
+753,Gemeiner Grashüpfer,Pseudochorthippus+parallelus,Meadow Grasshopper,,,Criquet des pâtures,,grasshoppers
+754,Bunter Grashüpfer,Omocestus+viridulus,Common Green Grasshopper,,,Criquet verdelet,,grasshoppers
+755,Sumpfschrecke,Stethophyma+grossum,Large Marsh Grasshopper,,,Criquet ensanglanté,,grasshoppers

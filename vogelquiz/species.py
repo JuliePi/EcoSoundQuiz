@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from .config import SPECIES_CSV, SPECIES_LISTS_JSON
+from .config import CUSTOM_LISTS_FILE, SPECIES_CSV, SPECIES_LISTS_JSON
 from .i18n import get_language, get_name_mode
 
 species_df = pd.read_csv(SPECIES_CSV, encoding="utf-8-sig")
@@ -39,6 +39,30 @@ for _, _row in species_df.iterrows():
     for _col in NAME_COLUMNS:
         if _info[_col]:
             _LOOKUP.setdefault(_norm(_info[_col]), {**_info, "display_language": _col})
+
+
+# Tiergruppe je Art (Spalte "Gruppe": birds, bats, grasshoppers – so heißen die Gruppen bei
+# Xeno-Canto). Fehlt die Spalte oder ein Eintrag, gilt die Art als Vogel.
+GROUP_COLUMN = "Gruppe"
+_GROUPS: dict[str, str] = {}
+if GROUP_COLUMN in species_df.columns:
+    for _, _row in species_df.iterrows():
+        _g = _cell(_row[GROUP_COLUMN]).lower()
+        if _g and _cell(_row["Wissenschaftlich"]):
+            _GROUPS[_norm(_row["Wissenschaftlich"])] = _g
+
+
+def species_group(scientific) -> str:
+    """'birds', 'bats' oder 'grasshoppers' für einen wissenschaftlichen Namen."""
+    return _GROUPS.get(_norm(scientific), "birds")
+
+
+def bird_species_df() -> pd.DataFrame:
+    """Nur die Vögel der CSV (z.B. für das Zufallsquiz)."""
+    if GROUP_COLUMN not in species_df.columns:
+        return species_df
+    groups = species_df[GROUP_COLUMN].fillna("birds").astype(str).str.strip().str.lower()
+    return species_df[groups.isin(("birds", ""))]
 
 
 def lookup_species(name) -> dict | None:
@@ -93,3 +117,51 @@ def load_species_lists() -> dict:
     if not SPECIES_LISTS_JSON.exists():
         return {}
     return json.loads(SPECIES_LISTS_JSON.read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------ Eigene Listen
+def load_custom_lists() -> dict:
+    """Eigene Listen aus data/user/custom_lists.json: {"Listenname": {"arten": "wiss. Namen, ..."}}."""
+    try:
+        data = json.loads(CUSTOM_LISTS_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {str(k): v for k, v in data.items() if isinstance(v, dict) and v.get("arten")}
+
+
+def save_custom_list(name: str, species_str: str) -> list:
+    """Eigene Liste speichern (gleicher Name = überschreiben). Gibt die nicht gefundenen Namen zurück.
+
+    Gespeichert werden die wissenschaftlichen Namen, damit die Liste in jeder Sprache funktioniert.
+    """
+    mapping, unknown = convert_species_list(species_str)
+    if mapping:
+        lists = load_custom_lists()
+        lists[name] = {"arten": ", ".join(s.replace("+", " ") for s in mapping)}
+        _write_custom_lists(lists)
+    return unknown
+
+
+def delete_custom_list(name: str) -> None:
+    lists = load_custom_lists()
+    lists.pop(name, None)
+    _write_custom_lists(lists)
+
+
+def _write_custom_lists(lists: dict) -> None:
+    CUSTOM_LISTS_FILE.write_text(json.dumps(lists, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def all_species() -> list[dict]:
+    """Alle Arten der CSV für die Übersicht: Anzeigename, wissenschaftlicher Name, Gruppe, Suchtext."""
+    rows, seen = [], set()
+    for _, row in species_df.iterrows():
+        sci = _cell(row["Wissenschaftlich"])
+        if not sci or _norm(sci) in seen:
+            continue
+        seen.add(_norm(sci))
+        info = lookup_species(sci) or {}
+        names = " ".join(_cell(row[c]) for c in NAME_COLUMNS)
+        rows.append({"name": display_name(info) if info else sci, "scientific": sci.replace("+", " "),
+                     "group": species_group(sci), "search": _norm(names)})
+    return sorted(rows, key=lambda r: r["name"].lower())

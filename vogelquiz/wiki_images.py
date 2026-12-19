@@ -17,10 +17,14 @@ import requests
 from bs4 import BeautifulSoup
 
 from .config import BIRD_IMAGE_CACHE
+from .species import species_group
 
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia möchte einen aussagekräftigen User-Agent; namenlose Skripte werden strenger gebremst.
 HEADERS = {"User-Agent": "SoundBirdQuiz/3.6 (private bird sound quiz; Python requests)"}
+
+# Suchwort je Tiergruppe, damit Wikipedia die richtige Seite findet
+SEARCH_SUFFIX = {"birds": "bird", "bats": "bat", "grasshoppers": "Orthoptera"}
 
 PAUSE_BETWEEN_SPECIES = 1.0   # Sekunden
 MAX_RETRIES = 3
@@ -68,7 +72,7 @@ def _download(species: str) -> None:
     data = _api({
         "action": "query",
         "generator": "search",
-        "gsrsearch": f"{species.replace('+', ' ')} bird",
+        "gsrsearch": f"{species.replace('+', ' ')} {SEARCH_SUFFIX.get(species_group(species), 'bird')}",
         "gsrlimit": 1,
         "prop": "pageimages",
         "piprop": "thumbnail|name",

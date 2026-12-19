@@ -1,4 +1,4 @@
-# Sound-BirdQuiz 3.12: Technische Notizen und Änderungen (für Entwickler)
+# Sound-BirdQuiz 3.13: Technische Notizen und Änderungen (für Entwickler)
 
 ## Ordnerstruktur
 
@@ -16,7 +16,7 @@ Vogelquiz/
 │
 ├── data/
 │   ├── Europ_Species_4.csv    ← HIER deine Artenliste rein (Spalten: Deutsch, Wissenschaftlich, Englisch,
-│   │                            Italienisch, Spanisch, Französisch, Portugiesisch)
+│   │                            Italienisch, Spanisch, Französisch, Portugiesisch, Gruppe)
 │   ├── species_lists.json     ← Habitat-/Artengruppen-Listen (früher fest im Code)
 │   └── user/                  ← legt das Programm selbst an
 │       ├── settings.json      ← letzte Quiz-Einstellungen
@@ -61,6 +61,62 @@ Dann:
 
 VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 
+## Neu in 3.13: Mehrere gleichzeitig, eigene Listen, Arten anzeigen, Seeds
+
+- **Spielmodus „Mehrere gleichzeitig“** (`game_mode = "mix"`): pro Runde werden 2–5 Arten aus der Liste ausgelost
+  (oder zufällig 1–5, dann bleibt die Anzahl geheim) und ihre Aufnahmen laufen überlagert. Optional startet jede
+  Aufnahme 0–3 s versetzt (`MIX_MAX_OFFSET` in `views/game.py`). Die Antwortknöpfe sind Ankreuzfelder,
+  „Auswahl prüfen“ (oder Enter) wertet aus: grün = erkannt, gelb mit Ohr = übersehen, rot = falsch angekreuzt.
+  In der Datenbank steht pro gehörter Art eine Zeile (erkannt oder übersehen, dann ist `selected_species` leer).
+  Falsch angekreuzte Arten stehen in der neuen Tabelle `false_alarms`. Statistik, Fehlerarten und Ergebnisseite
+  kommen damit klar (Übersehen zählt nicht als Verwechslung in der Matrix). Spektrogramm/Bild gibt es in diesem
+  Modus nicht, der ©-Tooltip zeigt nach dem Auflösen alle Aufnahmen.
+- **Arten anzeigen:** Knopf neben „Liste auswählen“ (und bei den eigenen Listen). Zeigt alle Arten der CSV mit
+  Suche in allen Sprachen, ein Klick hängt die Art an das Feld an. Code: `views/species_picker.py`.
+- **Eigene Listen** in den Grundeinstellungen: Name + Arten eingeben, speichern, bearbeiten, löschen. Sie stehen in
+  „Neue Einstellungen“ → „Liste auswählen“ → „Eigene Listen“ ganz oben. Gespeichert werden die wissenschaftlichen
+  Namen in `data/user/custom_lists.json`, so funktionieren die Listen in jeder Sprache.
+- **Seed:** jedes Spiel hat einen Seed (6 Ziffern, oben im Quiz, mit Kopierknopf). Aus Seed + Rundennummer wird
+  ausgelost, welche Art(en) und welche Aufnahme kommen (`vogelquiz/seeds.py`). Zusätzlich merkt sich das Quiz in
+  `data/user/seeds.json`, welche Aufnahme (Xeno-Canto-Nummer) in welcher Runde lief. Mit denselben Einstellungen
+  kommen beim Wiederholen genau diese Aufnahmen, auch wenn auf Xeno-Canto inzwischen neue dazugekommen sind.
+  Seed eintragen: „Neue Einstellungen“ → „Seed“ (Uhr-Symbol = zuletzt gespielte Seeds, „Einstellungen dieses
+  Seeds übernehmen“ setzt Arten, Soundtyp und Modus wie damals). Auf der Ergebnisseite startet
+  „Gleiche Runde (Seed …)“ dieselbe Runde nochmal, „Nochmal spielen“ eine neue zufällige.
+  Ein fremder Seed (z.B. von Freunden) funktioniert auch, solange Artenliste und Einstellungen gleich sind.
+- **Neues Design (Stil wie shadcn/ui):** ruhigere, fast neutrale Grautöne, Karten mit dünnem Rand (`ui.card`,
+  `ui.badge`, `ui.stat_tile` in `ui.py`). Die **Ergebnisseite** hat jetzt einen Kopf mit Etiketten (Modus, Artenzahl,
+  Seed), vier Kennzahl-Kacheln, Reiter als „Segmented Control“ statt der Seitenleiste, ein Ring-Diagramm mit der
+  Trefferquote in der Mitte und pro Art einen Balken (schwierigste zuerst) statt des Säulendiagramms.
+- **Pfeiltasten entfernt:** Im Quiz gibt es keine Auswahl per Pfeiltaste mehr. Die Knöpfe oben im Quiz
+  (`ui.flat_button`) können keinen Tastatur-Fokus bekommen, damit Enter nicht versehentlich „Zurück zum Menü“
+  oder „Beenden“ auslöst.
+- **Startmenü bleibt geladen:** `app.py` lässt das Startmenü als unterste Seite liegen und baut es nur bei Wechsel von
+  Sprache oder Farbschema neu. Die Menübilder werden außerdem verkleinert dekodiert (`cache_width=900`). Dadurch
+  laden sie bei der Rückkehr ins Menü nicht jedes Mal neu.
+- **Farbschema** steht in den Grundeinstellungen bei der Sprache („Sprache & Farbschema“).
+- **Dunkles Farbschema** ist ein neutrales Grau mit leichtem Grünstich („Moosgrau“) statt fast Schwarz (`THEMES["dark"]` in `ui.py`).
+- **„Arten anzeigen“** ist dasselbe Bauteil wie „Liste auswählen“ (`ui.menu_button`), damit beide gleich aussehen.
+- **Ergebnis-Reiter in zwei Gruppen:** „Diese Runde“ (Übersicht, Pro Art, Verwechslungen) und „Gesamt“ (Top 3,
+  Analyse, Art-Verlauf, Tagesleistung). **Top 3** zeigt über alle Runden: am häufigsten gehört, am besten und am
+  schlechtesten erkannt. Für beste/schlechteste zählen nur Arten mit mindestens 5 Antworten (`TOP3_MIN_COUNT`
+  in `views/results.py`).
+- **Scrollleisten** in „Neue Einstellungen“ und „Grundeinstellungen“ sind immer sichtbar (`ScrollMode.ALWAYS`).
+- **Erster Start auf Englisch:** Bei einer ganz neuen Installation startet das Quiz auf Englisch (wird sofort in
+  `config.json` gespeichert). Danach gilt die Sprache aus den Grundeinstellungen, auch nach Neustart. Bestehende
+  Installationen ohne gespeicherte Sprache bleiben auf Deutsch (`_first_language` in `i18n.py`).
+- **Hell/Dunkel:** in den Grundeinstellungen unter „Aufnahmen & Anzeige“ → „Farbschema“. Beide Farbsets stehen in
+  `vogelquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
+  Modul-Konstanten in anderen Dateien ablegen. Schrift auf Grün/Rot ist immer `ui.ON_COLOR` (weiß).
+- **Hinweise:** Vor dem Start im Modus „Mehrere gleichzeitig“ erklärt ein Fenster, dass in den Aufnahmen auch Arten im
+  Hintergrund zu hören sein können (mit „Nicht mehr anzeigen“, gespeichert als `hide_mix_hint` in `config.json`).
+  Beim Einschalten von „Bilder anzeigen“ kommt ein Hinweis, dass die Bilder von Wikimedia Commons stammen und nicht
+  immer den richtigen Vogel zeigen.
+- **Seed-Feld** in „Neue Einstellungen“ ist beim Öffnen immer leer (= neue zufällige Runde). Alte Seeds holst du
+  über das Uhr-Symbol daneben zurück.
+- **Neue Standardwerte:** Mindestqualität „ab B“ und maximale Länge „bis 2 Minuten“ (`DEFAULT_MIN_QUALITY`,
+  `DEFAULT_MAX_LENGTH` in `config.py`). Wer in den Grundeinstellungen schon etwas gewählt hat, behält das.
+
 ## Neu in 3.12: Aufnahme-Einstellungen in den Grundeinstellungen
 
 - **Mindestqualität** und **Größe von Spektrogramm/Bild** stehen jetzt in den **Grundeinstellungen** (Zahnrad im Startmenü) unter „Aufnahmen & Anzeige“ und gelten für jedes Quiz. Gespeichert wird sofort beim Auswählen (in `data/user/config.json`).
@@ -86,7 +142,7 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 
 ## Neu in 3.9: mehr Tastenkürzel, Spielmodus „3 Leben“, Level-Rückmeldung
 
-- **Tastenkürzel für beliebig viele Arten:** 1–9 und 0 für die ersten zehn Arten, danach A–Z (zusammen 36). Jeder Knopf zeigt klein seine Taste. Zusätzlich wandert mit den **Pfeiltasten** ein grüner Rahmen über die Knöpfe, **Enter** wählt die markierte Art. Das geht auch bei mehr als 36 Arten.
+- **Tastenkürzel für beliebig viele Arten:** 1–9 und 0 für die ersten zehn Arten, danach A–Z (zusammen 36). Jeder Knopf zeigt klein seine Taste. (Die Auswahl per Pfeiltasten gibt es seit 3.13 nicht mehr.)
 - **Spielmodus „3 Leben“** (unter „Neue Einstellungen“ → Spielmodus): Oben stehen drei Herzen. Jede falsche Antwort und jedes Überspringen kostet ein Herz. Nach dem dritten Fehler wird kurz die Lösung gezeigt, dann geht es automatisch zu den Ergebnissen. Dort steht auch, wie viele Runden du geschafft hast.
 - **Level-Rückmeldung auf der Ergebnisseite:** Neben dem Kreis steht je nach % richtig ein kurzer Spruch und ein kleiner Text, optional mit GIF.
 
@@ -155,6 +211,21 @@ In `data/species_lists.json` einfach einen Eintrag ergänzen, das Menü baut sic
   "Sumpf-/Weidenmeise (Call)": { "arten": "Sumpfmeise, Weidenmeise", "soundtyp": "Call" }
 }
 ```
+
+### Fledermäuse, Heuschrecken und andere Tiergruppen
+
+Die Spalte `Gruppe` in der CSV sagt, in welcher Xeno-Canto-Gruppe eine Art liegt:
+`birds` (Standard, auch wenn die Spalte leer ist oder fehlt), `bats` oder `grasshoppers`.
+Für Nicht-Vögel wird die Gruppe bei der Xeno-Canto-Suche mitgeschickt (`grp:"bats"`),
+und die Wikipedia-Bildsuche sucht mit „bat“ bzw. „Orthoptera“ statt „bird“.
+Das Zufallsquiz im Menü nimmt nur Vögel.
+
+Fledermausrufe sind Ultraschall. WAV-Aufnahmen mit mindestens 96 kHz Abtastrate werden
+deshalb 10-fach verlangsamt abgespielt (wie ein Zeitdehnungs-Detektor). Bereits gedehnte
+oder hörbare Aufnahmen bleiben, wie sie sind. Bei Fledermäusen am besten das Sonogramm anlassen.
+
+Für neue Fledermaus- oder Heuschreckenlisten den Soundtyp auf `"All"` setzen, weil es dort
+kein „Song“/„Call“ wie bei Vögeln gibt (sondern z.B. „echolocation“ oder „calling song“).
 
 ## Als .exe für andere Windows-Laptops
 

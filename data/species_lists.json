@@ -179,7 +179,7 @@
       "name_pt": "Pica-paus"
     },
     "Watvögel": {
-      "arten": "Rotschenkel, Grünschenkel, Flussuferläufer, Waldwasserläufer, Bruchwasserläufer, Dunkler Wasserläufer, Alpenstrandläufer, Sandregenpfeifer",
+      "arten": "Rotschenkel, Grünschenkel, Flussuferläufer, Waldwasserläufer, Bruchwasserläufer, Dunkelwasserläufer, Alpenstrandläufer, Sandregenpfeifer",
       "name_en": "Waders",
       "name_it": "Limicoli",
       "name_es": "Limícolas",
@@ -242,6 +242,26 @@
       "name_fr": "Bruant fou – Bruant zizi (Call)",
       "name_pt": "Cia – Escrevedeira (Call)",
       "soundtyp": "Call"
+    }
+  },
+  "Andere Tiergruppen": {
+    "Fledermäuse Deutschland": {
+      "arten": "Zwergfledermaus, Mückenfledermaus, Rauhautfledermaus, Großer Abendsegler, Kleiner Abendsegler, Breitflügelfledermaus, Wasserfledermaus, Großes Mausohr, Fransenfledermaus, Kleine Bartfledermaus, Braunes Langohr, Mopsfledermaus, Große Hufeisennase",
+      "soundtyp": "All",
+      "name_en": "Bats of Germany",
+      "name_it": "Pipistrelli della Germania",
+      "name_es": "Murciélagos de Alemania",
+      "name_fr": "Chauves-souris d'Allemagne",
+      "name_pt": "Morcegos da Alemanha"
+    },
+    "Heuschrecken Deutschland": {
+      "arten": "Grünes Heupferd, Zwitscherschrecke, Gemeine Strauchschrecke, Roesels Beißschrecke, Punktierte Zartschrecke, Feldgrille, Heimchen, Waldgrille, Weinhähnchen, Maulwurfsgrille, Nachtigall-Grashüpfer, Brauner Grashüpfer, Gemeiner Grashüpfer, Bunter Grashüpfer, Sumpfschrecke",
+      "soundtyp": "All",
+      "name_en": "Grasshoppers & crickets of Germany",
+      "name_it": "Ortotteri della Germania",
+      "name_es": "Saltamontes y grillos de Alemania",
+      "name_fr": "Sauterelles et grillons d'Allemagne",
+      "name_pt": "Gafanhotos e grilos da Alemanha"
     }
   }
 }

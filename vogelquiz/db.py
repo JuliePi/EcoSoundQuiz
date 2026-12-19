@@ -46,6 +46,17 @@ def init_db() -> None:
             )
             """
         )
+        # Modus "Mehrere gleichzeitig": angekreuzte Arten, die gar nicht zu hören waren
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS false_alarms (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id INTEGER,
+                selected_species TEXT,
+                timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
         try:  # sehr alte Datenbanken hatten noch keine session_id
             conn.execute("ALTER TABLE results ADD COLUMN session_id INTEGER")
         except sqlite3.OperationalError:
@@ -56,6 +67,8 @@ def init_db() -> None:
 def next_session_id() -> int:
     with closing(_connect()) as conn:
         last = conn.execute("SELECT MAX(session_id) FROM results").fetchone()[0]
+        last_mix = conn.execute("SELECT MAX(session_id) FROM false_alarms").fetchone()[0]
+    last = max(last or 0, last_mix or 0)
     return (last or 0) + 1
 
 
@@ -67,6 +80,20 @@ def save_result(session_id: int, correct: str, selected: str, is_correct: bool) 
             (session_id, correct, selected, int(is_correct)),
         )
         conn.commit()
+
+
+def save_false_alarm(session_id: int, selected: str) -> None:
+    """Modus "mix": eine Art wurde angekreuzt, war aber nicht in der Aufnahme."""
+    with closing(_connect()) as conn:
+        conn.execute("INSERT INTO false_alarms (session_id, selected_species) VALUES (?, ?)",
+                     (session_id, selected))
+        conn.commit()
+
+
+def session_false_alarms(session_id: int) -> int:
+    with closing(_connect()) as conn:
+        return conn.execute("SELECT COUNT(*) FROM false_alarms WHERE session_id = ?",
+                            (session_id,)).fetchone()[0] or 0
 
 
 def _query(sql: str, params=()) -> pd.DataFrame:
@@ -99,6 +126,17 @@ def species_accuracy_all(min_count: int = 10) -> pd.DataFrame:
         FROM results GROUP BY correct_species HAVING total_count >= ? ORDER BY accuracy ASC
         """,
         (min_count,),
+    )
+
+
+def species_stats_all() -> pd.DataFrame:
+    """Alle Arten über alle Sessions: correct_species, accuracy (%), total_count (wie oft gehört)."""
+    return _query(
+        f"""
+        SELECT {_NORM_SPECIES} AS correct_species, SUM(is_correct) * 100.0 / COUNT(*) AS accuracy,
+               COUNT(*) AS total_count
+        FROM results GROUP BY {_NORM_SPECIES}
+        """
     )
 
 
@@ -159,6 +197,7 @@ def overall_counts() -> tuple[int, int]:
 
 def reset_all() -> None:
     with closing(_connect()) as conn:
+        conn.execute("DELETE FROM false_alarms")
         conn.execute("DELETE FROM results")   # Rekordlisten bleiben, die löscht delete_highscores()
         conn.commit()
 
@@ -185,7 +224,8 @@ def worst_species(n: int = 10, min_count: int = 3) -> pd.DataFrame:
         f"""
         SELECT {_NORM_SPECIES} AS correct_species, REPLACE(LOWER(selected_species), '+', ' ') AS selected,
                COUNT(*) AS n
-        FROM results WHERE is_correct = 0 GROUP BY 1, 2 ORDER BY n DESC
+        FROM results WHERE is_correct = 0 AND COALESCE(selected_species, '') != ''
+        GROUP BY 1, 2 ORDER BY n DESC
         """
     ).drop_duplicates("correct_species")   # pro Art nur die häufigste Verwechslung
     df = df.merge(wrong, on="correct_species", how="left")
