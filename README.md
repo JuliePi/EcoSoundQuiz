@@ -21,7 +21,7 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 
 - **Random recordings:** every question draws a random recording from the huge xeno-canto library, so you learn each species in all its variation instead of memorising single
   recordings
-- **Species coverage:** over 12,000 species worldwide – birds, bats, grasshoppers and crickets, frogs and land mammals
+- **Species coverage:** select from over 12,000 species worldwide, including birds, bats, grasshoppers and crickets, frogs and land mammals
 - **Detailed feedback:** a confusion matrix shows which species you mix up, and you can practise exactly those species, while a progress graph shows how you improve
 - **Sound-alike lists:** ready-made lists of species that are easy to confuse
 - **Language support:** play in English, German, Italian, Spanish, French or Portuguese, or with scientific names
