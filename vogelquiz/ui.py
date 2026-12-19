@@ -217,11 +217,16 @@ def card_title(text, subtitle=None) -> ft.Column:
     return ft.Column(controls, spacing=2, tight=True)
 
 
+def animal_icon(name, size=18, color=None) -> ft.Image:
+    """Eigenes Tiersymbol aus assets/images/icons (bird, frog, grasshopper), bei den Material-Icons fehlen sie."""
+    return ft.Image(src=f"images/icons/{name}.svg", width=size, height=size, color=color or TEXT_MUTED)
+
+
 def badge(text, icon=None, color=None) -> ft.Container:
     """Kleines Etikett mit Rand, z.B. für Spielmodus oder Seed."""
     row = [ft.Text(text, size=12, weight=ft.FontWeight.W_500, color=color or TEXT)]
     if icon:
-        row.insert(0, ft.Icon(icon, size=14, color=color or TEXT_MUTED))
+        row.insert(0, icon if isinstance(icon, ft.Control) else ft.Icon(icon, size=14, color=color or TEXT_MUTED))
     return ft.Container(content=ft.Row(row, spacing=4, tight=True), border=ft.Border.all(1, BORDER),
                         border_radius=999, padding=ft.Padding.symmetric(horizontal=10, vertical=3))
 

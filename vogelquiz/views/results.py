@@ -1,4 +1,5 @@
 """Ergebnis-Seite mit Diagrammen (Diagramme kommen jetzt aus dem Paket flet-charts)."""
+import json
 import random
 
 import flet as ft
@@ -8,7 +9,7 @@ import pandas as pd
 
 from .. import db, plots, ui
 from ..config import RESULT_GIFS_DIR, get_pref, set_pref
-from ..i18n import t
+from ..i18n import get_language, t
 from ..species import convert_species_list, display_name, lookup_species, scientific_key
 from ..state import AppState, QuizSettings
 
@@ -51,19 +52,40 @@ def _level_gif(level: int) -> str | None:
     return f"images/results/level_{level}/{random.choice(files).name}" if files else None
 
 
-def _feedback_card(correct_pct: int, gif: str | None, col=None):
+def _credit_icon(level: int):
+    """©-Zeichen unter dem Levelbild, Bildnachweis beim Drüberfahren (aus assets/images/results/credits.json)."""
+    try:
+        credit = json.loads((RESULT_GIFS_DIR / "credits.json").read_text(encoding="utf-8"))[f"level_{level}"]
+        bird = credit["bird"]   # Artname (wird übersetzt) oder {"de": "...", "en": "..."}
+        bird = (bird.get(get_language()) or bird["de"]) if isinstance(bird, dict) else display_name(bird)
+        text = t("results.credit_text", bird=bird, author=credit["author"], source=credit["source"],
+                 license=credit["license"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return ft.Container(ft.Icon(ft.Icons.COPYRIGHT_OUTLINED, size=18, color=ft.Colors.GREY), padding=8, tooltip=text)
+
+
+def _feedback_card(correct_pct: int, gif: str | None, col=None, compact: bool = False):
+    """Levelbild links, Text rechts daneben (in sehr schmalen Fenstern darunter). compact: kleiner, für "3 Leben"."""
     level = _level(correct_pct)
-    controls = []
-    if gif:
-        controls.append(ft.Image(src=gif, height=180, fit=ft.BoxFit.CONTAIN, border_radius=8))
-    controls += [
+    align = ft.TextAlign.LEFT if gif else ft.TextAlign.CENTER
+    text = ft.Column([
         ui.badge(t("results.level_badge", level=level), ft.Icons.MILITARY_TECH_OUTLINED),
-        ft.Text(t(f"results.level{level}_title"), size=22, weight=ft.FontWeight.BOLD, color=ui.TEXT,
-                text_align=ft.TextAlign.CENTER),
-        ft.Text(t(f"results.level{level}_text"), size=14, color=ui.TEXT_MUTED, text_align=ft.TextAlign.CENTER),
-    ]
-    return ui.card(ft.Column(controls, spacing=10, tight=True, horizontal_alignment=ft.CrossAxisAlignment.CENTER),
-                   padding=24, col=col, alignment=ft.Alignment.CENTER)
+        ft.Text(t(f"results.level{level}_title"), size=18 if compact else 22, weight=ft.FontWeight.BOLD,
+                color=ui.TEXT, text_align=align),
+        ft.Text(t(f"results.level{level}_text"), size=14, color=ui.TEXT_MUTED, text_align=align),
+    ], spacing=10, tight=True,
+        horizontal_alignment=ft.CrossAxisAlignment.START if gif else ft.CrossAxisAlignment.CENTER)
+    if gif:
+        picture = [ft.Image(src=gif, height=160 if compact else 240, fit=ft.BoxFit.CONTAIN, border_radius=8)]
+        credit = _credit_icon(level)
+        text = ft.Row([
+            ft.Column(picture + ([credit] if credit else []), spacing=0, tight=True,
+                      horizontal_alignment=ft.CrossAxisAlignment.CENTER),
+            ft.Container(text, width=210 if compact else 320),
+        ], wrap=True, spacing=24, run_spacing=12, alignment=ft.MainAxisAlignment.CENTER,
+            vertical_alignment=ft.CrossAxisAlignment.CENTER)
+    return ui.card(text, padding=24, col=col, alignment=ft.Alignment.CENTER)
 
 
 def _records_card(page: ft.Page, key: str, score: int, rounds: int, session_id: int, saved: dict):
@@ -127,21 +149,27 @@ def _confusion_card(df: pd.DataFrame):
     return ui.card(ft.Column([ui.card_title(t("results.mixup_title")), *rows], spacing=16), padding=24)
 
 
-def _overview(df: pd.DataFrame, correct: int, wrong: int, gif_for_level, records=None, mix: bool = False):
-    """Nur das, was nicht schon in den Kacheln oben oder in den anderen Reitern steht."""
+def _survived_card(rounds: int):
+    """Modus "3 Leben": wie viele Runden geschafft wurden."""
+    return ui.card(ft.Row([ft.Icon(ft.Icons.FAVORITE, size=22, color=ui.WRONG_TEXT),
+                           ft.Text(t("results.survived", n=rounds), size=18, weight=ft.FontWeight.W_600,
+                                   color=ui.TEXT, expand=True)], spacing=12), padding=24)
+
+
+def _overview(correct: int, wrong: int, gif_for_level, lives_mode: bool = False, records=None):
+    """Level-Rückmeldung (immer ganz links), bei "3 Leben" rechts daneben geschaffte Runden und Rekordliste."""
     total = correct + wrong
     if total == 0:
         return ui.card(ft.Column([ui.card_title(t("results.overview")), _empty(t("results.no_rounds"))]))
     correct_pct = round(correct / total * 100)
-    # Modus "mix": dort wird erkannt oder übersehen, Verwechslungen von Art zu Art gibt es nicht
-    left = [] if mix else [_confusion_card(df)]
-    if records:
-        left.append(records())
-    cards = [_feedback_card(correct_pct, gif_for_level(_level(correct_pct)), col={"xs": 12, "md": 5 if left else 12})]
-    if left:
-        cards.insert(0, ft.Column(left, spacing=16, col={"xs": 12, "md": 7},
-                                  horizontal_alignment=ft.CrossAxisAlignment.STRETCH))
-    return ft.ResponsiveRow(cards, spacing=16, run_spacing=16)
+    gif = gif_for_level(_level(correct_pct))
+    if not lives_mode:
+        return ft.ResponsiveRow([_feedback_card(correct_pct, gif, col=12)])
+    right = [_survived_card(total)] + ([records()] if records else [])
+    return ft.ResponsiveRow([
+        _feedback_card(correct_pct, gif, col={"xs": 12, "lg": 7}, compact=True),
+        ft.Column(right, spacing=16, col={"xs": 12, "lg": 5}, horizontal_alignment=ft.CrossAxisAlignment.STRETCH),
+    ], spacing=16, run_spacing=16)
 
 
 def _accuracy_color(acc: float):
@@ -170,7 +198,7 @@ def _species_list(session_id: int):
     return ui.card(ft.Column([head, ft.Column(rows, spacing=14)], spacing=18), padding=24)
 
 
-def _confusion_matrix(page: ft.Page, df: pd.DataFrame, session_species: list[str]):
+def _confusion_matrix(page: ft.Page, df: pd.DataFrame, session_species: list[str], mix: bool = False):
     matrix = pd.DataFrame(np.zeros((len(session_species),) * 2), index=session_species, columns=session_species)
     df = df[df["selected_species"].astype(bool)] if not df.empty else df   # "übersehen" (Modus mix) ist keine Verwechslung
     if not df.empty:
@@ -183,11 +211,15 @@ def _confusion_matrix(page: ft.Page, df: pd.DataFrame, session_species: list[str
     zoom = ui.info_dialog(page, "Confusion Matrix", ft.Container(
         width=1000, height=800, content=ft.Column([ft.Image(src=png, fit=ft.BoxFit.CONTAIN)],
                                                   scroll=ft.ScrollMode.AUTO)))
+    zoom_button = ui.secondary_button(t("results.zoom"), ft.Icons.ZOOM_IN, lambda e: page.show_dialog(zoom))
+    # Modus "mix": dort wird erkannt oder übersehen, Verwechslungen von Art zu Art gibt es nicht
+    side = ([] if mix else [_confusion_card(df)]) + [ft.Row([zoom_button])]
     return ft.Column([
         _heading(t("results.confusion_title")),
         ft.Text(t("results.confusion_text"), color=ui.TEXT),
         ft.Row([ft.Image(src=png, width=500, height=500),
-                ui.secondary_button(t("results.zoom"), ft.Icons.ZOOM_IN, lambda e: page.show_dialog(zoom))]),
+                ft.Column(side, spacing=16, expand=True, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)],
+               spacing=20, vertical_alignment=ft.CrossAxisAlignment.START),
     ])
 
 
@@ -359,11 +391,11 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     # Reiter in zwei Gruppen: "Diese Runde" (nur das gerade gespielte Quiz) und "Gesamt" (alle Runden)
     pages = [
         (t("results.nav_overview"), ft.Icons.DASHBOARD_OUTLINED,
-         lambda: _overview(df, correct, wrong, gif_for_level,
-                           records if lives_mode and mapping and correct + wrong > 0 else None,
-                           mix=false_alarms is not None)),
+         lambda: _overview(correct, wrong, gif_for_level, lives_mode,
+                           records if lives_mode and mapping else None)),
         (t("results.nav_species"), ft.Icons.BAR_CHART, lambda: _species_list(state.session_id)),
-        (t("results.nav_confusion"), ft.Icons.GRID_ON, in_card(lambda: _confusion_matrix(page, df, session_species))),
+        (t("results.nav_confusion"), ft.Icons.GRID_ON,
+         in_card(lambda: _confusion_matrix(page, df, session_species, mix=false_alarms is not None))),
         (t("results.nav_top3"), ft.Icons.LEADERBOARD_OUTLINED, _top3),
         (t("results.nav_analysis"), ft.Icons.INSIGHTS, in_card(_analysis)),
         (t("results.nav_trend"), ft.Icons.SHOW_CHART, in_card(lambda: _species_over_time(page))),
@@ -433,7 +465,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     mode = settings.game_mode if settings.game_mode in ("free", "lives", "mix") else "free"
     badges = [ui.badge(t(f"results.mode_{mode}"), {"free": ft.Icons.SCHOOL_OUTLINED, "lives": ft.Icons.FAVORITE_BORDER,
                                                     "mix": ft.Icons.LAYERS_OUTLINED}[mode]),
-              ui.badge(t("results.species_count", n=len(mapping)), ft.Icons.FLUTTER_DASH)]
+              ui.badge(t("results.species_count", n=len(mapping)), ui.animal_icon("bird", 14))]
     if seed:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
     # feste Kopfzeile: bleibt beim Scrollen stehen

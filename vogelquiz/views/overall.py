@@ -5,8 +5,7 @@ from .. import db, ui
 from ..config import (get_max_length, get_media_size, get_min_quality, get_xc_api_key, save_xc_api_key,
                       set_pref)
 from ..i18n import LANGUAGES, get_language, get_name_mode, set_language, set_name_mode, t
-from ..species import delete_custom_list, display_list, load_custom_lists, save_custom_list
-from .species_picker import open_species_picker
+from .list_editor import build_list_editor
 
 
 def build_overall(page: ft.Page, refresh=None) -> ft.View:
@@ -127,72 +126,6 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
                                style=ft.ButtonStyle(color=ui.DANGER))],
     )
 
-    # --- Eigene Artenlisten: erscheinen in "Neue Einstellungen" unter "Liste auswählen" ---
-    list_name_field = ft.TextField(label=t("lists.name"), width=240, dense=True)
-    list_species_field = ft.TextField(label=t("lists.species"), helper=t("settings.comma_separated"),
-                                      multiline=True, min_lines=1, max_lines=4, expand=True)
-    lists_column = ft.Column(spacing=2)
-
-    def edit_list(name, entry):
-        def handler(e):
-            list_name_field.value = name
-            list_species_field.value = display_list(entry["arten"])
-            list_name_field.error = list_species_field.error = None
-            page.update()
-        return handler
-
-    def ask_delete_list(name):
-        def confirm(e):
-            delete_custom_list(name)
-            page.pop_dialog()
-            fill_lists()
-            page.update()
-
-        def handler(e):
-            page.show_dialog(ft.AlertDialog(
-                modal=True, title=ft.Text(t("lists.delete_title")),
-                content=ft.Text(t("lists.delete_text", name=name)),
-                actions=[ft.TextButton(t("cancel"), on_click=lambda e: page.pop_dialog()),
-                         ft.TextButton(t("overall.delete"), on_click=confirm, style=ft.ButtonStyle(color=ui.DANGER))]))
-        return handler
-
-    def fill_lists():
-        custom = load_custom_lists()
-        lists_column.controls = [
-            ft.ListTile(
-                dense=True, content_padding=ft.Padding.only(left=4),
-                title=ft.Text(name, weight=ft.FontWeight.BOLD),
-                subtitle=ft.Text(display_list(entry["arten"]), size=12, color=ui.TEXT_MUTED),
-                trailing=ft.Row(tight=True, spacing=0, controls=[
-                    ft.IconButton(icon=ft.Icons.EDIT_OUTLINED, tooltip=t("lists.edit"), on_click=edit_list(name, entry)),
-                    ft.IconButton(icon=ft.Icons.DELETE_OUTLINE, icon_color=ui.DANGER, tooltip=t("overall.delete"),
-                                  on_click=ask_delete_list(name))]),
-            )
-            for name, entry in sorted(custom.items(), key=lambda kv: kv[0].lower())
-        ] or [ft.Text(t("lists.none"), italic=True, color=ui.TEXT_MUTED)]
-
-    def save_list(e):
-        name = (list_name_field.value or "").strip()
-        list_name_field.error = None if name else t("lists.need_name")
-        list_species_field.error = None
-        if not name:
-            page.update()
-            return
-        unknown = save_custom_list(name, list_species_field.value or "")
-        if unknown and len(unknown) == len([p for p in (list_species_field.value or "").split(",") if p.strip()]):
-            list_species_field.error = t("settings.none_found")   # gar nichts erkannt: nicht gespeichert
-            page.update()
-            return
-        if unknown:
-            ui.snack(page, t("settings.ignored", names=", ".join(unknown)))
-        else:
-            ui.snack(page, t("lists.saved", name=name))
-        list_name_field.value = list_species_field.value = ""
-        fill_lists()
-        page.update()
-
-    fill_lists()
-
     def card(*controls):
         return ft.Container(width=640, padding=20, bgcolor=ui.BG_LIGHT, border_radius=12, border=ft.Border.all(1, ui.BORDER),
                             content=ft.Column(list(controls), spacing=12))
@@ -217,13 +150,7 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
                             controls=[quality_dropdown, length_dropdown, size_dropdown])),
                 card(heading(t("lists.title")),
                      ft.Text(t("lists.text"), color=ui.TEXT_MUTED, size=13),
-                     lists_column,
-                     ft.Row([list_name_field,
-                             ui.menu_button(t("settings.show_species"), ft.Icons.MENU_BOOK,
-                                            lambda e: open_species_picker(page, list_species_field))],
-                            wrap=True, spacing=12),
-                     list_species_field,
-                     ft.Row([ui.primary_button(t("lists.save"), ft.Icons.SAVE, save_list)])),
+                     build_list_editor(page)),
                 card(heading("Xeno-Canto"),
                      ft.Text(t("overall.xc_text"), color=ui.TEXT),
                      ft.Row([key_field, ui.primary_button(t("save"), ft.Icons.SAVE, save_key)])),

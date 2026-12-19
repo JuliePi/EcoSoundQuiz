@@ -4,7 +4,7 @@ GIFs (oder Bilder) für die Ergebnisseite. Je nach Prozent richtig wird ein zuf�
   level_2  30–49 %
   level_3  50–69 %
   level_4  70–89 %
-  level_5  ab 90 %      "Du bist ein echter Vogelflüsterer!"
+  level_5  ab 90 %      "Du kennst dich richtig gut mit Arten aus!"
 
 Beispiel: gull.gif nach level_1, flamingos.gif nach level_5. Dateinamen sind egal, mehrere pro Ordner gehen auch.
 Ist ein Ordner leer, erscheint nur der Text.

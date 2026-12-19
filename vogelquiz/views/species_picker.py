@@ -5,7 +5,8 @@ from .. import ui
 from ..i18n import t
 from ..species import all_species
 
-GROUP_ICONS = {"birds": ft.Icons.FLUTTER_DASH, "bats": ft.Icons.NIGHTLIGHT_ROUND, "grasshoppers": ft.Icons.GRASS}
+OWN_ICONS = {"birds": "bird", "frogs": "frog", "grasshoppers": "grasshopper"}    # ui.animal_icon
+GROUP_ICONS = {"bats": ft.Icons.NIGHTLIGHT_ROUND}                                # alle anderen: Pfote
 MAX_SHOWN = 300     # mehr Zeilen auf einmal machen den Dialog träge; die Suche grenzt ein
 
 
@@ -39,7 +40,8 @@ def open_species_picker(page: ft.Page, target: ft.TextField, on_added=None) -> N
         listing.controls = [
             ft.ListTile(
                 dense=True,
-                leading=ft.Icon(GROUP_ICONS.get(r["group"], ft.Icons.PETS), color=ui.TEXT_MUTED, size=18),
+                leading=ui.animal_icon(OWN_ICONS[r["group"]]) if r["group"] in OWN_ICONS
+                else ft.Icon(GROUP_ICONS.get(r["group"], ft.Icons.PETS), color=ui.TEXT_MUTED, size=18),
                 title=ft.Text(r["name"]),
                 subtitle=ft.Text(r["scientific"], italic=True, size=12, color=ui.TEXT_MUTED),
                 trailing=ft.Icon(ft.Icons.CHECK, color=ui.RIGHT_TEXT) if r["name"].lower() in chosen

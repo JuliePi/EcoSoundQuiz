@@ -24,7 +24,8 @@ WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 HEADERS = {"User-Agent": "SoundBirdQuiz/3.6 (private bird sound quiz; Python requests)"}
 
 # Suchwort je Tiergruppe, damit Wikipedia die richtige Seite findet
-SEARCH_SUFFIX = {"birds": "bird", "bats": "bat", "grasshoppers": "Orthoptera"}
+SEARCH_SUFFIX = {"birds": "bird", "bats": "bat", "grasshoppers": "Orthoptera",
+                 "frogs": "frog", "land mammals": "mammal"}
 
 PAUSE_BETWEEN_SPECIES = 1.0   # Sekunden
 MAX_RETRIES = 3

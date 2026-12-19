@@ -72,9 +72,14 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   Modus nicht, der ©-Tooltip zeigt nach dem Auflösen alle Aufnahmen.
 - **Arten anzeigen:** Knopf neben „Liste auswählen“ (und bei den eigenen Listen). Zeigt alle Arten der CSV mit
   Suche in allen Sprachen, ein Klick hängt die Art an das Feld an. Code: `views/species_picker.py`.
-- **Eigene Listen** in den Grundeinstellungen: Name + Arten eingeben, speichern, bearbeiten, löschen. Sie stehen in
-  „Neue Einstellungen“ → „Liste auswählen“ → „Eigene Listen“ ganz oben. Gespeichert werden die wissenschaftlichen
-  Namen in `data/user/custom_lists.json`, so funktionieren die Listen in jeder Sprache.
+- **Hinweis bei wenigen Aufnahmen:** Startet man ein Quiz aus „Neue Einstellungen“ mit Arten unter 10 Aufnahmen (Spalte
+  `Aufnahmen` der CSV, Grenze `FEW_RECORDINGS` in `views/settings.py`), werden sie vor dem Start aufgelistet.
+- **Artenlisten bearbeiten** in den Grundeinstellungen: alle Ordner („Habitate“, „Leicht verwechselbar“ …) und Listen
+  lassen sich ändern, löschen und neu anlegen, Listen auch in einen anderen Ordner verschieben. Code:
+  `views/list_editor.py`, Speichern in `species.py`. Gespeichert werden die wissenschaftlichen Namen, so funktionieren
+  die Listen in jeder Sprache. „Eigene Listen“ liegen in `data/user/custom_lists.json`, geänderte Standardlisten in
+  `data/user/species_lists.json` (ersetzt dann `data/species_lists.json`). Wer Standardlisten geändert hat, bekommt
+  neue Listen aus einem Update über „Standardlisten wiederherstellen“; Selbstangelegtes bleibt dabei erhalten.
 - **Seed:** jedes Spiel hat einen Seed (6 Ziffern, oben im Quiz, mit Kopierknopf). Aus Seed + Rundennummer wird
   ausgelost, welche Art(en) und welche Aufnahme kommen (`vogelquiz/seeds.py`). Zusätzlich merkt sich das Quiz in
   `data/user/seeds.json`, welche Aufnahme (Xeno-Canto-Nummer) in welcher Runde lief. Mit denselben Einstellungen
@@ -86,8 +91,11 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 - **Neues Design (Stil wie shadcn/ui):** ruhigere, fast neutrale Grautöne, Karten mit dünnem Rand (`ui.card`,
   `ui.badge`, `ui.stat_tile` in `ui.py`). Die **Ergebnisseite** hat jetzt einen Kopf mit Etiketten (Modus, Artenzahl,
   Seed), vier Kennzahl-Kacheln, Reiter als „Segmented Control“ statt der Seitenleiste, pro Art einen
-  Balken (schwierigste zuerst) statt des Säulendiagramms. Die Übersicht zeigt nur, was nicht schon in den Kacheln
-  steht: die häufigste Verwechslung der Runde, die Level-Rückmeldung und (3 Leben) die Rekordliste.
+  Balken (schwierigste zuerst) statt des Säulendiagramms. Die Übersicht zeigt die Level-Rückmeldung, bei
+  „3 Leben“ rechts daneben die geschafften Runden und die Rekordliste. Die häufigste Verwechslung der Runde steht
+  im Reiter „Verwechslungen“ neben der Matrix.
+- **Arten-Feld startet leer:** Nach dem Programmstart steht in „Neue Einstellungen“ keine Art. Sobald gespielt wurde,
+  ist das letzte Quiz vorausgefüllt. „Quiz mit vorherigen Einstellungen“ merkt sich die Arten weiterhin.
 - **Feste Kopfzeile:** Im Quiz, auf der Ergebnisseite und in den Grundeinstellungen scrollt nur der Inhalt darunter.
 - **Pfeiltasten entfernt:** Im Quiz gibt es keine Auswahl per Pfeiltaste mehr. Die Knöpfe oben im Quiz
   (`ui.flat_button`) können keinen Tastatur-Fokus bekommen, damit Enter nicht versehentlich „Zurück zum Menü“
@@ -151,9 +159,9 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 |---|---|---|
 | 1 | unter 30 | Da waren wohl deine Ohren verstopft! |
 | 2 | 30–49 | Ein paar Töne sind schon angekommen. |
-| 3 | 50–69 | Solide! Die Vögel werden langsam zu Bekannten. |
+| 3 | 50–69 | Solide! Die Arten werden langsam zu Bekannten. |
 | 4 | 70–89 | Starke Ohren! |
-| 5 | ab 90 | Du bist ein echter Vogelflüsterer! |
+| 5 | ab 90 | Du kennst dich richtig gut mit Arten aus! |
 
 GIFs legst du in `assets/images/results/level_1/` bis `level_5/` (Dateiname egal, mehrere pro Ordner werden zufällig gewählt). Ist ein Ordner leer, erscheint nur der Text. Sprüche und Texte stehen in `vogelquiz/i18n.py` unter `results.level1_title` bis `results.level5_text`, die Prozentgrenzen in `vogelquiz/views/results.py` (`LEVELS`).
 
@@ -202,7 +210,8 @@ Außerdem behobene Fehler aus der alten Version:
 
 ## Neue Listen hinzufügen
 
-In `data/species_lists.json` einfach einen Eintrag ergänzen, das Menü baut sich automatisch:
+Im Programm geht das über die Grundeinstellungen. Für alle (mit dem nächsten Release) in
+`data/species_lists.json` einen Eintrag ergänzen (am besten 10 Arten je Liste, bei „Leicht verwechselbar“ nur die zwei Arten des Paars), das Menü baut sich automatisch:
 
 ```json
 "Artengruppe": {
@@ -216,9 +225,9 @@ In `data/species_lists.json` einfach einen Eintrag ergänzen, das Menü baut sic
 ### Fledermäuse, Heuschrecken und andere Tiergruppen
 
 Die Spalte `Gruppe` in der CSV sagt, in welcher Xeno-Canto-Gruppe eine Art liegt:
-`birds` (Standard, auch wenn die Spalte leer ist oder fehlt), `bats` oder `grasshoppers`.
+`birds` (Standard, auch wenn die Spalte leer ist oder fehlt), `bats`, `grasshoppers`, `frogs` oder `land mammals`.
 Für Nicht-Vögel wird die Gruppe bei der Xeno-Canto-Suche mitgeschickt (`grp:"bats"`),
-und die Wikipedia-Bildsuche sucht mit „bat“ bzw. „Orthoptera“ statt „bird“.
+und die Wikipedia-Bildsuche sucht mit „bat“, „Orthoptera“, „frog“ bzw. „mammal“ statt „bird“.
 Das Zufallsquiz im Menü nimmt nur Vögel.
 
 Fledermausrufe sind Ultraschall. WAV-Aufnahmen mit mindestens 96 kHz Abtastrate werden

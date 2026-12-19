@@ -3,8 +3,8 @@ import json
 
 import pandas as pd
 
-from .config import CUSTOM_LISTS_FILE, SPECIES_CSV, SPECIES_LISTS_JSON
-from .i18n import get_language, get_name_mode
+from .config import CUSTOM_LISTS_FILE, SPECIES_CSV, SPECIES_LISTS_JSON, USER_LISTS_FILE
+from .i18n import get_language, get_name_mode, t
 
 species_df = pd.read_csv(SPECIES_CSV, encoding="utf-8-sig")
 
@@ -41,7 +41,7 @@ for _, _row in species_df.iterrows():
             _LOOKUP.setdefault(_norm(_info[_col]), {**_info, "display_language": _col})
 
 
-# Tiergruppe je Art (Spalte "Gruppe": birds, bats, grasshoppers – so heißen die Gruppen bei
+# Tiergruppe je Art (Spalte "Gruppe": birds, bats, grasshoppers, frogs, land mammals – so heißen die Gruppen bei
 # Xeno-Canto). Fehlt die Spalte oder ein Eintrag, gilt die Art als Vogel.
 GROUP_COLUMN = "Gruppe"
 _GROUPS: dict[str, str] = {}
@@ -53,8 +53,21 @@ if GROUP_COLUMN in species_df.columns:
 
 
 def species_group(scientific) -> str:
-    """'birds', 'bats' oder 'grasshoppers' für einen wissenschaftlichen Namen."""
+    """'birds', 'bats', 'grasshoppers', 'frogs' oder 'land mammals' für einen wissenschaftlichen Namen."""
     return _GROUPS.get(_norm(scientific), "birds")
+
+
+# Zahl der Aufnahmen auf Xeno-Canto je Art (Spalte "Aufnahmen", darf auch fehlen)
+RECORDINGS_COLUMN = "Aufnahmen"
+_RECORDINGS: dict[str, int] = {}
+if RECORDINGS_COLUMN in species_df.columns:
+    _counts = pd.to_numeric(species_df[RECORDINGS_COLUMN], errors="coerce")
+    _RECORDINGS = {_norm(sci): int(n) for sci, n in zip(species_df["Wissenschaftlich"], _counts) if pd.notna(n)}
+
+
+def recording_count(scientific) -> int | None:
+    """So viele Aufnahmen gibt es auf Xeno-Canto, None wenn es nicht in der CSV steht."""
+    return _RECORDINGS.get(_norm(scientific))
 
 
 def bird_species_df() -> pd.DataFrame:
@@ -109,47 +122,76 @@ def convert_species_list(species_str: str) -> tuple[dict, list]:
     return mapping, unknown
 
 
-def load_species_lists() -> dict:
-    """Vordefinierte Listen aus data/species_lists.json.
-
-    Aufbau: {"Kategorie": {"Listenname": {"arten": "...", "name_en": "...", "soundtyp": "...", "other": "..."}}}
-    """
-    if not SPECIES_LISTS_JSON.exists():
-        return {}
-    return json.loads(SPECIES_LISTS_JSON.read_text(encoding="utf-8"))
+# ------------------------------------------------------------ Artenlisten
+# Aufbau: {"Ordner": {"Listenname": {"arten": "...", "name_en": "...", "soundtyp": "...", "other": "..."}}}
+# Mitgeliefert wird data/species_lists.json. Ändert man diese Listen in den Grundeinstellungen, liegt die eigene
+# Fassung in data/user/species_lists.json und ersetzt sie. Der Ordner "Eigene Listen" hat eine eigene Datei.
+MY_LISTS = "Eigene Listen"
 
 
-# ------------------------------------------------------------ Eigene Listen
-def load_custom_lists() -> dict:
-    """Eigene Listen aus data/user/custom_lists.json: {"Listenname": {"arten": "wiss. Namen, ..."}}."""
+def _read_json(path) -> dict | None:
+    """Inhalt der Datei, None wenn sie fehlt oder kaputt ist."""
     try:
-        data = json.loads(CUSTOM_LISTS_FILE.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {}
-    return {str(k): v for k, v in data.items() if isinstance(v, dict) and v.get("arten")}
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
 
 
-def save_custom_list(name: str, species_str: str) -> list:
-    """Eigene Liste speichern (gleicher Name = überschreiben). Gibt die nicht gefundenen Namen zurück.
-
-    Gespeichert werden die wissenschaftlichen Namen, damit die Liste in jeder Sprache funktioniert.
-    """
-    mapping, unknown = convert_species_list(species_str)
-    if mapping:
-        lists = load_custom_lists()
-        lists[name] = {"arten": ", ".join(s.replace("+", " ") for s in mapping)}
-        _write_custom_lists(lists)
-    return unknown
+def _write_json(path, data: dict) -> None:
+    tmp = path.with_suffix(".tmp")   # erst fertig schreiben, dann ersetzen: so geht bei einem Absturz nichts verloren
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
-def delete_custom_list(name: str) -> None:
-    lists = load_custom_lists()
-    lists.pop(name, None)
-    _write_custom_lists(lists)
+def _only_lists(lists) -> dict:
+    """Nur gültige Einträge, falls jemand die Datei von Hand geändert hat."""
+    lists = lists if isinstance(lists, dict) else {}
+    return {str(k): v for k, v in lists.items() if isinstance(v, dict) and v.get("arten")}
 
 
-def _write_custom_lists(lists: dict) -> None:
-    CUSTOM_LISTS_FILE.write_text(json.dumps(lists, ensure_ascii=False, indent=2), encoding="utf-8")
+def lists_changed() -> bool:
+    """Wurden die Standardlisten schon einmal geändert?"""
+    return USER_LISTS_FILE.exists()
+
+
+def load_lists() -> dict:
+    """Alle Ordner mit ihren Listen, "Eigene Listen" zuerst."""
+    main = _read_json(USER_LISTS_FILE)
+    if main is None:            # nichts geändert (oder eigene Datei kaputt)
+        main = _read_json(SPECIES_LISTS_JSON) or {}
+    own = _only_lists(_read_json(CUSTOM_LISTS_FILE))
+    return {MY_LISTS: dict(sorted(own.items(), key=lambda kv: kv[0].lower())),
+            **{str(k): _only_lists(v) for k, v in main.items() if k != MY_LISTS}}
+
+
+def save_lists(folders: dict) -> None:
+    """Speichert nur, was sich geändert hat. So bleiben unveränderte Standardlisten bei Updates aktuell."""
+    old = load_lists()
+    if folders[MY_LISTS] != old[MY_LISTS]:
+        _write_json(CUSTOM_LISTS_FILE, folders[MY_LISTS])
+    main = {k: v for k, v in folders.items() if k != MY_LISTS}
+    if list(main.items()) != [(k, v) for k, v in old.items() if k != MY_LISTS]:
+        _write_json(USER_LISTS_FILE, main)
+
+
+def restore_standard_lists() -> None:
+    """Standardlisten wie mitgeliefert. Selbst angelegte Ordner und Listen bleiben."""
+    folders = load_lists()
+    for folder, lists in (_read_json(SPECIES_LISTS_JSON) or {}).items():
+        folders[folder] = {**lists, **{n: e for n, e in folders.get(folder, {}).items() if n not in lists}}
+    save_lists(folders)
+
+
+def folder_title(folder: str) -> str:
+    """Ordnername in der Spielsprache (selbst angelegte Ordner heißen überall gleich)."""
+    return t("settings.my_lists") if folder == MY_LISTS else t(f"cat:{folder}", default=folder)
+
+
+def list_title(name: str, entry: dict) -> str:
+    """Listenname in der Spielsprache (name_en, name_it, ...), sonst Englisch, sonst wie gespeichert."""
+    lang = get_language()
+    return name if lang == "de" else entry.get(f"name_{lang}") or entry.get("name_en") or name
 
 
 def all_species() -> list[dict]:

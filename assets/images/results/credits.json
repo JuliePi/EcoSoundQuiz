@@ -1,0 +1,51 @@
+{
+  "level_1": {
+    "bird": "Habichtskauz",
+    "author": "Erik_Karits",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "url": "https://pixabay.com/de/photos/tier-tiere-jagen-9074277/"
+  },
+  "level_2": {
+    "bird": {
+      "de": "Eule in einer Baumhöhle (vermutlich Sperlingskauz)",
+      "en": "Owl in a tree hollow (probably Eurasian Pygmy Owl)",
+      "it": "Gufo nella cavità di un albero (probabilmente Civetta nana)",
+      "es": "Búho en el hueco de un árbol (probablemente Mochuelo chico)",
+      "fr": "Chouette dans une cavité d'arbre (probablement Chevêchette d'Europe)",
+      "pt": "Coruja na cavidade de uma árvore (provavelmente Mocho-anão)"
+    },
+    "author": "Erik_Karits",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "url": "https://pixabay.com/de/photos/natur-tier-tierischer-fl%C3%BCgel-9530854/"
+  },
+  "level_3": {
+    "bird": "Kleiber",
+    "author": "Wildphoto1",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "url": "https://pixabay.com/de/photos/vogel-kleiber-natur-tier-federn-7669834/"
+  },
+  "level_4": {
+    "bird": "Waldohreule",
+    "author": "Wildphoto1",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "url": "https://pixabay.com/de/photos/eule-vogel-tier-tierwelt-raubvogel-7703418/"
+  },
+  "level_5": {
+    "bird": {
+      "de": "Rohrsänger",
+      "en": "Reed warblers",
+      "it": "Cannaiole",
+      "es": "Carriceros",
+      "fr": "Rousserolles",
+      "pt": "Rouxinóis-dos-caniços"
+    },
+    "author": "Wildphoto1",
+    "source": "Pixabay",
+    "license": "Pixabay Content License",
+    "url": "https://pixabay.com/de/photos/v%C3%B6gel-rohrs%C3%A4nger-walds%C3%A4nger-schilf-7344512/"
+  }
+}

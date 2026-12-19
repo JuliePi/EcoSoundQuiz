@@ -7,7 +7,11 @@ from .config import SETTINGS_FILE
 
 @dataclass
 class QuizSettings:
-    species_list: str = "Blaumeise, Kohlmeise"
+    # Wurde seit dem Programmstart schon gespielt? Erst dann werden die Arten im Formular vorausgefüllt.
+    # (ohne Typangabe, dadurch kein Feld und nicht in settings.json)
+    played_this_run = False
+
+    species_list: str = ""
     sound_type: str = ""          # "" = alle, sonst z.B. "Call", "Song", "Flight call"
     show_images: bool = False
     show_spectrogram: bool = True

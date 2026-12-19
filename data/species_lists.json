@@ -1,7 +1,7 @@
 {
   "Habitate": {
     "Alpine Zone": {
-      "arten": "Alpendohle, Mauerläufer, Bergpieper, Taigabirkenzeisig, Hausrotschwanz, Alpenbraunelle",
+      "arten": "Alpendohle, Mauerläufer, Bergpieper, Taigabirkenzeisig, Hausrotschwanz, Alpenbraunelle, Ringdrossel, Schneesperling, Steinadler, Alpenschneehuhn",
       "name_en": "Alpine zone",
       "name_it": "Zona alpina",
       "name_es": "Zona alpina",
@@ -17,7 +17,7 @@
       "name_pt": "Floresta ripícola"
     },
     "Feuchtgebiet Binnenland": {
-      "arten": "Bartmeise, Sumpfrohrsänger, Schilfrohrsänger, Eisvogel, Rohrammer, Teichrohrsänger, Zwergtaucher, Waldwasserläufer, Kiebitz",
+      "arten": "Bartmeise, Sumpfrohrsänger, Schilfrohrsänger, Eisvogel, Rohrammer, Teichrohrsänger, Zwergtaucher, Waldwasserläufer, Kiebitz, Wasserralle",
       "name_en": "Inland wetland",
       "name_it": "Zone umide interne",
       "name_es": "Humedales interiores",
@@ -25,7 +25,7 @@
       "name_pt": "Zonas húmidas interiores"
     },
     "Küste (typische Arten)": {
-      "arten": "Austernfischer, Silbermöwe, Sandregenpfeifer, Brandgans, Lachmöwe, Alpenstrandläufer, Rotschenkel, Eiderente",
+      "arten": "Austernfischer, Silbermöwe, Sandregenpfeifer, Brandgans, Lachmöwe, Alpenstrandläufer, Rotschenkel, Eiderente, Küstenseeschwalbe, Säbelschnäbler",
       "name_en": "Coast (typical species)",
       "name_it": "Costa (specie tipiche)",
       "name_es": "Costa (especies típicas)",
@@ -33,7 +33,7 @@
       "name_pt": "Costa (espécies típicas)"
     },
     "Laubwald": {
-      "arten": "Blaumeise, Rotkehlchen, Singdrossel, Zaunkönig, Waldlaubsänger, Trauerschnäpper, Kohlmeise, Buntspecht, Gimpel, Zilpzalp, Mönchsgrasmücke, Kleiber",
+      "arten": "Blaumeise, Rotkehlchen, Singdrossel, Zaunkönig, Waldlaubsänger, Kohlmeise, Buntspecht, Zilpzalp, Mönchsgrasmücke, Kleiber",
       "name_en": "Deciduous forest",
       "name_it": "Bosco di latifoglie",
       "name_es": "Bosque caducifolio",
@@ -41,7 +41,7 @@
       "name_pt": "Floresta caducifólia"
     },
     "Nadelwald": {
-      "arten": "Tannenmeise, Haubenmeise, Erlenzeisig, Fichtenkreuzschnabel, Waldbaumläufer, Wintergoldhähnchen",
+      "arten": "Tannenmeise, Haubenmeise, Erlenzeisig, Fichtenkreuzschnabel, Waldbaumläufer, Wintergoldhähnchen, Sommergoldhähnchen, Gimpel, Tannenhäher, Sperlingskauz",
       "name_en": "Coniferous forest",
       "name_it": "Bosco di conifere",
       "name_es": "Bosque de coníferas",
@@ -49,7 +49,7 @@
       "name_pt": "Floresta de coníferas"
     },
     "Offenland/Agrarlandschaft": {
-      "arten": "Feldlerche, Rebhuhn, Neuntöter, Schwarzkehlchen, Dorngrasmücke, Grauammer, Goldammer, Feldsperling, Mäusebussard",
+      "arten": "Feldlerche, Rebhuhn, Neuntöter, Schwarzkehlchen, Dorngrasmücke, Grauammer, Goldammer, Feldsperling, Mäusebussard, Wachtel",
       "name_en": "Open farmland",
       "name_it": "Campagna aperta/agricola",
       "name_es": "Campo abierto/agrícola",
@@ -57,7 +57,7 @@
       "name_pt": "Campo aberto/agrícola"
     },
     "Siedlung": {
-      "arten": "Haussperling, Hausrotschwanz, Blaumeise, Bachstelze, Kohlmeise, Amsel, Feldsperling, Grünfink, Star, Buchfink, Elster",
+      "arten": "Haussperling, Hausrotschwanz, Blaumeise, Bachstelze, Kohlmeise, Amsel, Grünfink, Star, Buchfink, Elster",
       "name_en": "Towns & villages",
       "name_it": "Città e paesi",
       "name_es": "Pueblos y ciudades",
@@ -67,23 +67,23 @@
   },
   "Artengruppe": {
     "Ammern": {
-      "arten": "Goldammer, Grauammer, Zippammer, Zaunammer",
+      "arten": "Goldammer, Grauammer, Zippammer, Zaunammer, Rohrammer, Ortolan, Kappenammer, Zwergammer, Schneeammer, Spornammer",
       "name_en": "Buntings",
       "name_it": "Zigoli",
       "name_es": "Escribanos",
       "name_fr": "Bruants",
       "name_pt": "Escrevedeiras"
     },
-    "Drosseln": {
-      "arten": "Singdrossel, Ringdrossel, Amsel, Misteldrossel",
-      "name_en": "Thrushes",
-      "name_it": "Tordi",
-      "name_es": "Zorzales",
-      "name_fr": "Grives",
-      "name_pt": "Tordos"
+    "Drosseln & Nachtigallen": {
+      "arten": "Singdrossel, Ringdrossel, Amsel, Misteldrossel, Wacholderdrossel, Rotdrossel, Rotkehlchen, Nachtigall, Sprosser, Blaukehlchen",
+      "name_en": "Thrushes & nightingales",
+      "name_it": "Tordi e usignoli",
+      "name_es": "Zorzales y ruiseñores",
+      "name_fr": "Grives et rossignols",
+      "name_pt": "Tordos e rouxinóis"
     },
     "Enten": {
-      "arten": "Stockente, Krickente, Knäkente, Reiherente, Schnatterente, Löffelente, Pfeifente, Tafelente, Schellente",
+      "arten": "Stockente, Krickente, Knäkente, Reiherente, Schnatterente, Löffelente, Pfeifente, Tafelente, Schellente, Spießente",
       "name_en": "Ducks",
       "name_it": "Anatre",
       "name_es": "Patos",
@@ -91,7 +91,7 @@
       "name_pt": "Patos"
     },
     "Eulen": {
-      "arten": "Waldkauz, Waldohreule, Uhu, Sperlingskauz, Raufußkauz, Schleiereule",
+      "arten": "Waldkauz, Waldohreule, Uhu, Sperlingskauz, Raufußkauz, Schleiereule, Steinkauz, Zwergohreule, Habichtskauz, Sumpfohreule",
       "name_en": "Owls",
       "name_it": "Gufi e civette",
       "name_es": "Búhos y lechuzas",
@@ -99,71 +99,71 @@
       "name_pt": "Corujas e mochos"
     },
     "Greifvögel": {
-      "arten": "Sperber, Turmfalke, Mäusebussard, Habicht, Rotmilan, Rohrweihe",
+      "arten": "Sperber, Turmfalke, Mäusebussard, Habicht, Rotmilan, Rohrweihe, Schwarzmilan, Wanderfalke, Baumfalke, Seeadler",
       "name_en": "Birds of prey",
       "name_it": "Rapaci",
       "name_es": "Rapaces",
       "name_fr": "Rapaces",
       "name_pt": "Aves de rapina"
     },
-    "Laubsänger": {
-      "arten": "Zilpzalp, Fitis, Waldlaubsänger, Berglaubsänger",
-      "name_en": "Leaf warblers",
-      "name_it": "Luì",
-      "name_es": "Mosquiteros",
-      "name_fr": "Pouillots",
-      "name_pt": "Felosas"
+    "Laubsänger & Goldhähnchen": {
+      "arten": "Zilpzalp, Fitis, Waldlaubsänger, Berglaubsänger, Iberienzilpzalp, Grünlaubsänger, Gelbbrauen-Laubsänger, Balkanlaubsänger, Wintergoldhähnchen, Sommergoldhähnchen",
+      "name_en": "Leaf warblers & kinglets",
+      "name_it": "Luì e regoli",
+      "name_es": "Mosquiteros y reyezuelos",
+      "name_fr": "Pouillots et roitelets",
+      "name_pt": "Felosas e estrelinhas"
     },
     "Meisen": {
-      "arten": "Blaumeise, Kohlmeise, Sumpfmeise, Weidenmeise, Tannenmeise, Schwanzmeise, Haubenmeise",
+      "arten": "Blaumeise, Kohlmeise, Sumpfmeise, Weidenmeise, Tannenmeise, Schwanzmeise, Haubenmeise, Beutelmeise, Bartmeise",
       "name_en": "Tits",
       "name_it": "Cince",
       "name_es": "Carboneros",
       "name_fr": "Mésanges",
       "name_pt": "Chapins"
     },
-    "Mitteleuropäische Grasmücken": {
-      "arten": "Mönchsgrasmücke, Gartengrasmücke, Klappergrasmücke, Dorngrasmücke, Sperbergrasmücke",
-      "name_en": "Central European Sylvia warblers",
-      "name_it": "Silvie dell'Europa centrale",
-      "name_es": "Currucas de Europa central",
-      "name_fr": "Fauvettes d'Europe centrale",
-      "name_pt": "Toutinegras da Europa Central"
+    "Grasmücken": {
+      "arten": "Mönchsgrasmücke, Gartengrasmücke, Klappergrasmücke, Dorngrasmücke, Sperbergrasmücke, Samtkopf-Grasmücke, Provencegrasmücke, Weißbart-Grasmücke, Orpheusgrasmücke, Brillengrasmücke",
+      "name_en": "Sylvia warblers",
+      "name_it": "Silvie",
+      "name_es": "Currucas",
+      "name_fr": "Fauvettes",
+      "name_pt": "Toutinegras"
     },
     "Möwen": {
-      "arten": "Silbermöwe, Lachmöwe, Heringsmöwe, Mantelmöwe, Sturmmöwe",
+      "arten": "Silbermöwe, Lachmöwe, Heringsmöwe, Mantelmöwe, Sturmmöwe, Mittelmeermöwe, Schwarzkopfmöwe, Steppenmöwe, Zwergmöwe, Dreizehenmöwe",
       "name_en": "Gulls",
       "name_it": "Gabbiani",
       "name_es": "Gaviotas",
       "name_fr": "Goélands et mouettes",
       "name_pt": "Gaivotas"
     },
-    "Pieper": {
-      "arten": "Baumpieper, Wiesenpieper, Bergpieper, Rotkehlpieper, Brachpieper, Waldpieper",
-      "name_en": "Pipits",
-      "name_it": "Pispole",
-      "name_es": "Bisbitas",
-      "name_fr": "Pipits",
-      "name_pt": "Petinhas"
+    "Pieper & Stelzen": {
+      "arten": "Baumpieper, Wiesenpieper, Bergpieper, Rotkehlpieper, Brachpieper, Waldpieper, Strandpieper, Bachstelze, Gebirgsstelze, Schafstelze",
+      "name_en": "Pipits & wagtails",
+      "name_it": "Pispole e ballerine",
+      "name_es": "Bisbitas y lavanderas",
+      "name_fr": "Pipits et bergeronnettes",
+      "name_pt": "Petinhas e alvéolas"
     },
-    "Rohrsänger": {
-      "arten": "Teichrohrsänger, Sumpfrohrsänger, Drosselrohrsänger, Schilfrohrsänger",
-      "name_en": "Reed warblers",
-      "name_it": "Cannaiole",
-      "name_es": "Carriceros",
-      "name_fr": "Rousserolles",
-      "name_pt": "Rouxinóis-dos-caniços"
+    "Rohrsänger, Schwirle & Spötter": {
+      "arten": "Teichrohrsänger, Sumpfrohrsänger, Drosselrohrsänger, Schilfrohrsänger, Seggenrohrsänger, Feldschwirl, Rohrschwirl, Schlagschwirl, Gelbspötter, Orpheusspötter",
+      "name_en": "Reed, grasshopper & Hippolais warblers",
+      "name_it": "Cannaiole, locustelle e canapini",
+      "name_es": "Carriceros, buscarlas y zarceros",
+      "name_fr": "Rousserolles, locustelles et hypolaïs",
+      "name_pt": "Rouxinóis-dos-caniços, felosas-malhadas e felosas-poliglotas"
     },
-    "Schnäpper": {
-      "arten": "Trauerschnäpper, Grauschnäpper, Halsbandschnäpper, Zwergschnäpper",
-      "name_en": "Flycatchers",
-      "name_it": "Pigliamosche",
-      "name_es": "Papamoscas",
-      "name_fr": "Gobemouches",
-      "name_pt": "Papa-moscas"
+    "Schnäpper, Rotschwänze & Schmätzer": {
+      "arten": "Trauerschnäpper, Grauschnäpper, Halsbandschnäpper, Zwergschnäpper, Hausrotschwanz, Gartenrotschwanz, Braunkehlchen, Schwarzkehlchen, Steinschmätzer, Steinrötel",
+      "name_en": "Flycatchers, redstarts & chats",
+      "name_it": "Pigliamosche, codirossi e saltimpali",
+      "name_es": "Papamoscas, colirrojos y tarabillas",
+      "name_fr": "Gobemouches, rougequeues et traquets",
+      "name_pt": "Papa-moscas, rabirruivos e cartaxos"
     },
     "Singvogelzug": {
-      "arten": "Buchfink, Bergfink, Heckenbraunelle, Singdrossel, Rotdrossel, Feldlerche, Wacholderdrossel, Heidelerche, Haubenlerche, Baumpieper, Wiesenpieper, Erlenzeisig",
+      "arten": "Buchfink, Bergfink, Singdrossel, Rotdrossel, Feldlerche, Wacholderdrossel, Heidelerche, Baumpieper, Wiesenpieper, Erlenzeisig",
       "name_en": "Songbird migration",
       "name_it": "Migrazione dei passeriformi",
       "name_es": "Migración de paseriformes",
@@ -171,7 +171,7 @@
       "name_pt": "Migração de passeriformes"
     },
     "Spechte": {
-      "arten": "Buntspecht, Kleinspecht, Schwarzspecht, Weißrückenspecht, Dreizehenspecht, Grünspecht, Grauspecht, Mittelspecht",
+      "arten": "Buntspecht, Kleinspecht, Schwarzspecht, Weißrückenspecht, Dreizehenspecht, Grünspecht, Grauspecht, Mittelspecht, Blutspecht, Wendehals",
       "name_en": "Woodpeckers",
       "name_it": "Picchi",
       "name_es": "Pájaros carpinteros",
@@ -179,7 +179,7 @@
       "name_pt": "Pica-paus"
     },
     "Watvögel": {
-      "arten": "Rotschenkel, Grünschenkel, Flussuferläufer, Waldwasserläufer, Bruchwasserläufer, Dunkelwasserläufer, Alpenstrandläufer, Sandregenpfeifer",
+      "arten": "Rotschenkel, Grünschenkel, Flussuferläufer, Waldwasserläufer, Bruchwasserläufer, Dunkelwasserläufer, Alpenstrandläufer, Sandregenpfeifer, Brachvogel, Bekassine",
       "name_en": "Waders",
       "name_it": "Limicoli",
       "name_es": "Limícolas",
@@ -246,7 +246,7 @@
   },
   "Andere Tiergruppen": {
     "Fledermäuse Deutschland": {
-      "arten": "Zwergfledermaus, Mückenfledermaus, Rauhautfledermaus, Großer Abendsegler, Kleiner Abendsegler, Breitflügelfledermaus, Wasserfledermaus, Großes Mausohr, Fransenfledermaus, Kleine Bartfledermaus, Braunes Langohr, Mopsfledermaus, Große Hufeisennase",
+      "arten": "Zwergfledermaus, Mückenfledermaus, Rauhautfledermaus, Großer Abendsegler, Kleiner Abendsegler, Breitflügelfledermaus, Wasserfledermaus, Fransenfledermaus, Braunes Langohr, Mopsfledermaus",
       "soundtyp": "All",
       "name_en": "Bats of Germany",
       "name_it": "Pipistrelli della Germania",
@@ -254,14 +254,50 @@
       "name_fr": "Chauves-souris d'Allemagne",
       "name_pt": "Morcegos da Alemanha"
     },
-    "Heuschrecken Deutschland": {
-      "arten": "Grünes Heupferd, Zwitscherschrecke, Gemeine Strauchschrecke, Roesels Beißschrecke, Punktierte Zartschrecke, Feldgrille, Heimchen, Waldgrille, Weinhähnchen, Maulwurfsgrille, Nachtigall-Grashüpfer, Brauner Grashüpfer, Gemeiner Grashüpfer, Bunter Grashüpfer, Sumpfschrecke",
+    "Laubheuschrecken & Grillen Deutschland": {
+      "arten": "Grünes Heupferd, Zwitscherschrecke, Gemeine Strauchschrecke, Roesels Beißschrecke, Punktierte Zartschrecke, Feldgrille, Heimchen, Waldgrille, Weinhähnchen, Maulwurfsgrille",
       "soundtyp": "All",
-      "name_en": "Grasshoppers & crickets of Germany",
-      "name_it": "Ortotteri della Germania",
-      "name_es": "Saltamontes y grillos de Alemania",
+      "name_en": "Bush-crickets & crickets of Germany",
+      "name_it": "Cavallette e grilli della Germania",
+      "name_es": "Saltamontes longicornios y grillos de Alemania",
       "name_fr": "Sauterelles et grillons d'Allemagne",
-      "name_pt": "Gafanhotos e grilos da Alemanha"
+      "name_pt": "Esperanças e grilos da Alemanha"
+    },
+    "Grashüpfer Deutschland": {
+      "arten": "Nachtigall-Grashüpfer, Brauner Grashüpfer, Gemeiner Grashüpfer, Bunter Grashüpfer, Sumpfschrecke, Verkannter Grashüpfer, Wiesengrashüpfer, Heidegrashüpfer, Feldgrashüpfer, Rote Keulenschrecke",
+      "soundtyp": "All",
+      "name_en": "Grasshoppers of Germany",
+      "name_it": "Locuste della Germania",
+      "name_es": "Saltamontes de Alemania",
+      "name_fr": "Criquets d'Allemagne",
+      "name_pt": "Gafanhotos da Alemanha"
+    },
+    "Säugetiere Europa: Huftiere": {
+      "arten": "Capreolus capreolus, Cervus elaphus, Dama dama, Alces alces, Rangifer tarandus, Sus scrofa, Rupicapra rupicapra, Capra ibex",
+      "soundtyp": "All",
+      "name_en": "Mammals of Europe: ungulates",
+      "name_it": "Mammiferi d'Europa: ungulati",
+      "name_es": "Mamíferos de Europa: ungulados",
+      "name_fr": "Mammifères d'Europe : ongulés",
+      "name_pt": "Mamíferos da Europa: ungulados"
+    },
+    "Säugetiere Europa: Raubtiere": {
+      "arten": "Vulpes vulpes, Canis lupus, Canis aureus, Ursus arctos, Lynx lynx, Felis silvestris, Meles meles, Lutra lutra, Martes foina, Martes martes",
+      "soundtyp": "All",
+      "name_en": "Mammals of Europe: carnivores",
+      "name_it": "Mammiferi d'Europa: carnivori",
+      "name_es": "Mamíferos de Europa: carnívoros",
+      "name_fr": "Mammifères d'Europe : carnivores",
+      "name_pt": "Mamíferos da Europa: carnívoros"
+    },
+    "Säugetiere Europa: Nager & Insektenfresser": {
+      "arten": "Sciurus vulgaris, Castor fiber, Marmota marmota, Glis glis, Eliomys quercinus, Rattus norvegicus, Erinaceus europaeus, Sorex araneus, Sorex minutus, Crocidura russula",
+      "soundtyp": "All",
+      "name_en": "Mammals of Europe: rodents & insectivores",
+      "name_it": "Mammiferi d'Europa: roditori e insettivori",
+      "name_es": "Mamíferos de Europa: roedores e insectívoros",
+      "name_fr": "Mammifères d'Europe : rongeurs et insectivores",
+      "name_pt": "Mamíferos da Europa: roedores e insetívoros"
     }
   }
 }

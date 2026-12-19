@@ -2,24 +2,26 @@
 import flet as ft
 
 from .. import db, seeds, ui
-from ..i18n import get_language, t
-from ..species import (convert_species_list, display_list, display_name, load_custom_lists, load_species_lists,
-                       species_df)
+from ..i18n import t
+from ..species import (MY_LISTS, convert_species_list, display_list, display_name, folder_title, list_title,
+                       load_lists, recording_count)
 from ..state import QuizSettings
 from .species_picker import open_species_picker
 
 OTHER_TYPES = ["Alarm call", "Begging call", "Drumming", "Female song", "Flight call", "Imitation", "Subsong"]
-CATEGORY_ICONS = {"Habitate": ft.Icons.FOREST, "Artengruppe": ft.Icons.GROUPS,
-                  "Leicht verwechselbar": ft.Icons.COMPARE_ARROWS,
+CATEGORY_ICONS = {MY_LISTS: ft.Icons.BOOKMARK_BORDER, "Habitate": ft.Icons.FOREST,
+                  "Artengruppe": ft.Icons.GROUPS, "Leicht verwechselbar": ft.Icons.COMPARE_ARROWS,
                   "Andere Tiergruppen": ft.Icons.PETS}
+FEW_RECORDINGS = 10             # Arten mit weniger Aufnahmen: Hinweis vor dem Start
 MIX_COUNTS = (2, 3, 4, 5)       # Modus "Mehrere gleichzeitig": Auswahl; 0 = zufällig 1–5
 
 
 def build_settings(page: ft.Page) -> ft.View:
     old = QuizSettings.load()
 
+    # Nach dem Programmstart leer (nur der Eingabehinweis), danach die Arten des letzten Quiz
     species_field = ft.TextField(
-        value=display_list(old.species_list),
+        value=display_list(old.species_list) if QuizSettings.played_this_run else "",
         helper=t("settings.comma_separated"),
         hint_text=t("settings.species_placeholder"),
         multiline=True, min_lines=1, max_lines=4,
@@ -165,7 +167,7 @@ def build_settings(page: ft.Page) -> ft.View:
     seed_field.suffix = ft.IconButton(icon=ft.Icons.CLEAR, icon_size=16, tooltip=t("settings.seed_clear"),
                                       on_click=clear_seed)
 
-    # --- Vordefinierte Listen: Menü wird automatisch aus species_lists.json gebaut ---
+    # --- Artenlisten: das Menü wird automatisch aus den Ordnern und Listen gebaut (siehe species.py) ---
     def choose_list(entry: dict):
         def handler(e):
             species_field.value = display_list(entry["arten"])
@@ -253,29 +255,12 @@ def build_settings(page: ft.Page) -> ft.View:
     update_records()
     update_seed_info()
 
-    def list_label(name, entry):
-        # Listenname in der Spielsprache (name_en, name_it, ...), sonst Englisch, sonst Deutsch
-        lang = get_language()
-        if lang == "de":
-            return name
-        return entry.get(f"name_{lang}") or entry.get("name_en") or name
-
-    submenus = []
-    custom = load_custom_lists()
-    if custom:   # eigene Listen aus den Grundeinstellungen stehen ganz oben
-        submenus.append(ft.SubmenuButton(
-            content=ft.Text(t("settings.my_lists")),
-            leading=ft.Icon(ft.Icons.BOOKMARK_BORDER),
-            controls=[ft.MenuItemButton(content=ft.Text(name), on_click=choose_list(entry))
-                      for name, entry in sorted(custom.items(), key=lambda kv: kv[0].lower())],
-        ))
-    for category, lists in load_species_lists().items():
-        submenus.append(ft.SubmenuButton(
-            content=ft.Text(t(f"cat:{category}", default=category)),
-            leading=ft.Icon(CATEGORY_ICONS.get(category, ft.Icons.LIST)),
-            controls=[ft.MenuItemButton(content=ft.Text(list_label(name, entry)), on_click=choose_list(entry))
-                      for name, entry in lists.items()],
-        ))
+    submenus = [ft.SubmenuButton(
+        content=ft.Text(folder_title(folder)),
+        leading=ft.Icon(CATEGORY_ICONS.get(folder, ft.Icons.FOLDER_OUTLINED)),
+        controls=[ft.MenuItemButton(content=ft.Text(list_title(name, entry)), on_click=choose_list(entry))
+                  for name, entry in lists.items()],
+    ) for folder, lists in load_lists().items() if lists]
     submenus.append(ft.SubmenuButton(
         content=ft.Text(t("settings.my_mistakes")),
         leading=ft.Icon(ft.Icons.REPORT_PROBLEM_OUTLINED),
@@ -342,6 +327,28 @@ def build_settings(page: ft.Page) -> ft.View:
             species_field.error = t("settings.none_found")
             page.update()
             return
+        few = [(n, name) for sci, name in mapping.items()
+               if (n := recording_count(sci)) is not None and n < FEW_RECORDINGS]
+        if few:
+            ask_few_recordings(sorted(few), unknown)
+        else:
+            await start(unknown)
+
+    def ask_few_recordings(few: list, unknown: list):
+        """Arten mit sehr wenigen Aufnahmen auflisten, erst nach „Trotzdem starten“ geht es los."""
+        async def start_anyway(e):
+            page.pop_dialog()
+            await start(unknown)
+
+        page.show_dialog(ft.AlertDialog(
+            modal=True, scrollable=True, title=ft.Text(t("settings.few_title")),
+            content=ft.Container(width=520, content=ft.Column(tight=True, spacing=12, controls=[
+                ft.Text(t("settings.few_text", min=FEW_RECORDINGS)),
+                ft.Text("\n".join(f"• {t('settings.few_item', name=name, n=n)}" for n, name in few))])),
+            actions=[ft.TextButton(t("cancel"), on_click=lambda e: page.pop_dialog()),
+                     ft.TextButton(t("settings.few_start"), on_click=start_anyway)]))
+
+    async def start(unknown: list):
         if unknown:
             ui.snack(page, t("settings.ignored", names=", ".join(unknown)))
 
@@ -365,21 +372,11 @@ def build_settings(page: ft.Page) -> ft.View:
         ).save()
         await page.push_route("/game")
 
-    # --- Hilfe-Dialog mit Artentabelle ---
-    def show_table(e):
-        table = ft.DataTable(
-            columns=[ft.DataColumn(ft.Text(c)) for c in species_df.columns],
-            rows=[ft.DataRow(cells=[ft.DataCell(ft.Text(str(v))) for v in row]) for row in species_df.values],
-        )
-        page.pop_dialog()
-        page.show_dialog(ui.info_dialog(page, t("settings.table_title"), ft.Container(
-            width=800, height=500, content=ft.Column([table], scroll=ft.ScrollMode.ADAPTIVE))))
-
+    # --- Hilfe-Dialog ---
     help_dialog = ft.AlertDialog(
         title=ft.Text(t("settings.help_title")),
         content=ft.Text(t("settings.help_text")),
-        actions=[ft.TextButton(t("settings.show_table"), on_click=show_table),
-                 ft.TextButton(t("close"), on_click=lambda e: page.pop_dialog())],
+        actions=[ft.TextButton(t("close"), on_click=lambda e: page.pop_dialog())],
     )
 
     return ft.View(

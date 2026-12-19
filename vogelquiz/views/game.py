@@ -40,6 +40,7 @@ class GameView:
         self.page = page
         self.state = state
         self.settings = QuizSettings.load()
+        QuizSettings.played_this_run = True
         self.species_mapping, _ = convert_species_list(self.settings.species_list)
         self.selected_species = list(self.species_mapping)
 
