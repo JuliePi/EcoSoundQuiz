@@ -17,7 +17,7 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 
 ---
 
-## Features
+## Highlights
 
 - Random recordings: every question draws a random recording from the huge xeno-canto library, so you learn each species in all its variation instead of memorising single
   recordings
