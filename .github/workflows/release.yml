@@ -59,6 +59,12 @@ jobs:
           python -m pip install -r requirements.txt pyinstaller "flet-cli==1.1.2" "flet-desktop==1.1.2"
           python tools/fix_flet_pack.py
 
+      - name: Icons aus icon.png erzeugen
+        run: |
+          if [ -f assets/icon.png ]; then
+            python -c "from PIL import Image; im=Image.open('assets/icon.png').convert('RGBA'); im.save('assets/icon.ico', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)]); im.save('assets/icon.icns')"
+          fi
+
       - name: Versionsnummer bestimmen
         run: |
           if [ "${{ github.event_name }}" = "release" ]; then
