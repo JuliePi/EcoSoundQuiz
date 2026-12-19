@@ -19,23 +19,19 @@ A flexible quiz for training and testing your knowledge of bird sounds, using re
 
 ## Features
 
-- Random recordings from the large xeno-canto library, so you learn the species in all its variation, not single recordings
-- Confusion matrix showing which species you mix up, with targeted practice of exactly those species
-- Ready-made lists of similar-sounding species, plus lists by habitat and taxon, or your own lists
-- "Several at once" mode with overlapping recordings, like a real dawn chorus
-- 728 European bird species, plus German bats (ultrasound slowed down) and grasshoppers
-- Spectrogram view for every recording
-- Learning-progress graph, per-species scores and your top 3 best and worst species
-- Seeds to replay exactly the same round, or to challenge friends
-- Free choice of sound type (song, call, ...), recording quality and length
-- 6 languages (English, German, Italian, Spanish, French, Portuguese), light and dark theme
+- Random recordings: every question draws a random recording from the huge xeno-canto library, so you learn each species in all its variation instead of memorising single
+  recordings
+- Detailed feedback: a confusion matrix shows which species you mix up, and you can practise exactly those species, while a progress graph shows how you improve
+- Species coverage: 728 European bird species, plus bats and grasshoppers
+- Sound-alike lists: ready-made lists of species that are easy to confuse
+- Language support: play in English, German, Italian, Spanish, French or Portuguese, or with scientific names
 
 ---
 
 ## Download and start
 
 Open the **[latest release](https://github.com/JuliePi/SoundBirdQuiz/releases/latest)** and, under **Assets**,
-download the file for your system. No Python or other setup needed.
+download the file for your system. 
 
 | Your system | File |
 |---|---|
