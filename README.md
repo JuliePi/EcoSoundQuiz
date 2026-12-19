@@ -1,4 +1,4 @@
-# Sound-BirdQuiz 🐦
+# Taxophone 
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
@@ -6,14 +6,14 @@
 ![Recordings](https://img.shields.io/badge/recordings-xeno--canto-green)
 ![License](https://img.shields.io/badge/license-GPL--3.0-blue)
 
-A flexible quiz for training and testing your knowledge of bird sounds, using recordings from the
+A flexible quiz for training and testing your knowledge of animal sounds, using recordings from the
 [xeno-canto.org](https://xeno-canto.org) online library.
 
 <!-- Screenshots: save them in docs/screenshots/ and remove this comment around the two lines below.
 <img src="docs/screenshots/quiz.png" width="49%"> <img src="docs/screenshots/confusions.png" width="49%">
 -->
 
-**Contents:** [Features](#features) · [Download and start](#download-and-start) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
+**Contents:** [Highlights](#highlights) · [Download and start](#download-and-start) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
 
 ---
 
