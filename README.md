@@ -8,7 +8,6 @@
 
 A flexible quiz for training and testing your knowledge of bird sounds, using recordings from the
 [xeno-canto.org](https://xeno-canto.org) online library.
-The recordings and bird pictures are downloaded live while you play, so you need an internet connection.
 
 <!-- Screenshots: save them in docs/screenshots/ and remove this comment around the two lines below.
 <img src="docs/screenshots/quiz.png" width="49%"> <img src="docs/screenshots/confusions.png" width="49%">
@@ -59,6 +58,7 @@ download the file for your system. No Python or other setup needed.
   ```
   On Ubuntu 22.04 / Mint 21, use `libmpv1` instead of `libmpv2`.
 
+The quiz downloads recordings and bird pictures live while you play, so it needs an internet connection.
 The first start takes a little longer.
 
 ### xeno-canto API key
