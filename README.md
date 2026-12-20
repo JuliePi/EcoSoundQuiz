@@ -72,11 +72,16 @@ Then you are ready to start!
 - **Game modes:** **Free practice**, **3 lives** (with a record list per species list), or **Several at once**
   (2–5 overlapping recordings; tick every species you hear).
 - **During the quiz:** keys **1–9, 0, A–Z** pick an answer, **Space** replays, **Enter** moves on.
-  Hover over **©** to see where and when the recording was made.
+  Hover over **©** to see where and when the recording was made. The **light bulb** shows your note for the species
+  (e.g. a mnemonic) or, if there is none yet, invites you to write one; after answering, the **pen** lets you write
+  or change it.
 - **Results:** **This round** (overview, per species, confusions) and **Overall** (top 3, analysis, species trend, daily stats).
   **Repeat round** starts again with the same species and settings but new recordings, **Change species** opens the
   quiz settings. To hear exactly the same recordings again, enter the seed of the round there.
-- **Gear icon:** language and theme, recording quality and length, spectrogram size, your own species lists, and resetting results.
+- **Gear icon:** language and theme, recording quality and length, spectrogram size, your own species lists,
+  species notes (edit, delete, add, or switch them off in the quiz), and resetting results.
+- **Species notes:** a few notes come with the quiz. Your own changes are saved separately in your user folder,
+  are kept on updates and win over the included ones.
 
 ---
 

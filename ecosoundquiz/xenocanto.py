@@ -11,6 +11,7 @@ Fledermäuse und Heuschrecken liegen bei Xeno-Canto in eigenen Gruppen (grp:bats
 grp:grasshoppers). Fledermausrufe sind Ultraschall: solche WAV-Aufnahmen werden
 10-fach verlangsamt abgespielt (Zeitdehnung), damit man sie hören kann.
 """
+import asyncio
 import hashlib
 import os
 import random
@@ -333,12 +334,18 @@ async def download_audio(url: str | None, rec_id: str, time_expand: bool = False
 
 
 async def download_image(url: str) -> bytes | None:
-    """Lädt ein Sonogramm. None, wenn das nicht klappt (dann lädt die Oberfläche es selbst über die URL)."""
-    try:
-        async with aiohttp.ClientSession(headers=HEADERS, timeout=aiohttp.ClientTimeout(total=20)) as session:
-            async with session.get(url) as resp:
-                data = await resp.read()
-    except Exception as err:
-        print(f"[WARN] Sonogramm konnte nicht geladen werden: {err}")
-        return None
-    return data if resp.status == 200 and data.startswith((b"\x89PNG", b"\xff\xd8")) else None
+    """Lädt ein Sonogramm (bei einem Fehler ein zweiter Versuch). None, wenn das nicht klappt
+    (dann lädt die Oberfläche es selbst über die URL)."""
+    for attempt in range(2):
+        try:
+            async with aiohttp.ClientSession(headers=HEADERS, timeout=aiohttp.ClientTimeout(total=15)) as session:
+                async with session.get(url) as resp:
+                    data = await resp.read()
+            if resp.status == 200 and data.startswith((b"\x89PNG", b"\xff\xd8")):
+                return data
+            print(f"[WARN] Sonogramm: Antwort {resp.status}")
+        except Exception as err:
+            print(f"[WARN] Sonogramm konnte nicht geladen werden: {err}")
+        if attempt == 0:
+            await asyncio.sleep(1)
+    return None

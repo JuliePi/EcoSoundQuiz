@@ -2,8 +2,8 @@
 import flet as ft
 
 from .. import db, ui
-from ..config import (REGION_LISTS, get_max_length, get_media_size, get_min_quality, get_region, get_xc_api_key,
-                      save_xc_api_key, set_pref)
+from ..config import (REGION_LISTS, get_max_length, get_media_size, get_min_quality, get_pref, get_region,
+                      get_xc_api_key, save_xc_api_key, set_pref)
 from ..i18n import LANGUAGES, get_language, get_name_mode, set_language, set_name_mode, t
 from .list_editor import build_list_editor
 from .notes_editor import build_notes_editor
@@ -172,6 +172,8 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
                          ft.Text(t("lists.region_text"), color=ui.TEXT_MUTED, size=13),
                          lists_box),
                     card(heading(t("notes.title")),
+                         ft.Switch(label=t("notes.show_in_quiz"), value=get_pref("show_notes", True),
+                                   on_change=save_pref("show_notes", bool)),
                          ft.Text(t("notes.text"), color=ui.TEXT_MUTED, size=13),
                          build_notes_editor(page)),
                     card(heading("Xeno-Canto"),

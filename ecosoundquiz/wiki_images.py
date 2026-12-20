@@ -33,7 +33,9 @@ MAX_RETRIES = 3
 _session = requests.Session()
 _session.headers.update(HEADERS)
 _lock = threading.Lock()
-_failed: set[str] = set()
+_failed: set[str] = set()      # in dieser Sitzung gescheitert: das Vorabladen versucht es nicht erneut
+_urgent = 0                     # so viele gezielte Anfragen warten gerade: das Vorabladen lässt ihnen den Vortritt
+_urgent_lock = threading.Lock()
 
 
 def _species_dir(species: str):
@@ -107,27 +109,46 @@ def _download(species: str) -> None:
     )
 
 
-def cache_bird_image(species: str) -> bool:
-    """Lädt Bild + Lizenzinfos für eine Art, falls nötig. True, wenn das Bild danach da ist."""
+def _set_urgent(step: int) -> None:
+    global _urgent
+    with _urgent_lock:
+        _urgent += step
+
+
+def cache_bird_image(species: str, urgent: bool = False) -> bool:
+    """Lädt Bild + Lizenzinfos für eine Art, falls nötig. True, wenn das Bild danach da ist.
+
+    urgent: das Bild wird gerade im Quiz gebraucht. Dann geht es vor dem Vorabladen der anderen Arten
+    und wird auch dann noch einmal versucht, wenn es vorher schon gescheitert ist."""
     if is_cached(species):
         return True
-    if species in _failed:
+    if species in _failed and not urgent:
         return False
-    with _lock:   # nie mehrere Downloads gleichzeitig
-        if is_cached(species):
-            return True
-        try:
-            _download(species)
-        except Exception as err:
-            _failed.add(species)
-            print(f"[WARN] Bild für '{species}' konnte nicht geladen werden: {err}")
-        time.sleep(PAUSE_BETWEEN_SPECIES)
+    if urgent:
+        _set_urgent(1)
+    try:
+        with _lock:   # nie mehrere Downloads gleichzeitig
+            if is_cached(species):
+                return True
+            try:
+                _download(species)
+            except Exception as err:
+                _failed.add(species)
+                print(f"[WARN] Bild für '{species}' konnte nicht geladen werden: {err}")
+    finally:
+        if urgent:
+            _set_urgent(-1)
     return is_cached(species)
 
 
 def cache_bird_images(species_list) -> None:
+    """Vorabladen beim Start: eine Art nach der anderen, mit Pause, gezielte Anfragen haben Vorrang."""
     for species in species_list:
-        cache_bird_image(species)
+        while _urgent:
+            time.sleep(0.05)
+        if not is_cached(species) and species not in _failed:
+            cache_bird_image(species)
+            time.sleep(PAUSE_BETWEEN_SPECIES)   # Pause außerhalb der Sperre: gezielte Anfragen warten nicht darauf
 
 
 def load_bird_image(species: str) -> bytes | None:

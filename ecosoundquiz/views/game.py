@@ -105,7 +105,11 @@ class GameView:
         # kleine Ladekreise: Aufnahme ist schon da, aber Sonogramm bzw. Ton laden noch
         self.media_ring = ft.ProgressRing(width=36, height=36, stroke_width=3, color=ui.ACCENT_LINE, visible=False)
         self.audio_ring = ft.ProgressRing(width=16, height=16, stroke_width=2, color=ui.ACCENT_LINE, visible=False)
-        self.media_box = ft.Container(content=ft.Stack([self.media_image, self.media_ring],
+        # Hinweis, wenn das Tierbild nicht geladen werden konnte und sonst nichts im Bildfeld ist
+        self.media_msg = ft.Text(t("game.image_failed"), size=13, color=ui.TEXT_MUTED, visible=False)
+        self.bird_loading = False    # Tierbild wird gerade gezielt geladen
+        self.bird_shown = False      # Tierbild ist zu sehen (dann kein Sonogramm mehr darüber)
+        self.media_box = ft.Container(content=ft.Stack([self.media_image, self.media_ring, self.media_msg],
                                                        alignment=ft.Alignment.CENTER),
                                       on_click=self._zoom, tooltip=t("game.zoom_tooltip"), ink=False)
 
@@ -129,13 +133,20 @@ class GameView:
         self.note_open = False
         self.revealed = False        # Antwort aufgelöst: erst dann darf der Artname (Bearbeiten-Fenster) sichtbar sein
         self.dialog_open = False     # beim Tippen einer Notiz keine Tastenkürzel
+        self.notes_on = get_pref("show_notes", True)   # in den Grundeinstellungen abschaltbar
 
         self.species_buttons: list[ft.Button] = []
         for index, (scientific, display) in enumerate(self.species_mapping.items()):
             # Kleines Zeichen vor dem Namen = Taste auf der Tastatur (1–9, 0, A–Z)
-            label = ft.Row(tight=True, spacing=8, controls=[ft.Text(display, size=16)])
-            if index < len(ANSWER_KEYS):
-                label.controls.insert(0, ft.Text(ANSWER_KEYS[index], size=12, opacity=0.6))   # Farbe wie der Knopf
+            key = ft.Text(ANSWER_KEYS[index], size=12, opacity=0.6) if index < len(ANSWER_KEYS) else None
+            # Fester Platz für Haken/Kreuz: so wird ein Knopf nach der Antwort nicht breiter und die Reihen
+            # springen nicht. Einzeln steht dort vorher das Tastenzeichen, bei "mehrere" das Kästchen davor.
+            slot = ft.Container(width=18, alignment=ft.Alignment.CENTER)
+            slot.data = None if self.mix_mode else key
+            slot.content = slot.data
+            label = ft.Row(tight=True, spacing=8, controls=[slot, ft.Text(display, size=16)])
+            if self.mix_mode and key:
+                label.controls.insert(1, key)
             self.species_buttons.append(ft.Button(
                 content=label,
                 data=scientific,
@@ -414,6 +425,7 @@ class GameView:
         self.copyright_info.tooltip = recording["copyright_info"]
         self.media_image.src = ui.TRANSPARENT_PIXEL
         self.zoom_src = None
+        self._reset_bird_image()
         sonogram = recording.get("sonogram_task")
         if sonogram and sonogram.done():
             self._apply_sonogram(recording)
@@ -433,12 +445,12 @@ class GameView:
     async def _wait_for_sonogram(self, recording: dict):
         await asyncio.wait([recording["sonogram_task"]])
         # inzwischen nächste Runde, Tierbild schon da oder Seite verlassen: nichts mehr ändern
-        if self.recording is recording and self.media_ring.visible and self.state.current_game is self:
+        if self.recording is recording and not self.bird_shown and self.state.current_game is self:
             self._apply_sonogram(recording)
             self.page.update()
 
     def _apply_sonogram(self, recording: dict):
-        self.media_ring.visible = False
+        self.media_ring.visible = self.bird_loading   # Kreis bleibt, solange das Tierbild noch lädt
         self.media_image.src = recording["sonogram_task"].result() or recording["sonogram_url"]
         self.zoom_src = recording.get("sonogram_large_url") or recording["sonogram_url"]
 
@@ -500,8 +512,8 @@ class GameView:
                      for s in species]
         else:
             lines = list(found.values())
-        self.tip_button.visible = self.correct_species is not None
-        self.edit_button.visible = revealed and bool(species)
+        self.tip_button.visible = self.notes_on and self.correct_species is not None
+        self.edit_button.visible = self.notes_on and revealed and bool(species)
         self.note_text.value = "\n".join(lines)
         self.note_text.color = ui.TEXT if found and (revealed or not self.mix_mode) else ui.TEXT_MUTED
         self.note_box.visible = self.note_open and self.tip_button.visible
@@ -526,12 +538,17 @@ class GameView:
             self.page.update()
         open_note_dialog(self.page, species, done)
 
+    @staticmethod
+    def _set_icon(btn, icon=None):
+        """Symbol im festen Platz vor dem Namen (ohne Symbol: Tastenzeichen bzw. leer). Farbe wie der Text."""
+        slot = btn.content.controls[0]
+        slot.content = ft.Icon(icon, size=18, color=btn.color or ui.TEXT) if icon else slot.data
+
     def _style_mix_button(self, btn):
         selected = btn.data in self.mix_selected
         btn.bgcolor = ui.SELECTED_BG if selected else ui.NEUTRAL_BG
         btn.color = ui.TEXT
-        btn.icon = ft.Icons.CHECK_BOX if selected else ft.Icons.CHECK_BOX_OUTLINE_BLANK
-        btn.icon_color = ui.TEXT
+        self._set_icon(btn, ft.Icons.CHECK_BOX if selected else ft.Icons.CHECK_BOX_OUTLINE_BLANK)
         btn.opacity = 1
         btn.style = ft.ButtonStyle(side=ft.BorderSide(3 if selected else 1, ui.ACCENT_LINE if selected else ui.NEUTRAL_BORDER),
                                    shape=ft.RoundedRectangleBorder(radius=10),
@@ -590,14 +607,15 @@ class GameView:
             btn.style = self._button_style(False)
             heard, chosen = btn.data in self.mix_present, btn.data in self.mix_selected
             if heard and chosen:
-                btn.bgcolor, btn.icon, btn.opacity = ui.RIGHT, ft.Icons.CHECK_CIRCLE, 1
+                btn.bgcolor, icon, btn.opacity = ui.RIGHT, ft.Icons.CHECK_CIRCLE, 1
             elif heard:
-                btn.bgcolor, btn.icon, btn.opacity = ui.MISSED, ft.Icons.HEARING, 1
+                btn.bgcolor, icon, btn.opacity = ui.MISSED, ft.Icons.HEARING, 1
             elif chosen:
-                btn.bgcolor, btn.icon, btn.opacity = ui.WRONG, ft.Icons.CANCEL, 1
+                btn.bgcolor, icon, btn.opacity = ui.WRONG, ft.Icons.CANCEL, 1
             else:
-                btn.bgcolor, btn.icon, btn.opacity = ui.NEUTRAL_BG, None, DIMMED
-            btn.color = btn.icon_color = ui.ON_COLOR if heard or chosen else ui.TEXT
+                btn.bgcolor, icon, btn.opacity = ui.NEUTRAL_BG, None, DIMMED
+            btn.color = ui.ON_COLOR if heard or chosen else ui.TEXT
+            self._set_icon(btn, icon)
         self.copyright_info.visible = True
         self._show_details()
         self._update_note(revealed=True)
@@ -804,14 +822,13 @@ class GameView:
     def _mark(self, btn: ft.Button, selected: str | None):
         """Richtig = grün mit Haken, falsch gewählt = rot mit Kreuz, Rest wird blass."""
         if btn.data == self.correct_species:
-            btn.bgcolor, btn.icon, btn.opacity = ui.RIGHT, ft.Icons.CHECK_CIRCLE, 1
-            btn.color = ui.ON_COLOR
+            btn.bgcolor, btn.opacity, btn.color = ui.RIGHT, 1, ui.ON_COLOR
+            self._set_icon(btn, ft.Icons.CHECK_CIRCLE)
         elif btn.data == selected:
-            btn.bgcolor, btn.icon, btn.opacity = ui.WRONG, ft.Icons.CANCEL, 1
-            btn.color = ui.ON_COLOR
+            btn.bgcolor, btn.opacity, btn.color = ui.WRONG, 1, ui.ON_COLOR
+            self._set_icon(btn, ft.Icons.CANCEL)
         else:
             btn.opacity = DIMMED
-        btn.icon_color = btn.color or ui.TEXT
 
     def _zoom(self, e=None):
         if not self.zoom_src or self.media_image.src == ui.TRANSPARENT_PIXEL:
@@ -819,23 +836,38 @@ class GameView:
         self.page.show_dialog(ui.info_dialog(self.page, "", ft.Container(
             width=1100, height=560, content=ft.Image(src=self.zoom_src, fit=ft.BoxFit.CONTAIN))))
 
+    def _reset_bird_image(self):
+        self.bird_loading = self.bird_shown = False
+        self.media_msg.visible = False
+
     def _show_bird_image(self):
         if not self.settings.show_images:
             return
         if not is_cached(self.correct_species):
-            # Noch nicht im Cache: diese Art jetzt gezielt laden und danach anzeigen
-            self._background(self._load_and_show(self.correct_species))
+            # Noch nicht im Cache: diese Art jetzt gezielt (vor allen anderen) laden, so lange Ladekreis
+            self.bird_loading = self.media_ring.visible = True
+            self._background(self._load_and_show(self.correct_species, self.recording))
             return
         self._apply_bird_image(self.correct_species)
 
-    async def _load_and_show(self, species: str):
-        if await asyncio.to_thread(cache_bird_image, species) and species == self.correct_species:
+    async def _load_and_show(self, species: str, recording):
+        ok = await asyncio.to_thread(cache_bird_image, species, True)
+        if self.recording is not recording or self.state.current_game is not self:
+            return                                   # inzwischen nächste Aufnahme oder Seite verlassen
+        self.bird_loading = False
+        if ok:
             self._apply_bird_image(species)
-            self.page.update()
+        sonogram = (recording or {}).get("sonogram_task")
+        self.media_ring.visible = bool(sonogram) and not sonogram.done() and not self.bird_shown
+        if not self.bird_shown and self.media_image.src == ui.TRANSPARENT_PIXEL and not self.media_ring.visible:
+            self.media_msg.visible = True            # nichts im Bildfeld: sagen, warum
+        self.page.update()
 
     def _apply_bird_image(self, species: str):
         image = load_bird_image(species)
         if image:
+            self.bird_shown = True
+            self.media_msg.visible = False
             self.media_ring.visible = False
             self.media_image.src = image
             self.zoom_src = image
@@ -877,6 +909,7 @@ class GameView:
         await self._release_audio()
         self.recording = None
         self.media_ring.visible = False
+        self._reset_bird_image()
         self.media_image.src = ui.TRANSPARENT_PIXEL
         self.zoom_src = None
         self.feedback_text.value = ""
@@ -884,7 +917,8 @@ class GameView:
         self.correct_species = None
         self._update_note(revealed=False, new_round=True)
         for btn in self.species_buttons:
-            btn.bgcolor, btn.icon, btn.opacity, btn.color = ui.NEUTRAL_BG, None, 1, ui.TEXT
+            btn.bgcolor, btn.opacity, btn.color = ui.NEUTRAL_BG, 1, ui.TEXT
+            self._set_icon(btn)
             btn.style = self._button_style(False)
         self.mix_selected, self.mix_present = set(), []
         self.confirm_button.disabled = True

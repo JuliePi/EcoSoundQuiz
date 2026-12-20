@@ -20,9 +20,11 @@ EcoSoundQuiz/
 │   ├── species_lists.json     ← Habitat-/Artengruppen-Listen für Europa (früher fest im Code)
 │   ├── species_lists_north_america.json  ← dasselbe für Nordamerika
 │   ├── species_lists_south_america.json  ← dasselbe für Südamerika
+│   ├── species_notes.json     ← mitgelieferte Notizen je Art (Merksprüche, Hinweise)
 │   └── user/                  ← legt das Programm selbst an
 │       ├── settings.json      ← letzte Quiz-Einstellungen
 │       ├── game_results.db    ← alle Ergebnisse (SQLite)
+│       ├── species_notes.json ← eigene Notizen (gehen vor die mitgelieferten)
 │       └── config.json        ← dein Xeno-Canto API-Key
 │
 ├── cache/                     ← legt das Programm selbst an, darf jederzeit gelöscht werden
@@ -38,6 +40,7 @@ EcoSoundQuiz/
     ├── db.py                  ← SQLite-Abfragen
     ├── xenocanto.py           ← Aufnahmen holen (API v3)
     ├── wiki_images.py         ← Tierbilder holen
+    ├── notes.py               ← Notizen je Art (mitgeliefert + eigene)
     ├── plots.py               ← Matplotlib-Grafiken
     └── views/                 ← eine Datei pro Seite
         ├── menu.py  settings.py  game.py  results.py  overall.py
@@ -104,8 +107,22 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 - **Kopfzeile:** Alle Seiten außer dem Startmenü nutzen `ui.header`: Logo und Name (`ui.APP_NAME`,
   Klick führt ins Startmenü) und „Menü“ links, der Seed in der Mitte, weitere Knöpfe rechts. Hintergrund: `ui.PANEL`.
 - **Feste Kopfzeile:** Im Quiz, auf der Ergebnisseite und in den Grundeinstellungen scrollt nur der Inhalt darunter.
-- **Ladeanzeigen:** Großer Ladekreis = die nächste Aufnahme ist noch nicht da. Kleiner Kreis im Bildfeld = Sonogramm lädt
-  noch, kleiner Kreis neben dem Balken (statt der Zeit) = der Player lädt den Ton noch.
+- **Notizen je Art:** `ecosoundquiz/notes.py`. Mitgeliefert in `data/species_notes.json` (Schlüssel: Artname in
+  einer Sprache der CSV oder wissenschaftlich), eigene in `data/user/species_notes.json`; die eigene gilt, ein leerer
+  Text dort löscht eine mitgelieferte. Im Quiz ist die Glühbirne immer da (sonst verriete sie, ob es eine Notiz gibt)
+  und zeigt die Notiz ohne Artnamen oder eine Aufforderung, selbst eine zu schreiben. Der Stift erscheint erst nach dem
+  Auflösen, weil das Fenster den Namen zeigt; bei „Mehrere gleichzeitig“ zeigt die Glühbirne vorher nur einen Hinweis.
+  Bearbeiten auch in den Grundeinstellungen (`views/notes_editor.py`), dort lässt sich die Anzeige im Quiz abschalten
+  (`show_notes` in `config.json`).
+- **Ladeanzeigen:** Großer Ladekreis = die nächste Aufnahme ist noch nicht da. Kleiner Kreis im Bildfeld = Sonogramm
+  oder Tierbild lädt noch, kleiner Kreis neben dem Balken (statt der Zeit) = der Player lädt den Ton noch. Klappt das
+  Tierbild nicht und ist sonst nichts im Bildfeld, steht dort „Bild konnte nicht geladen werden“.
+- **Tierbilder:** Beim Start lädt `cache_bird_images` die Bilder aller Arten nacheinander vor. Wird ein Bild nach der
+  Antwort gebraucht und ist noch nicht da, lädt `cache_bird_image(..., urgent=True)` es sofort; das Vorabladen wartet
+  so lange. Gescheiterte Bilder versucht nur so eine gezielte Anfrage erneut.
+- **Antwortknöpfe gleich breit:** Haken und Kreuz stehen nach der Antwort in einem festen Platz vor dem Namen (dort
+  steht vorher die Tastenzahl, bei „Mehrere gleichzeitig“ das Kästchen). So wird kein Knopf breiter und die Reihen
+  springen nicht um.
 - **Pfeiltasten entfernt:** Im Quiz gibt es keine Auswahl per Pfeiltaste mehr. Die Knöpfe oben im Quiz
   (`ui.flat_button`, `ui.header(focusable=False)`) können keinen Tastatur-Fokus bekommen, damit Enter nicht
   versehentlich „Menü“ oder „Beenden“ auslöst.
