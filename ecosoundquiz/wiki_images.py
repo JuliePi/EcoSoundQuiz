@@ -1,4 +1,4 @@
-"""Vogelbilder von Wikipedia laden und lokal cachen.
+"""Tierbilder von Wikipedia laden und lokal cachen.
 
 Wikipedia bremst Programme, die viele Anfragen auf einmal schicken (Fehler 429
 "Too Many Requests"). Deshalb:
@@ -21,7 +21,7 @@ from .species import species_group
 
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia möchte einen aussagekräftigen User-Agent; namenlose Skripte werden strenger gebremst.
-HEADERS = {"User-Agent": "SoundBirdQuiz/1.0.0 (private bird sound quiz; Python requests)"}
+HEADERS = {"User-Agent": "EcoSoundQuiz/1.0.0 (private animal sound quiz; Python requests)"}
 
 # Suchwort je Tiergruppe, damit Wikipedia die richtige Seite findet
 SEARCH_SUFFIX = {"birds": "bird", "bats": "bat", "grasshoppers": "Orthoptera",

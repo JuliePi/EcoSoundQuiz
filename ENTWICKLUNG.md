@@ -1,9 +1,9 @@
-# Sound-BirdQuiz 1.0.0: Technische Notizen und Änderungen (für Entwickler)
+# Eco Sound Quiz 1.0.0: Technische Notizen und Änderungen (für Entwickler)
 
 ## Ordnerstruktur
 
 ```
-Vogelquiz/
+EcoSoundQuiz/
 ├── main.py                    ← starten: python main.py
 ├── requirements.txt           ← alle Pakete mit festen Flet-Versionen
 ├── README.md
@@ -27,7 +27,7 @@ Vogelquiz/
 │   ├── bird_images/<art>/     ← Wikipedia-Bilder + metadata.json je Art
 │   └── audio/                 ← komplett geladene Aufnahmen (max. 300, ältere werden gelöscht)
 │
-└── vogelquiz/                 ← der Programmcode
+└── ecosoundquiz/                 ← der Programmcode
     ├── app.py                 ← Routing zwischen den Seiten
     ├── config.py              ← alle Pfade an einer Stelle
     ├── ui.py                  ← Farben + gemeinsame Buttons (Design hier ändern)
@@ -35,7 +35,7 @@ Vogelquiz/
     ├── species.py             ← CSV, Namens-Übersetzung, Listen
     ├── db.py                  ← SQLite-Abfragen
     ├── xenocanto.py           ← Aufnahmen holen (API v3)
-    ├── wiki_images.py         ← Vogelbilder holen
+    ├── wiki_images.py         ← Tierbilder holen
     ├── plots.py               ← Matplotlib-Grafiken
     └── views/                 ← eine Datei pro Seite
         ├── menu.py  settings.py  game.py  results.py  overall.py
@@ -44,7 +44,7 @@ Vogelquiz/
 ## Einrichten (Windows)
 
 ```bat
-cd Vogelquiz
+cd EcoSoundQuiz
 py -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
@@ -83,7 +83,7 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   `data/user/species_lists.json` (ersetzt dann `data/species_lists.json`). Wer Standardlisten geändert hat, bekommt
   neue Listen aus einem Update über „Standardlisten wiederherstellen“; Selbstangelegtes bleibt dabei erhalten.
 - **Seed:** jedes Spiel hat einen Seed (6 Ziffern, oben im Quiz, mit Kopierknopf). Aus Seed + Rundennummer wird
-  ausgelost, welche Art(en) und welche Aufnahme kommen (`vogelquiz/seeds.py`). Zusätzlich merkt sich das Quiz in
+  ausgelost, welche Art(en) und welche Aufnahme kommen (`ecosoundquiz/seeds.py`). Zusätzlich merkt sich das Quiz in
   `data/user/seeds.json`, welche Aufnahme (Xeno-Canto-Nummer) in welcher Runde lief. Mit denselben Einstellungen
   kommen beim Wiederholen genau diese Aufnahmen, auch wenn auf Xeno-Canto inzwischen neue dazugekommen sind.
   Seed eintragen: „Neue Einstellungen“ → „Seed“ (Uhr-Symbol = zuletzt gespielte Seeds, „Einstellungen dieses
@@ -106,7 +106,8 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   Sprache oder Farbschema neu. Die Menübilder werden außerdem verkleinert dekodiert (`cache_width=900`). Dadurch
   laden sie bei der Rückkehr ins Menü nicht jedes Mal neu.
 - **Farbschema** steht in den Grundeinstellungen bei der Sprache („Sprache & Farbschema“).
-- **Dunkles Farbschema** ist ein neutrales Grau mit leichtem Grünstich („Moosgrau“) statt fast Schwarz (`THEMES["dark"]` in `ui.py`).
+- **Dunkles Farbschema** ist ein helles Moosgrau statt fast Schwarz (`THEMES["dark"]` in `ui.py`). `ui.dark_theme()`
+  gibt dieselben Farben an die Fenster und Menüs von Flet weiter.
 - **„Arten anzeigen“** ist dasselbe Bauteil wie „Liste auswählen“ (`ui.menu_button`), damit beide gleich aussehen.
 - **Ergebnis-Reiter in zwei Gruppen:** „Diese Runde“ (Übersicht, Pro Art, Verwechslungen) und „Gesamt“ (Top 3,
   Analyse, Art-Verlauf, Tagesleistung). **Top 3** zeigt über alle Runden: am häufigsten gehört, am besten und am
@@ -117,12 +118,12 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   `config.json` gespeichert). Danach gilt die Sprache aus den Grundeinstellungen, auch nach Neustart. Bestehende
   Installationen ohne gespeicherte Sprache bleiben auf Deutsch (`_first_language` in `i18n.py`).
 - **Hell/Dunkel:** in den Grundeinstellungen unter „Aufnahmen & Anzeige“ → „Farbschema“. Beide Farbsets stehen in
-  `vogelquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
+  `ecosoundquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
   Modul-Konstanten in anderen Dateien ablegen. Schrift auf Grün/Rot ist immer `ui.ON_COLOR` (weiß).
 - **Hinweise:** Vor dem Start im Modus „Mehrere gleichzeitig“ erklärt ein Fenster, dass in den Aufnahmen auch Arten im
   Hintergrund zu hören sein können (mit „Nicht mehr anzeigen“, gespeichert als `hide_mix_hint` in `config.json`).
   Beim Einschalten von „Bilder anzeigen“ kommt ein Hinweis, dass die Bilder von Wikimedia Commons stammen und nicht
-  immer den richtigen Vogel zeigen.
+  immer das richtige Tier zeigen.
 - **Seed-Feld** in „Neue Einstellungen“ ist beim Öffnen immer leer (= neue zufällige Runde). Alte Seeds holst du
   über das Uhr-Symbol daneben zurück.
 - **Neue Standardwerte:** Mindestqualität „ab B“ und maximale Länge „bis 2 Minuten“ (`DEFAULT_MIN_QUALITY`,
@@ -135,9 +136,9 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 
 ## Einstellungen für Qualität und Größe, Rekorde verwalten
 
-- **Herkunft, Datum und Qualität** der Aufnahme stehen jetzt im **©-Tooltip** (Maus über das ©) statt als Text unter dem Spektrogramm. Wird ein Vogelbild gezeigt, steht der Bildnachweis darunter.
+- **Herkunft, Datum und Qualität** der Aufnahme stehen jetzt im **©-Tooltip** (Maus über das ©) statt als Text unter dem Spektrogramm. Wird ein Tierbild gezeigt, steht der Bildnachweis darunter.
 - **Mindestqualität der Aufnahmen** (in den Grundeinstellungen, ersetzt den früheren Schalter „Nur gute Aufnahmen“): Alle / ab C / ab B / nur A. Gibt es für eine Art keine passende Aufnahme, nimmt das Quiz die beste vorhandene.
-- **Größe von Spektrogramm/Bild:** Klein (480 × 200), Mittel (720 × 280) oder Groß (960 × 380). Die Werte stehen in `vogelquiz/views/game.py` unter `MEDIA_SIZES`.
+- **Größe von Spektrogramm/Bild:** Klein (480 × 200), Mittel (720 × 280) oder Groß (960 × 380). Die Werte stehen in `ecosoundquiz/views/game.py` unter `MEDIA_SIZES`.
 - **Rekordlisten zeigen alle Einträge** (lange Listen scrollen). Jedes Spiel ist ein eigener Eintrag, auch wenn der Name schon vorkommt.
 - **Rekorde löschen:** In „Neue Einstellungen“ unter der Rekordliste „Rekorde dieser Liste löschen“, in „Grundeinstellungen“ „Alle Rekordlisten löschen“. „Alle Ergebnisse löschen“ lässt die Rekorde stehen. Beides fragt vorher nach.
 
@@ -165,12 +166,12 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 | 4 | 70–89 | Starke Ohren! |
 | 5 | ab 90 | Du kennst dich richtig gut mit Arten aus! |
 
-GIFs legst du in `assets/images/results/level_1/` bis `level_5/` (Dateiname egal, mehrere pro Ordner werden zufällig gewählt). Ist ein Ordner leer, erscheint nur der Text. Sprüche und Texte stehen in `vogelquiz/i18n.py` unter `results.level1_title` bis `results.level5_text`, die Prozentgrenzen in `vogelquiz/views/results.py` (`LEVELS`).
+GIFs legst du in `assets/images/results/level_1/` bis `level_5/` (Dateiname egal, mehrere pro Ordner werden zufällig gewählt). Ist ein Ordner leer, erscheint nur der Text. Sprüche und Texte stehen in `ecosoundquiz/i18n.py` unter `results.level1_title` bis `results.level5_text`, die Prozentgrenzen in `ecosoundquiz/views/results.py` (`LEVELS`).
 
 ## Ruhigere Farben und bessere Bedienung
 
 - Antwortknöpfe sind neutral (dunkelgrau mit Rand). Erst nach der Antwort wird die richtige Art **grün mit ✓**, eine falsche Wahl **rot mit ✗** markiert, alle anderen werden blass.
-- Nur noch eine Akzentfarbe (gedecktes Waldgrün `#3F8F5A`) statt Neongrün. Alle Farben stehen zentral in `vogelquiz/ui.py`.
+- Nur noch eine Akzentfarbe (gedecktes Waldgrün `#3F8F5A`) statt Neongrün. Alle Farben stehen zentral in `ecosoundquiz/ui.py`.
 - Tastenkürzel im Quiz: **1–9** wählt eine Antwort (die Nummer steht klein im Knopf), **Leertaste** spielt das Audio nochmal, **Enter** geht weiter.
 - Laufender Punktestand neben der Runde („3 von 4 richtig“).
 - Größere Antwortknöpfe, Menüknöpfe im gleichen Stil, dünne Trennlinien in den Einstellungen.
@@ -215,9 +216,9 @@ Außerdem behobene Fehler aus der alten Version:
 In den Grundeinstellungen unter „Artenlisten“ wählt man eine Region (Europa oder Nordamerika, gespeichert als `region` in
 `config.json`). Sie bestimmt, welche Standardlisten es unter „Liste auswählen“ gibt, und welcher Kontinent in „Arten
 anzeigen“ voreingestellt ist (dort jederzeit umstellbar). „Eigene Listen“ und „Meine Fehlerarten“ gelten für alle Regionen,
-das Zufallsquiz nimmt weiterhin Vögel der ganzen Welt. Änderungen an Standardlisten werden je Region gespeichert.
+das Zufallsquiz zieht weiterhin aus Arten der ganzen Welt. Änderungen an Standardlisten werden je Region gespeichert.
 
-Neue Region: Datei `data/species_lists_<region>.json` anlegen, in `REGION_LISTS` (`vogelquiz/config.py`) eintragen (Schlüssel wie
+Neue Region: Datei `data/species_lists_<region>.json` anlegen, in `REGION_LISTS` (`ecosoundquiz/config.py`) eintragen (Schlüssel wie
 in der Spalte `Kontinente`) und in `.github/workflows/release.yml` bei `--add-data` ergänzen.
 
 ## Neue Listen hinzufügen
@@ -240,7 +241,7 @@ Die Spalte `Gruppe` in der CSV sagt, in welcher Xeno-Canto-Gruppe eine Art liegt
 `birds` (Standard, auch wenn die Spalte leer ist oder fehlt), `bats`, `grasshoppers`, `frogs` oder `land mammals`.
 Für Nicht-Vögel wird die Gruppe bei der Xeno-Canto-Suche mitgeschickt (`grp:"bats"`),
 und die Wikipedia-Bildsuche sucht mit „bat“, „Orthoptera“, „frog“ bzw. „mammal“ statt „bird“.
-Das Zufallsquiz im Menü nimmt nur Vögel.
+Das Zufallsquiz im Menü zieht aus allen Tiergruppen, jede Art ist gleich wahrscheinlich.
 
 ### Kontinente
 
@@ -273,7 +274,7 @@ Optional ein Icon ablegen: `assets/icon.ico` (Windows), `assets/icon.icns` (macO
 `tools/fix_flet_pack.py` behebt beim Bauen einen Fehler in flet-cli 1.1.2 und wird vom Workflow gebraucht.
 
 Ergebnisse, Einstellungen, API-Key und Cache der fertigen Programme liegen unter Windows in
-`C:\Users\<Name>\AppData\Local\SoundBirdQuiz\`, unter macOS und Linux in `~/SoundBirdQuiz/`.
+`C:\Users\<Name>\AppData\Local\EcoSoundQuiz\`, unter macOS und Linux in `~/EcoSoundQuiz/`.
 Jede Person trägt beim ersten Start ihren eigenen Xeno-Canto API-Key über das Zahnrad ein.
 
 Hinweise:
@@ -300,10 +301,10 @@ Arten eintippen kannst du in jeder Sprache der CSV, gemischt ist auch erlaubt (z
 
 Fehlt eine Spalte (z.B. mit der alten `Europ_Species_3.csv`), werden die englischen Namen gezeigt.
 
-Die Texte stehen in `vogelquiz/i18n.py`. Für eine weitere Sprache:
+Die Texte stehen in `ecosoundquiz/i18n.py`. Für eine weitere Sprache:
 1. in `LANGUAGES` einen Eintrag ergänzen (z.B. `"nl": "Nederlands"`),
 2. in `TEXTS` einen Block mit denselben Schlüsseln anlegen (fehlende Texte fallen auf Deutsch zurück),
-3. in `vogelquiz/species.py` bei `LANGUAGE_COLUMNS` den Spaltennamen eintragen (z.B. `"nl": ("Niederländisch",)`),
+3. in `ecosoundquiz/species.py` bei `LANGUAGE_COLUMNS` den Spaltennamen eintragen (z.B. `"nl": ("Niederländisch",)`),
 4. in `data/species_lists.json` optional `name_nl` für die Listennamen ergänzen.
 
 ## Audio bricht nach ~1 Sekunde ab

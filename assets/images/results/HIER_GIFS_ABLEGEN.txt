@@ -8,4 +8,4 @@ GIFs (oder Bilder) für die Ergebnisseite. Je nach Prozent richtig wird ein zuf�
 
 Beispiel: gull.gif nach level_1, flamingos.gif nach level_5. Dateinamen sind egal, mehrere pro Ordner gehen auch.
 Ist ein Ordner leer, erscheint nur der Text.
-Sprüche und Texte ändern: in vogelquiz/i18n.py unter results.level1_title … results.level5_text.
+Sprüche und Texte ändern: in ecosoundquiz/i18n.py unter results.level1_title … results.level5_text.

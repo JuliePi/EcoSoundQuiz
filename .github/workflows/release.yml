@@ -1,5 +1,5 @@
 # ============================================================================
-#  Baut Sound-BirdQuiz automatisch für Windows, macOS und Linux,
+#  Baut Eco Sound Quiz automatisch für Windows, macOS und Linux,
 #  sobald auf GitHub ein Release veröffentlicht wird, und hängt die fertigen
 #  Programmdateien an genau dieses Release an.
 #
@@ -75,7 +75,7 @@ jobs:
           VERSION="${TAG#v}"                       # "v1.0.0" -> "1.0.0"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "ASSET_NAME=Sound-BirdQuiz-${VERSION}-${{ matrix.label }}" >> "$GITHUB_ENV"
+          echo "ASSET_NAME=EcoSoundQuiz-${VERSION}-${{ matrix.label }}" >> "$GITHUB_ENV"
 
       - name: Programm bauen (flet pack)
         run: |
@@ -89,12 +89,12 @@ jobs:
           case "$RUNNER_OS" in
             Windows) [ -f assets/icon.ico ]  && EXTRA+=(--icon assets/icon.ico) ;;
             macOS)   [ -f assets/icon.icns ] && EXTRA+=(--icon assets/icon.icns)
-                     EXTRA+=(--bundle-id de.soundbirdquiz.app) ;;
+                     EXTRA+=(--bundle-id de.ecosoundquiz.app) ;;
             Linux)   [ -f assets/icon.png ]  && EXTRA+=(--icon assets/icon.png) ;;
           esac
 
-          flet pack main.py --name SoundBirdQuiz "${EXTRA[@]}" \
-            --product-name "Sound-BirdQuiz" --product-version "$PV" \
+          flet pack main.py --name EcoSoundQuiz "${EXTRA[@]}" \
+            --product-name "Eco Sound Quiz" --product-version "$PV" \
             --add-data "assets:assets" \
             --add-data "$CSV:data" \
             --add-data "data/species_lists.json:data" \
@@ -109,13 +109,13 @@ jobs:
           case "$RUNNER_OS" in
             Windows)
               # Eine einzelne .exe: herunterladen, doppelklicken, fertig
-              cp dist/SoundBirdQuiz.exe "upload/${ASSET_NAME}.exe" ;;
+              cp dist/EcoSoundQuiz.exe "upload/${ASSET_NAME}.exe" ;;
             macOS)
               # Eine .app ist in Wahrheit ein Ordner, daher als ZIP (ditto erhält alle Mac-Eigenheiten)
-              ditto -c -k --keepParent dist/SoundBirdQuiz.app "upload/${ASSET_NAME}.zip" ;;
+              ditto -c -k --keepParent dist/EcoSoundQuiz.app "upload/${ASSET_NAME}.zip" ;;
             Linux)
               # tar.gz behält das "ausführbar"-Recht der Datei
-              tar -czf "upload/${ASSET_NAME}.tar.gz" -C dist SoundBirdQuiz ;;
+              tar -czf "upload/${ASSET_NAME}.tar.gz" -C dist EcoSoundQuiz ;;
           esac
           ls -la upload
 

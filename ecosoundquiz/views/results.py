@@ -62,7 +62,7 @@ def _credit_icon(level: int):
                  license=credit["license"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    return ft.Container(ft.Icon(ft.Icons.COPYRIGHT_OUTLINED, size=18, color=ft.Colors.GREY), padding=8, tooltip=text)
+    return ft.Container(ft.Icon(ft.Icons.COPYRIGHT_OUTLINED, size=18, color=ui.TEXT_MUTED), padding=8, tooltip=text)
 
 
 def _feedback_card(correct_pct: int, gif: str | None, col=None, compact: bool = False):
@@ -173,7 +173,7 @@ def _overview(correct: int, wrong: int, gif_for_level, lives_mode: bool = False,
 
 
 def _accuracy_color(acc: float):
-    return ui.ACCENT if acc >= 70 else (ui.SKIPPED_TEXT if acc >= 40 else ui.WRONG_TEXT)
+    return ui.ACCENT_LINE if acc >= 70 else (ui.SKIPPED_TEXT if acc >= 40 else ui.WRONG_TEXT)
 
 
 def _species_list(session_id: int):
@@ -309,7 +309,7 @@ def _species_over_time(page: ft.Page):
             df = db.species_accuracy_over_time(scientific_key(info))
             holder.content = (_empty(t("results.no_trend", name=display_name(info))) if df.empty else
                               _line_chart(df["session_id"].tolist(), df["accuracy"].tolist(),
-                                          t("results.percent_correct"), t("results.session"), ui.ACCENT))
+                                          t("results.percent_correct"), t("results.session"), ui.ACCENT_LINE))
         holder.update()
 
     def show_valid(e):
@@ -343,7 +343,7 @@ def _daily():
         holder.content = _line_chart(
             df["day"].tolist(), df[col].tolist(),
             t("results.audio_count") if col == "total_audios" else t("results.percent_correct"), t("results.date"),
-            ft.Colors.LIGHT_BLUE_300 if col == "total_audios" else ui.ACCENT, max_y=max_y)
+            ft.Colors.LIGHT_BLUE_300 if col == "total_audios" else ui.ACCENT_LINE, max_y=max_y)
 
     def toggle(e):
         mode["value"] = "avg_accuracy" if mode["value"] == "total_audios" else "total_audios"

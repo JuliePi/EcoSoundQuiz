@@ -33,12 +33,14 @@ def _cell(value) -> str:
 
 # Einmal ein Nachschlage-Dictionary bauen: jeder Name in jeder Sprache -> alle Namen der Art.
 # So kannst du Arten in jeder Sprache der CSV eintippen.
+# Wissenschaftliche Namen zuerst: "Prinia striata" ist z.B. auch der italienische Name einer anderen Art.
 _LOOKUP: dict[str, dict] = {}
-for _, _row in species_df.iterrows():
-    _info = {col: _cell(_row[col]) for col in NAME_COLUMNS}
-    for _col in NAME_COLUMNS:
-        if _info[_col]:
-            _LOOKUP.setdefault(_norm(_info[_col]), {**_info, "display_language": _col})
+_INFOS = [{col: _cell(_row[col]) for col in NAME_COLUMNS} for _, _row in species_df.iterrows()]
+for _cols in (NAME_COLUMNS[:1], NAME_COLUMNS[1:]):
+    for _info in _INFOS:
+        for _col in _cols:
+            if _info[_col]:
+                _LOOKUP.setdefault(_norm(_info[_col]), {**_info, "display_language": _col})
 
 
 # Tiergruppe je Art (Spalte "Gruppe": birds, bats, grasshoppers, frogs, land mammals – so heißen die Gruppen bei
@@ -75,12 +77,10 @@ def recording_count(scientific) -> int | None:
     return _RECORDINGS.get(_norm(scientific))
 
 
-def bird_species_df() -> pd.DataFrame:
-    """Nur die Vögel der CSV (z.B. für das Zufallsquiz)."""
-    if GROUP_COLUMN not in species_df.columns:
-        return species_df
-    groups = species_df[GROUP_COLUMN].fillna("birds").astype(str).str.strip().str.lower()
-    return species_df[groups.isin(("birds", ""))]
+def random_species(n: int) -> list[str]:
+    """n zufällige Arten (wissenschaftlich) aus allen Tiergruppen. Jede Art der CSV ist gleich wahrscheinlich."""
+    names = species_df["Wissenschaftlich"].dropna().drop_duplicates()
+    return [_cell(name).replace("+", " ") for name in names.sample(n=min(n, len(names)))]
 
 
 def lookup_species(name) -> dict | None:

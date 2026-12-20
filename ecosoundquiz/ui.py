@@ -13,29 +13,31 @@ THEMES = {
     # Ruhige, fast neutrale Grautöne mit einem Hauch Grün (Stil wie shadcn/ui): Flächen heben sich
     # durch dünne Ränder ab statt durch kräftige Farben.
     "dark": {
-        "BG": "#1D221F",                # neutrales Grau mit leichtem Grünstich
-        "BG_LIGHT": "#252B27",          # Karten
-        "BORDER": "#353D38",            # Rand von Karten
-        "ACCENT": "#3F8F5A",            # gedecktes Waldgrün: die EINZIGE Akzentfarbe
-        "TEXT": "#F2F6F3",
-        "TEXT_MUTED": "#A6B1AA",
+        "BG": "#465049",                # helles Moosgrau
+        "BG_LIGHT": "#525D56",          # Karten
+        "BORDER": "#68746C",            # Rand von Karten
+        "ACCENT": "#37854F",            # gedecktes Waldgrün: die EINZIGE Akzentfarbe
+        "ACCENT_LINE": "#93D3A4",       # Akzent für Balken, Linien und Rahmen: heller, damit er auf Grau auffällt
+        "TEXT": "#F7FAF8",
+        "TEXT_MUTED": "#D3DCD6",
         # Neutrale Knöpfe (Antworten im Quiz, Menü): ruhig, Farbe kommt erst durch das Ergebnis
-        "NEUTRAL_BG": "#2B322E",
-        "NEUTRAL_HOVER": "#343C37",
-        "NEUTRAL_BORDER": "#4A554E",
-        "SELECTED_BG": "#2D4B38",       # angekreuzt (Modus "mehrere gleichzeitig")
-        "RIGHT_TEXT": ft.Colors.GREEN_300,   # für Text auf dem Hintergrund
-        "WRONG_TEXT": ft.Colors.RED_300,
+        "NEUTRAL_BG": "#5A665E",
+        "NEUTRAL_HOVER": "#65726A",
+        "NEUTRAL_BORDER": "#808D85",
+        "SELECTED_BG": "#3F6E50",       # angekreuzt (Modus "mehrere gleichzeitig")
+        "RIGHT_TEXT": "#B5E0B7",        # für Text auf dem Hintergrund
+        "WRONG_TEXT": "#FFC2BA",
         "SKIPPED_TEXT": ft.Colors.AMBER_300,
-        "DANGER": ft.Colors.RED_300,
-        "DIVIDER": "#353D38",
-        "PLOT_BG": "#252B27",
+        "DANGER": "#FFC2BA",
+        "DIVIDER": "#68746C",
+        "PLOT_BG": "#525D56",
     },
     "light": {
         "BG": "#F7F8F7",
         "BG_LIGHT": "#FFFFFF",
         "BORDER": "#E2E6E3",
         "ACCENT": "#357A4C",            # etwas dunkler, damit weiße Schrift auf hellem Grund gut lesbar bleibt
+        "ACCENT_LINE": "#357A4C",
         "TEXT": "#18201C",
         "TEXT_MUTED": "#5F6B64",
         "NEUTRAL_BG": "#F0F3F1",
@@ -59,7 +61,8 @@ MISSED = "#8D6E1B"            # war zu hören, wurde aber nicht angekreuzt
 ON_COLOR = ft.Colors.WHITE    # Schrift auf RIGHT/WRONG/MISSED/ACCENT
 
 THEME = "dark"
-BG = BG_LIGHT = BORDER = ACCENT = TEXT = TEXT_MUTED = NEUTRAL_BG = NEUTRAL_HOVER = NEUTRAL_BORDER = SELECTED_BG = None
+BG = BG_LIGHT = BORDER = ACCENT = ACCENT_LINE = TEXT = TEXT_MUTED = None
+NEUTRAL_BG = NEUTRAL_HOVER = NEUTRAL_BORDER = SELECTED_BG = None
 RIGHT_TEXT = WRONG_TEXT = SKIPPED_TEXT = DANGER = DIVIDER = PLOT_BG = None
 
 
@@ -71,6 +74,16 @@ def apply_theme(name: str | None = None) -> str:
     THEME = name if name in THEMES else "dark"
     globals().update(THEMES[THEME])
     return THEME
+
+
+def dark_theme() -> ft.Theme:
+    """Fenster, Menüs und Feldbeschriftungen von Flet im selben Grau wie der Rest (sonst fast schwarz)."""
+    c = THEMES["dark"]
+    return ft.Theme(color_scheme_seed=c["ACCENT"], color_scheme=ft.ColorScheme(
+        surface=c["BG"], surface_container_low=c["BG_LIGHT"], surface_container=c["BG_LIGHT"],
+        surface_container_high=c["BG_LIGHT"], surface_container_highest=c["NEUTRAL_BG"],
+        on_surface=c["TEXT"], on_surface_variant=c["TEXT_MUTED"], outline=c["TEXT_MUTED"],
+        outline_variant=c["BORDER"]))
 
 
 def theme_mode() -> ft.ThemeMode:
@@ -238,7 +251,7 @@ def stat_tile(label, value, sub=None, icon=None, value_color=None, progress=None
         head.append(ft.Icon(icon, size=16, color=TEXT_MUTED))
     controls = [ft.Row(head), ft.Text(str(value), size=30, weight=ft.FontWeight.BOLD, color=value_color or TEXT)]
     if progress is not None:
-        controls.append(ft.ProgressBar(value=max(0, min(1, progress)), color=value_color or ACCENT,
+        controls.append(ft.ProgressBar(value=max(0, min(1, progress)), color=value_color or ACCENT_LINE,
                                        bgcolor=NEUTRAL_BG, border_radius=4, bar_height=6))
     if sub:
         controls.append(ft.Text(sub, size=12, color=TEXT_MUTED))

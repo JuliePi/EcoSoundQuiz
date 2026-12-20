@@ -1,4 +1,4 @@
-# Taxophone 
+# Eco Sound Quiz
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
@@ -30,7 +30,7 @@ A flexible quiz for training and testing your knowledge of animal sounds, using 
 
 ## Download and start
 
-Open the **[latest release](https://github.com/JuliePi/SoundBirdQuiz/releases/latest)** and, under **Assets**,
+Open the **[latest release](https://github.com/JuliePi/EcoSoundQuiz/releases/latest)** and, under **Assets**,
 download the file for your system. 
 
 | Your system | File |
@@ -42,17 +42,17 @@ download the file for your system.
 | Ubuntu 22.04, Mint 21 | `…-Linux-Ubuntu22.tar.gz` |
 
 - **Windows:** double-click the `.exe`. If “Windows protected your PC” appears, click **More info** → **Run anyway**.
-- **macOS:** unpack the `.zip`, move `SoundBirdQuiz.app` to Applications and open it. If macOS blocks it:
+- **macOS:** unpack the `.zip`, move `EcoSoundQuiz.app` to Applications and open it. If macOS blocks it:
   **System Settings** → **Privacy & Security** → **Open Anyway**.
 - **Linux:** install the sound packages once, then unpack and start:
   ```bash
   sudo apt install libmpv2 libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-good libsecret-1-0
-  tar -xzf Sound-BirdQuiz-*-Linux-*.tar.gz
-  ./SoundBirdQuiz
+  tar -xzf EcoSoundQuiz-*-Linux-*.tar.gz
+  ./EcoSoundQuiz
   ```
   On Ubuntu 22.04 / Mint 21, use `libmpv1` instead of `libmpv2`.
 
-The quiz downloads recordings and bird pictures live while you play, so it needs an internet connection.
+The quiz downloads recordings and animal pictures live while you play, so it needs an internet connection.
 The first start takes a little longer.
 
 ### xeno-canto API key
@@ -86,15 +86,15 @@ Then you are ready to start!
 For developers, or if there is no file for your system. Needs Python 3.10–3.14 (3.12 recommended).
 
 ```bash
-git clone https://github.com/JuliePi/SoundBirdQuiz.git
-cd SoundBirdQuiz
+git clone https://github.com/JuliePi/EcoSoundQuiz.git
+cd EcoSoundQuiz
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt   # Windows: .venv\Scripts\python
 .venv/bin/python main.py
 ```
 
 On Linux, also install `python3-venv` and the sound packages from [Download and start](#download-and-start).
-On Windows, `Einrichten.bat` (set up) and `Vogelquiz_starten.bat` (start) do the same with a double-click;
+On Windows, `Einrichten.bat` (set up) and `EcoSoundQuiz_starten.bat` (start) do the same with a double-click;
 on Linux, `einrichten.sh` and `starten.sh`.
 
 ---
@@ -107,12 +107,12 @@ on Linux, `einrichten.sh` and `starten.sh`.
 | Your virus scanner blocks the program | Allow it in the scanner, or use [Run from source](#run-from-source). |
 | macOS: the app “cannot be opened” | **System Settings** → **Privacy & Security** → **Open Anyway**. Check that the file matches your chip (Apple menu → About This Mac). |
 | Linux: `error while loading shared libraries: libmpv.so…` | The sound packages are missing, or you have the file for the other Ubuntu version. |
-| Linux: `Permission denied` | Run `chmod +x SoundBirdQuiz` once. |
+| Linux: `Permission denied` | Run `chmod +x EcoSoundQuiz` once. |
 | No recordings / xeno-canto error | Check the API key and your internet connection. xeno-canto is sometimes overloaded; try again in a moment. |
 | The quiz is slow / recordings take long to load | Every recording is downloaded live, and some are several minutes long. Under **gear icon** → **Maximum recording length**, choose **Up to 15 seconds** or **Up to 30 seconds**. Switching off **Show spectrogram** in the quiz settings can help too. xeno-canto is sometimes overloaded; then it helps to wait a moment. |
 | No sound | Check your audio output device. Windows “N” editions: install the “Media Feature Pack” under Optional features. |
-| Errors while loading bird pictures | Wikipedia slows down too many requests. Wait a moment; loaded pictures are kept. |
-| Start fresh | Delete the data folder: `%LOCALAPPDATA%\SoundBirdQuiz` (Windows), `~/SoundBirdQuiz` (macOS/Linux), or `data/user/` and `cache/` when run from source. |
+| Errors while loading animal pictures | Wikipedia slows down too many requests. Wait a moment; loaded pictures are kept. |
+| Start fresh | Delete the data folder: `%LOCALAPPDATA%\EcoSoundQuiz` (Windows), `~/EcoSoundQuiz` (macOS/Linux), or `data/user/` and `cache/` when run from source. |
 
 **Requirements:** Windows 10/11, macOS or Linux (tested on Ubuntu 22.04/24.04), an internet connection while you play
 and a free xeno-canto API key. Running from source also needs Python 3.10–3.14 and the packages in `requirements.txt`.
@@ -124,7 +124,7 @@ and a free xeno-canto API key. Running from source also needs Python 3.10–3.14
 A fun project by Julie Pieper and Lukas Griem.
 
 Recordings: [xeno-canto.org](https://xeno-canto.org) (licence per recording, see © in the quiz).
-Bird pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) Pixabay (author and licence per picture, see ©) and Lukas Griem.
+Animal pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) Pixabay (author and licence per picture, see ©) and Lukas Griem.
 
 ## License
 

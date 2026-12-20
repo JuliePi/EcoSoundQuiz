@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sound-BirdQuiz starten. Aufruf im Terminal:  bash starten.sh
+# Eco Sound Quiz starten. Aufruf im Terminal:  bash starten.sh
 cd "$(dirname "$0")" || exit 1
 if [ ! -x .venv/bin/python ]; then
     echo "Das Quiz ist noch nicht eingerichtet. Bitte zuerst ausfuehren:  bash einrichten.sh"
@@ -17,7 +17,7 @@ if [ -n "$NICHT_SCHREIBBAR" ]; then
     echo "  chmod -R u+rwX \"$(pwd -P)\""
     echo
     echo "Liegt der Ordner auf einem USB-Stick oder einer Windows-Partition? Dann zuerst"
-    echo "in den Persoenlichen Ordner kopieren (z.B. nach ~/Sound-BirdQuiz) und dort starten."
+    echo "in den Persoenlichen Ordner kopieren (z.B. nach ~/EcoSoundQuiz) und dort starten."
     echo
     echo "Zur Fehlersuche:"
     ls -ld "$(pwd -P)" "$(pwd -P)/data" 2>&1 | sed 's/^/  /'

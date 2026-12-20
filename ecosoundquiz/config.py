@@ -17,9 +17,9 @@ IS_PACKAGED = getattr(sys, "frozen", False) or bool(os.getenv("FLET_APP_STORAGE_
 if IS_PACKAGED:
     # Der Programmordner einer .exe ist nur temporär bzw. schreibgeschützt.
     # Ergebnisse, Einstellungen und Cache landen deshalb im Benutzerprofil:
-    # C:\Users\<Name>\AppData\Local\SoundBirdQuiz
+    # C:\Users\<Name>\AppData\Local\EcoSoundQuiz
     WRITABLE_DIR = Path(os.getenv("FLET_APP_STORAGE_DATA")
-                        or Path(os.getenv("LOCALAPPDATA", Path.home())) / "SoundBirdQuiz")
+                        or Path(os.getenv("LOCALAPPDATA", Path.home())) / "EcoSoundQuiz")
 else:
     WRITABLE_DIR = BASE_DIR
 

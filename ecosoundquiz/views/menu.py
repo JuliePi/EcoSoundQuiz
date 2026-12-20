@@ -4,7 +4,7 @@ import flet as ft
 from .. import ui
 from ..config import MENU_IMAGES_DIR
 from ..i18n import t
-from ..species import bird_species_df
+from ..species import random_species
 from ..state import QuizSettings
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
@@ -23,10 +23,8 @@ def build_menu(page: ft.Page) -> ft.View:
     about = ui.info_dialog(page, t("menu.about_title"), t("menu.about_text"))
 
     async def random_quiz(e):
-        birds = bird_species_df()   # Zufallsquiz nur mit Vögeln, ohne Fledermäuse/Heuschrecken
-        n = min(10, len(birds))
         settings = QuizSettings(
-            species_list=", ".join(birds.sample(n=n)["Deutsch"].tolist()),
+            species_list=", ".join(random_species(10)),
             show_images=True,
             show_spectrogram=True,
         )
@@ -95,7 +93,7 @@ def build_menu(page: ft.Page) -> ft.View:
     else:
         background = ft.Container(expand=True, bgcolor=ui.BG_LIGHT)
 
-    overlay = ft.Text("SOUND\nBIRD\nQUIZ", size=130, weight=ft.FontWeight.BOLD,
+    overlay = ft.Text("ECO\nSOUND\nQUIZ", size=130, weight=ft.FontWeight.BOLD,
                       text_align=ft.TextAlign.CENTER,
                       # auf Fotos weiß, ohne Bilder in der Schriftfarbe des Farbschemas
                       color=ft.Colors.with_opacity(0.7, ft.Colors.WHITE) if images else

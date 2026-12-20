@@ -2,9 +2,9 @@
 # desktop_flavor = "full" ist fuer Linux noetig: Nur der volle Flet-Client enthaelt
 # Ton (flet-audio) und Diagramme (flet-charts). Unter Windows ist "full" ohnehin Standard.
 [project]
-name = "soundbirdquiz"
+name = "ecosoundquiz"
 version = "1.0.0"
-description = "Vogelstimmen-Quiz"
+description = "Tierstimmen-Quiz"
 requires-python = ">=3.10"
 dependencies = [
   "flet==1.1.2",
@@ -20,9 +20,9 @@ dependencies = [
 ]
 
 [tool.flet]
-product = "Sound-BirdQuiz"
+product = "Eco Sound Quiz"
 company = "L. Griem & J. Pieper"
-copyright = "© 2025 Sound-BirdQuiz"
+copyright = "© 2025 Eco Sound Quiz"
 desktop_flavor = "full"
 
 [tool.flet.app]

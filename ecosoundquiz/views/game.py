@@ -24,7 +24,7 @@ KEYS_NEXT = {"Enter", "Numpad Enter"}
 # Bei noch mehr Arten per Maus.
 ANSWER_KEYS = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-# Größe von Spektrogramm/Vogelbild, einstellbar unter "Neue Einstellungen"
+# Größe von Spektrogramm/Tierbild, einstellbar unter "Neue Einstellungen"
 MEDIA_SIZES = {"small": (480, 200), "medium": (720, 280), "large": (960, 380)}
 
 MAX_LIVES = 3              # Spielmodus "lives": so viele Fehler sind erlaubt
@@ -91,18 +91,18 @@ class GameView:
         media_width, media_height = MEDIA_SIZES[get_media_size()]
         self.media_image = ft.Image(src=ui.TRANSPARENT_PIXEL, width=media_width, height=media_height,
                                     fit=ft.BoxFit.CONTAIN, border_radius=5)
-        self.zoom_src = None   # was beim Klick groß gezeigt wird (Spektrogramm in hoher Auflösung bzw. Vogelbild)
+        self.zoom_src = None   # was beim Klick groß gezeigt wird (Spektrogramm in hoher Auflösung bzw. Tierbild)
         self.media_box = ft.Container(content=self.media_image, on_click=self._zoom, tooltip=t("game.zoom_tooltip"),
                                       ink=False)
 
         # Audio-Fortschritt: Balken + "0:12 / 0:35"
-        self.audio_bar = ft.ProgressBar(value=0, width=media_width - 110, color=ui.ACCENT,
+        self.audio_bar = ft.ProgressBar(value=0, width=media_width - 110, color=ui.ACCENT_LINE,
                                         bgcolor=ui.NEUTRAL_BG, border_radius=4)
         self.audio_time = ft.Text("0:00 / 0:00", size=12, color=ui.TEXT_MUTED, width=100,
                                   text_align=ft.TextAlign.RIGHT)
         self.audio_duration_ms = 0
         self.copyright_info = ft.IconButton(icon=ft.Icons.COPYRIGHT_OUTLINED, icon_size=18,
-                                            icon_color=ft.Colors.GREY, tooltip=t("game.copyright_tooltip"))
+                                            icon_color=ui.TEXT_MUTED, tooltip=t("game.copyright_tooltip"))
 
         self.species_buttons: list[ft.Button] = []
         for index, (scientific, display) in enumerate(self.species_mapping.items()):
@@ -209,7 +209,7 @@ class GameView:
     @staticmethod
     def _button_style(highlight: bool) -> ft.ButtonStyle:
         # Markierte Antwort (Pfeiltasten) bekommt einen dicken grünen Rand
-        return ft.ButtonStyle(side=ft.BorderSide(3, ui.ACCENT) if highlight else ft.BorderSide(1, ui.NEUTRAL_BORDER),
+        return ft.ButtonStyle(side=ft.BorderSide(3, ui.ACCENT_LINE) if highlight else ft.BorderSide(1, ui.NEUTRAL_BORDER),
                               shape=ft.RoundedRectangleBorder(radius=10),
                               padding=ft.Padding.symmetric(horizontal=18))
 
@@ -278,7 +278,7 @@ class GameView:
 
         self.page.show_dialog(ft.AlertDialog(
             modal=True,
-            title=ft.Row([ft.Icon(ft.Icons.INFO_OUTLINE, color=ui.ACCENT), ft.Text(t("game.mix_hint_title"))],
+            title=ft.Row([ft.Icon(ft.Icons.INFO_OUTLINE, color=ui.ACCENT_LINE), ft.Text(t("game.mix_hint_title"))],
                          spacing=10),
             content=ft.Container(width=520, content=ft.Column(
                 [ft.Text(t("game.mix_hint_text")), dont_show], tight=True, spacing=16)),
@@ -429,7 +429,7 @@ class GameView:
         btn.icon = ft.Icons.CHECK_BOX if selected else ft.Icons.CHECK_BOX_OUTLINE_BLANK
         btn.icon_color = ui.TEXT
         btn.opacity = 1
-        btn.style = ft.ButtonStyle(side=ft.BorderSide(3 if selected else 1, ui.ACCENT if selected else ui.NEUTRAL_BORDER),
+        btn.style = ft.ButtonStyle(side=ft.BorderSide(3 if selected else 1, ui.ACCENT_LINE if selected else ui.NEUTRAL_BORDER),
                                    shape=ft.RoundedRectangleBorder(radius=10),
                                    padding=ft.Padding.symmetric(horizontal=18))
 

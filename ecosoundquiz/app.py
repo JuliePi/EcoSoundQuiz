@@ -12,12 +12,12 @@ from .views.settings import build_settings
 
 
 def main(page: ft.Page):
-    page.title = "Sound-BirdQuiz"
+    page.title = "Eco Sound Quiz"
     ui.apply_theme()                 # hell oder dunkel, aus den Grundeinstellungen
     page.bgcolor = ui.BG
     page.theme_mode = ui.theme_mode()
-    page.theme = ft.Theme(color_scheme_seed=ui.ACCENT)
-    page.dark_theme = ft.Theme(color_scheme_seed=ui.ACCENT)
+    page.theme = ft.Theme(color_scheme_seed=ui.THEMES["light"]["ACCENT"])
+    page.dark_theme = ui.dark_theme()
     # Mindestgröße: kleiner lässt sich das Fenster nicht ziehen, damit nichts verschwindet
     page.window.min_width = 1000
     page.window.min_height = 680

@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 REM ============================================================
-REM  Sound-BirdQuiz einrichten (nur einmal noetig)
+REM  Eco Sound Quiz einrichten (nur einmal noetig)
 REM  Legt die Python-Umgebung .venv an und installiert alle Pakete.
 REM ============================================================
 cd /d "%~dp0"
@@ -60,7 +60,7 @@ if errorlevel 1 (
 
 echo.
 echo ============================================================
-echo  Fertig! Starte das Quiz jetzt mit Vogelquiz_starten.bat
+echo  Fertig! Starte das Quiz jetzt mit EcoSoundQuiz_starten.bat
 echo  Beim ersten Start: Zahnrad unten links - Xeno-Canto API-Key eintragen.
 echo ============================================================
 pause

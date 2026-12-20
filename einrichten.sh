@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-#  Sound-BirdQuiz einrichten (nur einmal noetig)
+#  Eco Sound Quiz einrichten (nur einmal noetig)
 #  Legt die Python-Umgebung .venv an und installiert alle Pakete.
 #  Aufruf im Terminal:  bash einrichten.sh
 # ============================================================
@@ -20,7 +20,7 @@ if [ -n "$NICHT_SCHREIBBAR" ]; then
     echo "  chmod -R u+rwX \"$(pwd -P)\""
     echo
     echo "Liegt der Ordner auf einem USB-Stick oder einer Windows-Partition? Dann zuerst"
-    echo "in den Persoenlichen Ordner kopieren (z.B. nach ~/Sound-BirdQuiz) und dort starten."
+    echo "in den Persoenlichen Ordner kopieren (z.B. nach ~/EcoSoundQuiz) und dort starten."
     echo
     echo "Zur Fehlersuche:"
     ls -ld "$(pwd -P)" "$(pwd -P)/data" 2>&1 | sed 's/^/  /'

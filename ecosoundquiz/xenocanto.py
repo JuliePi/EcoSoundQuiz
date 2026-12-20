@@ -22,7 +22,7 @@ from .i18n import t
 from .species import species_group
 
 XC_API = "https://xeno-canto.org/api/3/recordings"
-HEADERS = {"User-Agent": "SoundBirdQuiz/1.0.0 (private Python bird sound quiz)"}
+HEADERS = {"User-Agent": "EcoSoundQuiz/1.0.0 (private Python animal sound quiz)"}
 
 MAX_AUDIO_BYTES = 40 * 1024 * 1024   # größere Dateien (lange WAVs) werden weiter gestreamt
 MAX_CACHED_AUDIOS = 300              # ältere Aufnahmen fliegen aus dem Cache
