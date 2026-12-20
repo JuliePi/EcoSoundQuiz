@@ -12,8 +12,10 @@ grp:grasshoppers). Fledermausrufe sind Ultraschall: solche WAV-Aufnahmen werden
 10-fach verlangsamt abgespielt (Zeitdehnung), damit man sie hören kann.
 """
 import hashlib
+import os
 import random
 import struct
+from pathlib import Path
 
 import aiohttp
 
@@ -198,7 +200,8 @@ def _build_recording(rec: dict, scientific: str) -> dict:
 
 
 def _prune_audio_cache() -> None:
-    files = sorted(AUDIO_CACHE.glob("*.audio"), key=lambda p: p.stat().st_mtime, reverse=True)
+    files = sorted((p for p in AUDIO_CACHE.iterdir() if p.suffix != ".part"),
+                   key=lambda p: p.stat().st_mtime, reverse=True)
     for old in files[MAX_CACHED_AUDIOS:]:
         try:
             old.unlink()
@@ -234,8 +237,34 @@ def time_expand_wav(data: bytes, factor: int = TIME_EXPANSION) -> bytes:
     return data
 
 
-async def download_audio(url: str | None, rec_id: str, time_expand: bool = False) -> bytes | None:
-    """Lädt die komplette Aufnahme (oder nimmt sie aus dem Cache).
+def _audio_suffix(head: bytes) -> str:
+    """Dateiendung nach dem Inhalt. Der Mac-Player erkennt das Format sonst nicht immer."""
+    for magic, suffix in ((b"RIFF", ".wav"), (b"ID3", ".mp3"), (b"fLaC", ".flac"), (b"OggS", ".ogg")):
+        if head.startswith(magic):
+            return suffix
+    if head[4:8] == b"ftyp":
+        return ".m4a"
+    return ".mp3" if len(head) > 1 and head[0] == 0xFF and head[1] & 0xE0 == 0xE0 else ".audio"
+
+
+def _cached_audio(stem: str) -> Path | None:
+    for path in AUDIO_CACHE.glob(f"{stem}.*"):
+        if path.suffix == ".part":
+            continue
+        try:
+            if path.suffix == ".audio":      # ältere Fassungen haben alles als .audio gespeichert
+                with path.open("rb") as f:
+                    head = f.read(12)
+                path = path.replace(path.with_suffix(_audio_suffix(head)))
+            os.utime(path)                   # gerade gebraucht: fliegt nicht als "alt" aus dem Cache
+        except OSError:
+            pass
+        return path
+    return None
+
+
+async def download_audio(url: str | None, rec_id: str, time_expand: bool = False) -> str | None:
+    """Lädt die komplette Aufnahme (oder nimmt sie aus dem Cache) und gibt den Dateipfad zurück.
 
     time_expand=True (Fledermäuse): Ultraschall-WAVs werden verlangsamt, siehe time_expand_wav.
     Gibt None zurück, wenn das nicht klappt. Dann wird wie früher die URL gestreamt.
@@ -243,9 +272,9 @@ async def download_audio(url: str | None, rec_id: str, time_expand: bool = False
     if not url:
         return None
     name = rec_id or hashlib.md5(url.encode()).hexdigest()
-    path = AUDIO_CACHE / f"{name}{'_te' if time_expand else ''}.audio"
-    if path.exists():
-        return path.read_bytes()
+    stem = f"{name}{'_te' if time_expand else ''}"
+    if cached := _cached_audio(stem):
+        return str(cached)
 
     timeout = aiohttp.ClientTimeout(total=90, sock_read=30)
     try:
@@ -274,11 +303,16 @@ async def download_audio(url: str | None, rec_id: str, time_expand: bool = False
     if time_expand:
         data = time_expand_wav(data)
 
+    path = AUDIO_CACHE / f"{stem}{_audio_suffix(data[:12])}"
     tmp = path.with_suffix(".part")
-    tmp.write_bytes(data)
-    tmp.replace(path)
+    try:
+        tmp.write_bytes(data)
+        tmp.replace(path)
+    except OSError as err:     # z.B. Platte voll: dann streamen
+        print(f"[WARN] Audio {rec_id} konnte nicht gespeichert werden: {err}")
+        return None
     _prune_audio_cache()
-    return data
+    return str(path)
 
 
 async def download_image(url: str) -> bytes | None:

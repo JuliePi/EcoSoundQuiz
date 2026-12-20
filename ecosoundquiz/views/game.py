@@ -3,6 +3,7 @@
 Audio läuft jetzt über flet-audio statt VLC: keine VLC-Installation mehr nötig.
 """
 import asyncio
+from pathlib import Path
 
 import flet as ft
 import flet_audio as fa
@@ -302,8 +303,8 @@ class GameView:
             if self.settings.show_spectrogram and not self.mix_mode and recording.get("sonogram_url"):
                 recording["sonogram_task"] = self._background(download_image(recording["sonogram_url"]))
             # Ganze Datei vorab laden: gestreamte Audios brachen sonst manchmal nach ~1 s ab
-            recording["audio_bytes"] = await download_audio(recording["audio_url"], recording.get("id", ""),
-                                                           time_expand=recording.get("time_expand", False))
+            recording["audio_file"] = await download_audio(recording["audio_url"], recording.get("id", ""),
+                                                          time_expand=recording.get("time_expand", False))
         return recording
 
     def _draw_species(self, rng) -> list[str]:
@@ -384,7 +385,7 @@ class GameView:
         except OSError:
             pass
         # Komplett geladene Datei bevorzugen, sonst (Download gescheitert) wie früher streamen
-        self.audio_sources = [(r.get("audio_bytes") or r["audio_url"], off)
+        self.audio_sources = [(r.get("audio_file") or r["audio_url"], off)
                               for r, off in zip(parts, recording["offsets"])]
         if "mix" in recording:
             await self._start_mix_round(recording["mix"])
@@ -558,7 +559,11 @@ class GameView:
             # verspätete Meldungen eines schon freigegebenen Players (vorige Runde) ignorieren
             return lambda e: handler(e, i) if any(a is audio for a in self.audios) else None
 
-        audio = fa.Audio(src=src, autoplay=True, volume=1.0, on_loaded=event(self._on_loaded),
+        # Dateipfad statt Daten übergeben: große Aufnahmen frieren sonst das ganze Fenster sekundenlang ein
+        # (gemessen: etwa 0,2 s pro MB). Nur ein Browser kommt nicht an die Datei heran.
+        if self.page.web and not src.startswith("http"):
+            src = Path(src).read_bytes()
+        audio = fa.Audio(src=src, autoplay=True, volume=1.0,
                          on_duration_change=event(self._on_duration), on_position_change=event(self._on_position))
         self.audios.append(audio)
         if self.audio is None:
@@ -593,22 +598,25 @@ class GameView:
         self._show_audio_loading(set())
         self.audio_status.update()
 
-    def _on_loaded(self, e, i: int = 0):
+    def _audio_ready(self, i: int):
         if i in self.audio_pending:
             self._show_audio_loading(self.audio_pending - {i})
             self.audio_status.update()
 
     def _on_duration(self, e, i: int = 0):
-        self._on_loaded(e, i)
+        if not e.duration or not e.duration.in_milliseconds:
+            return
+        self._audio_ready(i)
         # Gesamtlänge = die Aufnahme, die (mit Verzögerung) am längsten läuft
-        self.audio_durations[i] = (e.duration.in_milliseconds if e.duration else 0) + self._offset_ms(i)
+        self.audio_durations[i] = e.duration.in_milliseconds + self._offset_ms(i)
         self.audio_duration_ms = max(self.audio_durations.values())
         self.audio_time.value = f"{self._fmt(max(self.audio_positions.values(), default=0))} / " \
                                 f"{self._fmt(self.audio_duration_ms)}"
         self.audio_time.update()
 
     def _on_position(self, e, i: int = 0):
-        self._on_loaded(e, i)
+        if e.position > 0:          # 0 meldet der Player schon vor dem Start
+            self._audio_ready(i)
         if not self.audio_duration_ms:
             return
         self.audio_positions[i] = e.position + self._offset_ms(i)
@@ -623,7 +631,7 @@ class GameView:
         if self.audio is None or len(self.audio_sources) > 1:   # mehrere: alle neu (mit Verzögerung) starten
             await self.play_audio()
             return
-        if isinstance(self.audio_sources[0][0], str):   # gestreamt: lädt beim Wiederholen noch einmal
+        if self.audio_sources[0][0].startswith("http"):   # gestreamt: lädt beim Wiederholen noch einmal
             self._show_audio_loading({0})
             self.page.update()
         try:
