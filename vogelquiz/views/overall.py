@@ -2,8 +2,8 @@
 import flet as ft
 
 from .. import db, ui
-from ..config import (get_max_length, get_media_size, get_min_quality, get_xc_api_key, save_xc_api_key,
-                      set_pref)
+from ..config import (REGION_LISTS, get_max_length, get_media_size, get_min_quality, get_region, get_xc_api_key,
+                      save_xc_api_key, set_pref)
 from ..i18n import LANGUAGES, get_language, get_name_mode, set_language, set_name_mode, t
 from .list_editor import build_list_editor
 
@@ -106,6 +106,20 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
         on_select=save_pref("media_size"),
     )
 
+    # --- Region der Artenlisten ---
+    def region_changed(e):
+        set_pref("region", region_dropdown.value)
+        lists_box.content = build_list_editor(page)     # Listen der neuen Region anzeigen
+        lists_box.update()
+        ui.snack(page, t("overall.saved"))
+
+    region_dropdown = ft.Dropdown(
+        label=t("lists.region"), value=get_region(), width=280,
+        options=[ft.DropdownOption(key=r, text=t(f"continent:{r}")) for r in REGION_LISTS],
+        on_select=region_changed,
+    )
+    lists_box = ft.Container(build_list_editor(page))
+
     # --- Rekordlisten löschen ---
     lists, entries = db.highscore_counts()
     records_text = ft.Text(t("overall.records_text", lists=lists, entries=entries), size=16, color=ui.TEXT)
@@ -150,7 +164,9 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
                             controls=[quality_dropdown, length_dropdown, size_dropdown])),
                 card(heading(t("lists.title")),
                      ft.Text(t("lists.text"), color=ui.TEXT_MUTED, size=13),
-                     build_list_editor(page)),
+                     region_dropdown,
+                     ft.Text(t("lists.region_text"), color=ui.TEXT_MUTED, size=13),
+                     lists_box),
                 card(heading("Xeno-Canto"),
                      ft.Text(t("overall.xc_text"), color=ui.TEXT),
                      ft.Row([key_field, ui.primary_button(t("save"), ft.Icons.SAVE, save_key)])),

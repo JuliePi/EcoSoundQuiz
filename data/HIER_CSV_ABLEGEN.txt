@@ -1,1 +1,1 @@
-Artenliste des Quiz (Spalten: ID, Deutsch, Wissenschaftlich, Englisch, Italienisch, Spanisch, Französisch, Portugiesisch). Eine neuere Version einfach mit gleichem Namen hier ersetzen.
+Artenliste des Quiz (Spalten: ID, Deutsch, Wissenschaftlich, Englisch, Italienisch, Spanisch, Französisch, Portugiesisch, Aufnahmen, Gruppe, Liste, Kontinente). Eine neuere Version einfach mit gleichem Namen hier ersetzen.

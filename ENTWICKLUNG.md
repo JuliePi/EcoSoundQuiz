@@ -15,8 +15,9 @@ Vogelquiz/
 │
 ├── data/
 │   ├── Europ_Species_4.csv    ← HIER deine Artenliste rein (Spalten: Deutsch, Wissenschaftlich, Englisch,
-│   │                            Italienisch, Spanisch, Französisch, Portugiesisch, Gruppe)
-│   ├── species_lists.json     ← Habitat-/Artengruppen-Listen (früher fest im Code)
+│   │                            Italienisch, Spanisch, Französisch, Portugiesisch, Gruppe, Kontinente)
+│   ├── species_lists.json     ← Habitat-/Artengruppen-Listen für Europa (früher fest im Code)
+│   ├── species_lists_north_america.json  ← dasselbe für Nordamerika
 │   └── user/                  ← legt das Programm selbst an
 │       ├── settings.json      ← letzte Quiz-Einstellungen
 │       ├── game_results.db    ← alle Ergebnisse (SQLite)
@@ -71,7 +72,8 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   kommen damit klar (Übersehen zählt nicht als Verwechslung in der Matrix). Spektrogramm/Bild gibt es in diesem
   Modus nicht, der ©-Tooltip zeigt nach dem Auflösen alle Aufnahmen.
 - **Arten anzeigen:** Knopf neben „Liste auswählen“ (und bei den eigenen Listen). Zeigt alle Arten der CSV mit
-  Suche in allen Sprachen, ein Klick hängt die Art an das Feld an. Code: `views/species_picker.py`.
+  Suche in allen Sprachen und Filtern für Tiergruppe und Kontinent, ein Klick hängt die Art an das Feld an.
+  Code: `views/species_picker.py`.
 - **Hinweis bei wenigen Aufnahmen:** Startet man ein Quiz aus „Neue Einstellungen“ mit Arten unter 10 Aufnahmen (Spalte
   `Aufnahmen` der CSV, Grenze `FEW_RECORDINGS` in `views/settings.py`), werden sie vor dem Start aufgelistet.
 - **Artenlisten bearbeiten** in den Grundeinstellungen: alle Ordner („Habitate“, „Leicht verwechselbar“ …) und Listen
@@ -208,6 +210,16 @@ Außerdem behobene Fehler aus der alten Version:
 - Die Artensuche (`lookup_species`) lief bei jedem Aufruf über die ganze CSV. Jetzt ein Dictionary.
 - Bei falscher Antwort wird jetzt zusätzlich die richtige Art grün markiert.
 
+## Regionen der Artenlisten
+
+In den Grundeinstellungen unter „Artenlisten“ wählt man eine Region (Europa oder Nordamerika, gespeichert als `region` in
+`config.json`). Sie bestimmt, welche Standardlisten es unter „Liste auswählen“ gibt, und welcher Kontinent in „Arten
+anzeigen“ voreingestellt ist (dort jederzeit umstellbar). „Eigene Listen“ und „Meine Fehlerarten“ gelten für alle Regionen,
+das Zufallsquiz nimmt weiterhin Vögel der ganzen Welt. Änderungen an Standardlisten werden je Region gespeichert.
+
+Neue Region: Datei `data/species_lists_<region>.json` anlegen, in `REGION_LISTS` (`vogelquiz/config.py`) eintragen (Schlüssel wie
+in der Spalte `Kontinente`) und in `.github/workflows/release.yml` bei `--add-data` ergänzen.
+
 ## Neue Listen hinzufügen
 
 Im Programm geht das über die Grundeinstellungen. Für alle (mit dem nächsten Release) in
@@ -229,6 +241,15 @@ Die Spalte `Gruppe` in der CSV sagt, in welcher Xeno-Canto-Gruppe eine Art liegt
 Für Nicht-Vögel wird die Gruppe bei der Xeno-Canto-Suche mitgeschickt (`grp:"bats"`),
 und die Wikipedia-Bildsuche sucht mit „bat“, „Orthoptera“, „frog“ bzw. „mammal“ statt „bird“.
 Das Zufallsquiz im Menü nimmt nur Vögel.
+
+### Kontinente
+
+Die Spalte `Kontinente` in der CSV sagt, wo eine Art vorkommt, mehrere mit `|` getrennt (z.B. `europe|asia`). Möglich sind
+`europe`, `asia`, `africa`, `north_america`, `south_america`, `oceania` und `antarctica`. Fehlt die Spalte, fehlt nur der Filter.
+
+Gefüllt wird sie mit `python tools/add_continents.py` aus den Fundorten bei [GBIF](https://www.gbif.org). Nach neuen Arten in
+der CSV einfach nochmal starten, vorhandene Einträge (auch von Hand geänderte) bleiben stehen. Einzelne Irrgäste werden
+herausgefiltert (Grenzwerte oben im Skript), eingeführte Arten und regelmäßige Gäste zählen mit.
 
 Fledermausrufe sind Ultraschall. WAV-Aufnahmen mit mindestens 96 kHz Abtastrate werden
 deshalb 10-fach verlangsamt abgespielt (wie ein Zeitdehnungs-Detektor). Bereits gedehnte

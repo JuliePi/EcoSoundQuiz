@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from .config import CUSTOM_LISTS_FILE, SPECIES_CSV, SPECIES_LISTS_JSON, USER_LISTS_FILE
+from .config import CUSTOM_LISTS_FILE, DATA_DIR, REGION_LISTS, SPECIES_CSV, USER_DIR, get_region
 from .i18n import get_language, get_name_mode, t
 
 species_df = pd.read_csv(SPECIES_CSV, encoding="utf-8-sig")
@@ -55,6 +55,11 @@ if GROUP_COLUMN in species_df.columns:
 def species_group(scientific) -> str:
     """'birds', 'bats', 'grasshoppers', 'frogs' oder 'land mammals' für einen wissenschaftlichen Namen."""
     return _GROUPS.get(_norm(scientific), "birds")
+
+
+# Kontinente je Art (Spalte "Kontinente", z.B. "europe|asia", darf auch fehlen). Füllt tools/add_continents.py.
+CONTINENT_COLUMN = "Kontinente"
+CONTINENTS = ("europe", "asia", "africa", "north_america", "south_america", "oceania", "antarctica")
 
 
 # Zahl der Aufnahmen auf Xeno-Canto je Art (Spalte "Aufnahmen", darf auch fehlen)
@@ -124,9 +129,19 @@ def convert_species_list(species_str: str) -> tuple[dict, list]:
 
 # ------------------------------------------------------------ Artenlisten
 # Aufbau: {"Ordner": {"Listenname": {"arten": "...", "name_en": "...", "soundtyp": "...", "other": "..."}}}
-# Mitgeliefert wird data/species_lists.json. Ändert man diese Listen in den Grundeinstellungen, liegt die eigene
-# Fassung in data/user/species_lists.json und ersetzt sie. Der Ordner "Eigene Listen" hat eine eigene Datei.
+# Jede Region hat eine mitgelieferte Datei in data/ (config.REGION_LISTS). Ändert man diese Listen in den
+# Grundeinstellungen, liegt die eigene Fassung unter demselben Namen in data/user/ und ersetzt sie.
+# Der Ordner "Eigene Listen" hat eine eigene Datei und gilt für alle Regionen.
 MY_LISTS = "Eigene Listen"
+
+
+def _standard_file():
+    return DATA_DIR / REGION_LISTS[get_region()]
+
+
+def _user_file():
+    """Geänderte Standardlisten der Region, gibt es erst nach der ersten Änderung."""
+    return USER_DIR / REGION_LISTS[get_region()]
 
 
 def _read_json(path) -> dict | None:
@@ -151,15 +166,15 @@ def _only_lists(lists) -> dict:
 
 
 def lists_changed() -> bool:
-    """Wurden die Standardlisten schon einmal geändert?"""
-    return USER_LISTS_FILE.exists()
+    """Wurden die Standardlisten der Region schon einmal geändert?"""
+    return _user_file().exists()
 
 
 def load_lists() -> dict:
-    """Alle Ordner mit ihren Listen, "Eigene Listen" zuerst."""
-    main = _read_json(USER_LISTS_FILE)
+    """Alle Ordner der eingestellten Region mit ihren Listen, "Eigene Listen" zuerst."""
+    main = _read_json(_user_file())
     if main is None:            # nichts geändert (oder eigene Datei kaputt)
-        main = _read_json(SPECIES_LISTS_JSON) or {}
+        main = _read_json(_standard_file()) or {}
     own = _only_lists(_read_json(CUSTOM_LISTS_FILE))
     return {MY_LISTS: dict(sorted(own.items(), key=lambda kv: kv[0].lower())),
             **{str(k): _only_lists(v) for k, v in main.items() if k != MY_LISTS}}
@@ -172,13 +187,13 @@ def save_lists(folders: dict) -> None:
         _write_json(CUSTOM_LISTS_FILE, folders[MY_LISTS])
     main = {k: v for k, v in folders.items() if k != MY_LISTS}
     if list(main.items()) != [(k, v) for k, v in old.items() if k != MY_LISTS]:
-        _write_json(USER_LISTS_FILE, main)
+        _write_json(_user_file(), main)
 
 
 def restore_standard_lists() -> None:
-    """Standardlisten wie mitgeliefert. Selbst angelegte Ordner und Listen bleiben."""
+    """Standardlisten der Region wie mitgeliefert. Selbst angelegte Ordner und Listen bleiben."""
     folders = load_lists()
-    for folder, lists in (_read_json(SPECIES_LISTS_JSON) or {}).items():
+    for folder, lists in (_read_json(_standard_file()) or {}).items():
         folders[folder] = {**lists, **{n: e for n, e in folders.get(folder, {}).items() if n not in lists}}
     save_lists(folders)
 
@@ -195,7 +210,7 @@ def list_title(name: str, entry: dict) -> str:
 
 
 def all_species() -> list[dict]:
-    """Alle Arten der CSV für die Übersicht: Anzeigename, wissenschaftlicher Name, Gruppe, Suchtext."""
+    """Alle Arten der CSV für die Übersicht: Anzeigename, wissenschaftlicher Name, Gruppe, Kontinente, Suchtext."""
     rows, seen = [], set()
     for _, row in species_df.iterrows():
         sci = _cell(row["Wissenschaftlich"])
@@ -205,5 +220,7 @@ def all_species() -> list[dict]:
         info = lookup_species(sci) or {}
         names = " ".join(_cell(row[c]) for c in NAME_COLUMNS)
         rows.append({"name": display_name(info) if info else sci, "scientific": sci.replace("+", " "),
-                     "group": species_group(sci), "search": _norm(names)})
+                     "group": species_group(sci),
+                     "continents": set(_cell(row.get(CONTINENT_COLUMN)).lower().split("|")) - {""},
+                     "search": _norm(names)})
     return sorted(rows, key=lambda r: r["name"].lower())

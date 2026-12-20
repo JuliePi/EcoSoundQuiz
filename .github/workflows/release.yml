@@ -98,6 +98,7 @@ jobs:
             --add-data "assets:assets" \
             --add-data "$CSV:data" \
             --add-data "data/species_lists.json:data" \
+            --add-data "data/species_lists_north_america.json:data" \
             -y
 
           ls -la dist

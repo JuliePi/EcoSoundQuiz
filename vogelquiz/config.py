@@ -32,7 +32,10 @@ DATA_DIR = BASE_DIR / "data"
 # deine Artenliste: die neueste vorhandene Version wird genommen (…_4 vor …_3)
 SPECIES_CSV = next((p for p in (DATA_DIR / "Europ_Species_4.csv", DATA_DIR / "Europ_Species_3.csv") if p.exists()),
                    DATA_DIR / "Europ_Species_4.csv")
-SPECIES_LISTS_JSON = DATA_DIR / "species_lists.json"  # Habitat-/Gruppenlisten
+# Region der Artenlisten -> Datei mit den Standardlisten. Gleicher Dateiname in data/user: vom Nutzer geänderte Fassung.
+# Die Schlüssel sind dieselben wie in der CSV-Spalte "Kontinente".
+REGION_LISTS = {"europe": "species_lists.json", "north_america": "species_lists_north_america.json"}
+DEFAULT_REGION = "europe"
 
 # --- Dinge, die das Programm selbst anlegt ----------------------------------
 USER_DIR = WRITABLE_DIR / "data" / "user"
@@ -40,7 +43,6 @@ SETTINGS_FILE = USER_DIR / "settings.json"        # letzte Quiz-Einstellungen
 DB_FILE = USER_DIR / "game_results.db"            # alle Ergebnisse
 CONFIG_FILE = USER_DIR / "config.json"            # z.B. Xeno-Canto API-Key
 CUSTOM_LISTS_FILE = USER_DIR / "custom_lists.json"  # eigene Artenlisten (Grundeinstellungen)
-USER_LISTS_FILE = USER_DIR / "species_lists.json"  # geänderte Standardlisten, gibt es erst nach der ersten Änderung
 SEEDS_FILE = USER_DIR / "seeds.json"              # gespielte Seeds: Arten + Aufnahmen je Runde
 
 CACHE_DIR = WRITABLE_DIR / "cache"                   # darf jederzeit gelöscht werden
@@ -92,6 +94,12 @@ def get_min_quality() -> str:
     """'' = alle Aufnahmen, sonst 'C', 'B' oder 'A'."""
     q = get_pref("min_quality", DEFAULT_MIN_QUALITY)
     return q if q in ("", "A", "B", "C") else DEFAULT_MIN_QUALITY
+
+
+def get_region() -> str:
+    """Region, deren Artenlisten gerade angeboten werden."""
+    region = get_pref("region", DEFAULT_REGION)
+    return region if region in REGION_LISTS else DEFAULT_REGION
 
 
 def get_media_size() -> str:

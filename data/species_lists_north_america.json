@@ -1,0 +1,293 @@
+{
+  "Habitate": {
+    "Laubwald im Osten": {
+      "arten": "Hylocichla mustelina, Seiurus aurocapilla, Vireo olivaceus, Piranga olivacea, Contopus virens, Baeolophus bicolor, Melanerpes carolinus, Sitta carolinensis, Myiarchus crinitus, Pheucticus ludovicianus",
+      "name_en": "Eastern deciduous forest",
+      "name_it": "Bosco di latifoglie dell'est",
+      "name_es": "Bosque caducifolio del este",
+      "name_fr": "Forêt de feuillus de l'Est",
+      "name_pt": "Floresta caducifólia do leste"
+    },
+    "Borealer Nadelwald": {
+      "arten": "Zonotrichia albicollis, Catharus guttatus, Troglodytes hiemalis, Perisoreus canadensis, Poecile hudsonicus, Regulus satrapa, Corthylio calendula, Loxia leucoptera, Setophaga magnolia, Sitta canadensis",
+      "name_en": "Boreal forest",
+      "name_it": "Foresta boreale",
+      "name_es": "Bosque boreal",
+      "name_fr": "Forêt boréale",
+      "name_pt": "Floresta boreal"
+    },
+    "Prärie & Grasland": {
+      "arten": "Sturnella neglecta, Spiza americana, Ammodramus savannarum, Passerculus sandwichensis, Pooecetes gramineus, Dolichonyx oryzivorus, Eremophila alpestris, Bartramia longicauda, Colinus virginianus, Centronyx henslowii",
+      "name_en": "Prairie & grassland",
+      "name_it": "Prateria",
+      "name_es": "Praderas",
+      "name_fr": "Prairie",
+      "name_pt": "Pradaria"
+    },
+    "Wüste im Südwesten": {
+      "arten": "Campylorhynchus brunneicapillus, Callipepla gambelii, Toxostoma curvirostre, Auriparus flaviceps, Melanerpes uropygialis, Phainopepla nitens, Geococcyx californianus, Amphispiza bilineata, Polioptila melanura, Melozone fusca",
+      "name_en": "Southwestern desert",
+      "name_it": "Deserto del sud-ovest",
+      "name_es": "Desierto del suroeste",
+      "name_fr": "Désert du Sud-Ouest",
+      "name_pt": "Deserto do sudoeste"
+    },
+    "Feuchtgebiet Binnenland": {
+      "arten": "Agelaius phoeniceus, Cistothorus palustris, Melospiza georgiana, Porzana carolina, Rallus limicola, Botaurus lentiginosus, Geothlypis trichas, Gavia immer, Podilymbus podiceps, Antigone canadensis",
+      "name_en": "Inland wetland",
+      "name_it": "Zone umide interne",
+      "name_es": "Humedales interiores",
+      "name_fr": "Zones humides intérieures",
+      "name_pt": "Zonas húmidas interiores"
+    },
+    "Küste (typische Arten)": {
+      "arten": "Haematopus palliatus, Leucophaeus atricilla, Sterna forsteri, Sternula antillarum, Thalasseus maximus, Rynchops niger, Tringa semipalmata, Charadrius semipalmatus, Ammospiza maritima, Rallus crepitans",
+      "name_en": "Coast (typical species)",
+      "name_it": "Costa (specie tipiche)",
+      "name_es": "Costa (especies típicas)",
+      "name_fr": "Côte (espèces typiques)",
+      "name_pt": "Costa (espécies típicas)"
+    },
+    "Gebirge im Westen": {
+      "arten": "Nucifraga columbiana, Poecile gambeli, Cyanocitta stelleri, Myadestes townsendi, Sitta pygmaea, Piranga ludoviciana, Ixoreus naevius, Selasphorus platycercus, Cinclus mexicanus, Pipilo chlorurus",
+      "name_en": "Western mountains",
+      "name_it": "Montagne dell'ovest",
+      "name_es": "Montañas del oeste",
+      "name_fr": "Montagnes de l'Ouest",
+      "name_pt": "Montanhas do oeste"
+    },
+    "Siedlung": {
+      "arten": "Turdus migratorius, Cardinalis cardinalis, Cyanocitta cristata, Zenaida macroura, Mimus polyglottos, Haemorhous mexicanus, Spinus tristis, Passer domesticus, Sturnus vulgaris, Corvus brachyrhynchos",
+      "name_en": "Towns & villages",
+      "name_it": "Città e paesi",
+      "name_es": "Pueblos y ciudades",
+      "name_fr": "Villes et villages",
+      "name_pt": "Vilas e cidades"
+    }
+  },
+  "Artengruppe": {
+    "Ammern (Neuweltammern)": {
+      "arten": "Melospiza melodia, Zonotrichia albicollis, Zonotrichia leucophrys, Spizella passerina, Spizella pusilla, Passerculus sandwichensis, Melospiza georgiana, Passerella iliaca, Melospiza lincolnii, Junco hyemalis",
+      "name_en": "New World sparrows",
+      "name_it": "Passeri americani",
+      "name_es": "Gorriones americanos",
+      "name_fr": "Bruants américains",
+      "name_pt": "Pardais americanos"
+    },
+    "Drosseln & Hüttensänger": {
+      "arten": "Turdus migratorius, Catharus guttatus, Catharus ustulatus, Catharus fuscescens, Catharus minimus, Hylocichla mustelina, Ixoreus naevius, Sialia sialis, Sialia mexicana, Myadestes townsendi",
+      "name_en": "Thrushes & bluebirds",
+      "name_it": "Tordi e uccelli azzurri",
+      "name_es": "Zorzales y azulejos",
+      "name_fr": "Grives et merlebleus",
+      "name_pt": "Tordos e azulões"
+    },
+    "Enten": {
+      "arten": "Anas platyrhynchos, Aix sponsa, Anas rubripes, Anas acuta, Anas carolinensis, Mareca strepera, Mareca americana, Spatula discors, Spatula clypeata, Bucephala clangula",
+      "name_en": "Ducks",
+      "name_it": "Anatre",
+      "name_es": "Patos",
+      "name_fr": "Canards",
+      "name_pt": "Patos"
+    },
+    "Eulen": {
+      "arten": "Strix varia, Bubo virginianus, Megascops asio, Megascops kennicottii, Aegolius acadicus, Glaucidium gnoma, Athene cunicularia, Tyto furcata, Strix occidentalis, Asio otus",
+      "name_en": "Owls",
+      "name_it": "Gufi e civette",
+      "name_es": "Búhos y lechuzas",
+      "name_fr": "Chouettes et hiboux",
+      "name_pt": "Corujas e mochos"
+    },
+    "Greifvögel & Falken": {
+      "arten": "Buteo jamaicensis, Buteo lineatus, Buteo platypterus, Buteo swainsoni, Accipiter cooperii, Accipiter striatus, Haliaeetus leucocephalus, Pandion haliaetus, Falco sparverius, Falco peregrinus",
+      "name_en": "Birds of prey",
+      "name_it": "Rapaci",
+      "name_es": "Rapaces",
+      "name_fr": "Rapaces",
+      "name_pt": "Aves de rapina"
+    },
+    "Kardinäle & Tangaren": {
+      "arten": "Cardinalis cardinalis, Pheucticus ludovicianus, Pheucticus melanocephalus, Passerina cyanea, Passerina amoena, Passerina caerulea, Passerina ciris, Piranga olivacea, Piranga rubra, Piranga ludoviciana",
+      "name_en": "Cardinals, grosbeaks & tanagers",
+      "name_it": "Cardinali e piranghe",
+      "name_es": "Cardenales y pirangas",
+      "name_fr": "Cardinaux et pirangas",
+      "name_pt": "Cardeais e pirangas"
+    },
+    "Meisen & Kleiber": {
+      "arten": "Poecile atricapillus, Poecile carolinensis, Poecile gambeli, Poecile rufescens, Poecile hudsonicus, Baeolophus bicolor, Baeolophus inornatus, Sitta carolinensis, Sitta canadensis, Sitta pygmaea",
+      "name_en": "Chickadees, titmice & nuthatches",
+      "name_it": "Cince e picchi muratori",
+      "name_es": "Carboneros y trepadores",
+      "name_fr": "Mésanges et sittelles",
+      "name_pt": "Chapins e trepadeiras"
+    },
+    "Möwen": {
+      "arten": "Larus delawarensis, Larus smithsonianus, Larus occidentalis, Larus californicus, Larus marinus, Larus glaucescens, Larus heermanni, Leucophaeus atricilla, Leucophaeus pipixcan, Chroicocephalus philadelphia",
+      "name_en": "Gulls",
+      "name_it": "Gabbiani",
+      "name_es": "Gaviotas",
+      "name_fr": "Goélands et mouettes",
+      "name_pt": "Gaivotas"
+    },
+    "Spechte": {
+      "arten": "Dryobates pubescens, Leuconotopicus villosus, Dryobates nuttallii, Melanerpes carolinus, Melanerpes erythrocephalus, Melanerpes formicivorus, Colaptes auratus, Dryocopus pileatus, Sphyrapicus varius, Sphyrapicus ruber",
+      "name_en": "Woodpeckers",
+      "name_it": "Picchi",
+      "name_es": "Pájaros carpinteros",
+      "name_fr": "Pics",
+      "name_pt": "Pica-paus"
+    },
+    "Stärlinge": {
+      "arten": "Agelaius phoeniceus, Xanthocephalus xanthocephalus, Sturnella magna, Sturnella neglecta, Icterus galbula, Icterus spurius, Icterus bullockii, Dolichonyx oryzivorus, Molothrus ater, Quiscalus quiscula",
+      "name_en": "Blackbirds & orioles",
+      "name_it": "Itteridi",
+      "name_es": "Ictéridos",
+      "name_fr": "Ictéridés",
+      "name_pt": "Icterídeos"
+    },
+    "Tyrannen": {
+      "arten": "Empidonax traillii, Empidonax alnorum, Empidonax minimus, Empidonax virescens, Contopus virens, Contopus cooperi, Sayornis phoebe, Sayornis nigricans, Myiarchus crinitus, Tyrannus tyrannus",
+      "name_en": "Tyrant flycatchers",
+      "name_it": "Tirannidi",
+      "name_es": "Tiránidos",
+      "name_fr": "Tyrans",
+      "name_pt": "Tiranídeos"
+    },
+    "Vireos": {
+      "arten": "Vireo olivaceus, Vireo gilvus, Vireo griseus, Vireo solitarius, Vireo flavifrons, Vireo bellii, Vireo huttoni, Vireo philadelphicus, Vireo cassinii, Vireo plumbeus",
+      "name_en": "Vireos",
+      "name_it": "Vireonidi",
+      "name_es": "Vireos",
+      "name_fr": "Viréos",
+      "name_pt": "Vireos"
+    },
+    "Waldsänger": {
+      "arten": "Setophaga petechia, Setophaga coronata, Setophaga virens, Setophaga ruticilla, Setophaga magnolia, Setophaga americana, Geothlypis trichas, Mniotilta varia, Seiurus aurocapilla, Cardellina canadensis",
+      "name_en": "Wood warblers",
+      "name_it": "Parulidi",
+      "name_es": "Reinitas",
+      "name_fr": "Parulines",
+      "name_pt": "Parulídeos"
+    },
+    "Watvögel": {
+      "arten": "Charadrius vociferus, Tringa melanoleuca, Tringa flavipes, Tringa semipalmata, Tringa solitaria, Actitis macularius, Numenius americanus, Scolopax minor, Gallinago delicata, Calidris minutilla",
+      "name_en": "Shorebirds",
+      "name_it": "Limicoli",
+      "name_es": "Limícolas",
+      "name_fr": "Limicoles",
+      "name_pt": "Limícolas"
+    },
+    "Zaunkönige": {
+      "arten": "Troglodytes aedon, Troglodytes hiemalis, Troglodytes pacificus, Thryothorus ludovicianus, Thryomanes bewickii, Cistothorus palustris, Cistothorus stellaris, Campylorhynchus brunneicapillus, Catherpes mexicanus, Salpinctes obsoletus",
+      "name_en": "Wrens",
+      "name_it": "Scriccioli",
+      "name_es": "Chochines",
+      "name_fr": "Troglodytes",
+      "name_pt": "Carriças"
+    }
+  },
+  "Leicht verwechselbar": {
+    "Wanderdrossel – Rosenbrust-Kernknacker (Song)": {
+      "arten": "Turdus migratorius, Pheucticus ludovicianus",
+      "name_en": "American Robin – Rose-breasted Grosbeak (Song)",
+      "name_it": "Pettirosso americano – Beccogrosso pettorosa (Song)",
+      "name_es": "Zorzal americano – Picogrueso pechirrosado (Song)",
+      "name_fr": "Merle d'Amérique – Cardinal à poitrine rose (Song)",
+      "name_pt": "Tordo-americano – Realejo (Song)",
+      "soundtyp": "Song"
+    },
+    "Schwirrammer – Winterammer (Song)": {
+      "arten": "Spizella passerina, Junco hyemalis",
+      "name_en": "Chipping Sparrow – Dark-eyed Junco (Song)",
+      "name_it": "Passero cinquettante – Junco occhiscuri (Song)",
+      "name_es": "Chingolo cejiblanco – Junco ojioscuro (Song)",
+      "name_fr": "Bruant familier – Junco ardoisé (Song)",
+      "name_pt": "Tico-tico-de-coroa-ferrugínea – Junco-de-olho-escuro (Song)",
+      "soundtyp": "Song"
+    },
+    "Schwarzkopfmeise – Carolinameise (Song)": {
+      "arten": "Poecile atricapillus, Poecile carolinensis",
+      "name_en": "Black-capped Chickadee – Carolina Chickadee (Song)",
+      "name_it": "Cincia capinera – Cincia della Carolina (Song)",
+      "name_es": "Carbonero cabecinegro – Carbonero de Carolina (Song)",
+      "name_fr": "Mésange à tête noire – Mésange de Caroline (Song)",
+      "name_pt": "Chapim-de-barrete-preto – Chapim-carolino (Song)",
+      "soundtyp": "Song"
+    },
+    "Erlenschnäppertyrann – Weidenschnäppertyrann (Song)": {
+      "arten": "Empidonax alnorum, Empidonax traillii",
+      "name_en": "Alder Flycatcher – Willow Flycatcher (Song)",
+      "name_it": "Pigliamosche dell'ontano – Pigliamosche dei salici (Song)",
+      "name_es": "Mosquero alisero – Mosquero saucero (Song)",
+      "name_fr": "Moucherolle des aulnes – Moucherolle des saules (Song)",
+      "name_pt": "Papa-mosquitos-de-alder – Papa-mosquitos-dos-salgueiros (Song)",
+      "soundtyp": "Song"
+    },
+    "Rotaugenvireo – Graukopfvireo (Song)": {
+      "arten": "Vireo olivaceus, Vireo solitarius",
+      "name_en": "Red-eyed Vireo – Blue-headed Vireo (Song)",
+      "name_it": "Vireo occhirossi – Vireo testazzurra (Song)",
+      "name_es": "Vireo ojirrojo – Vireo solitario (Song)",
+      "name_fr": "Viréo aux yeux rouges – Viréo à tête bleue (Song)",
+      "name_pt": "Juruviara-norte-americano – Juruviara-de-cabeça-azulada (Song)",
+      "soundtyp": "Song"
+    },
+    "Dunenspecht – Haarspecht (Call)": {
+      "arten": "Dryobates pubescens, Leuconotopicus villosus",
+      "name_en": "Downy Woodpecker – Hairy Woodpecker (Call)",
+      "name_it": "Picchio lanuginoso – Picchio villoso (Call)",
+      "name_es": "Pico pubescente – Pico velloso (Call)",
+      "name_fr": "Pic mineur – Pic chevelu (Call)",
+      "name_pt": "Pica-pau-felpudo – Pica-pau-veloso (Call)",
+      "soundtyp": "Call"
+    }
+  },
+  "Andere Tiergruppen": {
+    "Fledermäuse": {
+      "arten": "Lasionycteris noctivagans, Euderma maculatum, Corynorhinus rafinesquii, Idionycteris phyllotis, Tadarida brasiliensis, Eptesicus fuscus, Lasiurus borealis, Aeorestes cinereus, Myotis lucifugus, Perimyotis subflavus",
+      "soundtyp": "All",
+      "name_en": "Bats",
+      "name_it": "Pipistrelli",
+      "name_es": "Murciélagos",
+      "name_fr": "Chauves-souris",
+      "name_pt": "Morcegos"
+    },
+    "Frösche & Kröten": {
+      "arten": "Amerana draytonii, Pseudacris crucifer, Pseudacris regilla, Pseudacris maculata, Aquarana catesbeiana, Aquarana clamitans, Anaxyrus americanus, Lithobates palustris, Dryophytes versicolor, Dryophytes cinereus",
+      "soundtyp": "All",
+      "name_en": "Frogs & toads",
+      "name_it": "Rane e rospi",
+      "name_es": "Ranas y sapos",
+      "name_fr": "Grenouilles et crapauds",
+      "name_pt": "Rãs e sapos"
+    },
+    "Heuschrecken & Grillen": {
+      "arten": "Pterophylla camellifolia, Scudderia furcata, Neoconocephalus triops, Orchelimum nigripes, Oecanthus nigricornis, Oecanthus quadripunctatus, Gryllus pennsylvanicus, Gryllus veletis, Allonemobius allardi, Hapithus saltator",
+      "soundtyp": "All",
+      "name_en": "Katydids & crickets",
+      "name_it": "Cavallette e grilli",
+      "name_es": "Saltamontes y grillos",
+      "name_fr": "Sauterelles et grillons",
+      "name_pt": "Esperanças e grilos"
+    },
+    "Säugetiere: Huf- & Raubtiere": {
+      "arten": "Canis latrans, Canis lupus, Vulpes vulpes, Urocyon cinereoargenteus, Ursus arctos, Procyon lotor, Alces alces, Cervus canadensis, Odocoileus virginianus, Rangifer tarandus",
+      "soundtyp": "All",
+      "name_en": "Mammals: ungulates & carnivores",
+      "name_it": "Mammiferi: ungulati e carnivori",
+      "name_es": "Mamíferos: ungulados y carnívoros",
+      "name_fr": "Mammifères : ongulés et carnivores",
+      "name_pt": "Mamíferos: ungulados e carnívoros"
+    },
+    "Säugetiere: Hörnchen & Pfeifhasen": {
+      "arten": "Tamiasciurus hudsonicus, Tamiasciurus douglasii, Sciurus carolinensis, Tamias striatus, Neotamias townsendii, Neotamias merriami, Neotamias amoenus, Glaucomys volans, Ochotona princeps, Otospermophilus beecheyi",
+      "soundtyp": "All",
+      "name_en": "Mammals: squirrels & pikas",
+      "name_it": "Mammiferi: scoiattoli e pika",
+      "name_es": "Mamíferos: ardillas y picas",
+      "name_fr": "Mammifères : écureuils et pikas",
+      "name_pt": "Mamíferos: esquilos e pikas"
+    }
+  }
+}
