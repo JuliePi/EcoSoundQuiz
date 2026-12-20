@@ -70,6 +70,7 @@ class GameView:
         self.audio_pending: set[int] = set()     # Aufnahmen, die der Player noch lädt
         self.audio_timeout: asyncio.TimerHandle | None = None
         self.recording: dict | None = None
+        self.mix_recordings: list[dict] = []
         self.audio_durations: dict[int, int] = {}
         self.audio_positions: dict[int, int] = {}
         self.lives = MAX_LIVES
@@ -94,6 +95,8 @@ class GameView:
                                    t("game.score", correct=0, total=0), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
                                    color=ui.TEXT_MUTED)
         self.feedback_text = ft.Text("", theme_style=ft.TextThemeStyle.TITLE_MEDIUM)
+        # nach der Antwort: Laut, Geschlecht und Alter der Aufnahme
+        self.details_text = ft.Text("", size=13, color=ui.TEXT_MUTED, visible=False, text_align=ft.TextAlign.CENTER)
         media_width, media_height = MEDIA_SIZES[get_media_size()]
         self.media_image = ft.Image(src=ui.TRANSPARENT_PIXEL, width=media_width, height=media_height,
                                     fit=ft.BoxFit.CONTAIN, border_radius=5)
@@ -168,6 +171,7 @@ class GameView:
                 self.copyright_info,
                 self.buttons_row,
                 self.feedback_text,
+                self.details_text,
                 ft.Row(spacing=20, alignment=ft.MainAxisAlignment.CENTER,
                        controls=[self.skip_button, self.confirm_button, self.next_button]),
                 ft.Text(t("game.mix_shortcuts") if self.mix_mode else t("game.shortcuts"), size=12,
@@ -175,8 +179,9 @@ class GameView:
             ],
         )
         # Die Kopfzeile steht außerhalb des scrollenden Teils und bleibt auch in kleinen Fenstern sichtbar
-        main = ft.Column(spacing=12, expand=True, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-                         controls=[top_bar, body])
+        main = ft.Column(spacing=0, expand=True, horizontal_alignment=ft.CrossAxisAlignment.STRETCH, controls=[
+            top_bar, ft.Container(expand=True, content=body,
+                                  padding=ft.Padding.only(left=20, right=20, top=12, bottom=20))])
 
         self.splash = ft.Container(
             expand=True,
@@ -197,7 +202,7 @@ class GameView:
         self.no_answer_dialog = ui.info_dialog(
             self.page, t("game.notice"), t("game.need_answer"))
 
-        self.view = ft.View(route="/game", bgcolor=ui.BG, padding=20,
+        self.view = ft.View(route="/game", bgcolor=ui.BG, padding=0,
                             controls=[ft.Stack(expand=True, controls=[main, self.splash])])
 
     def _background(self, coro):
@@ -425,6 +430,7 @@ class GameView:
     async def _start_mix_round(self, recordings: list[dict]):
         """Modus "mix": mehrere Aufnahmen gleichzeitig, Arten werden angekreuzt."""
         self.recording = None
+        self.mix_recordings = recordings
         self.mix_present = list(dict.fromkeys(r["correct_species"] for r in recordings))
         self.correct_species = self.mix_present[0]      # damit _answers_open() Bescheid weiß
         self.mix_selected = set()
@@ -444,6 +450,17 @@ class GameView:
         self.page.update()
         await self.play_audio()
         self.prefetch_task = asyncio.create_task(self._load_recording())
+
+    def _show_details(self):
+        """Laut, Geschlecht und Alter der Aufnahme(n) anzeigen, erst nach der Auflösung."""
+        if self.mix_mode:
+            lines = [f"{self.species_mapping.get(r['correct_species'], display_name(r['correct_species']))}: "
+                     f"{r['details']}" for r in self.mix_recordings if r.get("details")]
+            text = "\n".join(lines)
+        else:
+            details = (self.recording or {}).get("details")
+            text = t("game.recording_details", details=details) if details else ""
+        self.details_text.value, self.details_text.visible = text, bool(text)
 
     def _style_mix_button(self, btn):
         selected = btn.data in self.mix_selected
@@ -518,6 +535,7 @@ class GameView:
                 btn.bgcolor, btn.icon, btn.opacity = ui.NEUTRAL_BG, None, DIMMED
             btn.color = btn.icon_color = ui.ON_COLOR if heard or chosen else ui.TEXT
         self.copyright_info.visible = True
+        self._show_details()
         self.confirm_button.disabled = True
         self.skip_button.disabled = True
         self.next_button.disabled = False
@@ -687,6 +705,7 @@ class GameView:
             self.feedback_text.value, self.feedback_text.color = t("game.wrong", name=correct_display), ui.WRONG_TEXT
 
         self._show_bird_image()
+        self._show_details()
         self.skip_button.disabled = True
         self.next_button.disabled = False
         if not is_correct:
@@ -780,6 +799,7 @@ class GameView:
         for btn in self.species_buttons:
             self._mark(btn, None)
         self._show_bird_image()
+        self._show_details()
         self.skip_button.disabled = True
         self.next_button.disabled = False
         self.page.update()   # Überspringen kostet kein Leben und zählt nicht als Runde
@@ -793,6 +813,7 @@ class GameView:
         self.media_image.src = ui.TRANSPARENT_PIXEL
         self.zoom_src = None
         self.feedback_text.value = ""
+        self.details_text.visible = False
         for btn in self.species_buttons:
             btn.bgcolor, btn.icon, btn.opacity, btn.color = ui.NEUTRAL_BG, None, 1, ui.TEXT
             btn.style = self._button_style(False)

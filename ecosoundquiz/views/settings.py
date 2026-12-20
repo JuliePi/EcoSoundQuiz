@@ -382,14 +382,16 @@ def build_settings(page: ft.Page) -> ft.View:
     return ft.View(
         route="/settings",
         bgcolor=ui.BG,
-        padding=20,
-        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        padding=0, spacing=0,
+        horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         controls=[
             ui.header(page, right=[ft.IconButton(icon=ft.Icons.HELP_OUTLINE, icon_color=ui.TEXT,
                                                  tooltip=t("settings.help_tooltip"),
                                                  on_click=lambda e: page.show_dialog(help_dialog))]),
-            ui.title(t("settings.title")),
-            form,
-            ui.primary_button(t("settings.save_and_start"), ft.Icons.PLAY_ARROW, save_and_start, height=44),
+            ft.Container(expand=True, padding=ft.Padding.only(left=20, right=20, top=12, bottom=20), content=ft.Column(
+                horizontal_alignment=ft.CrossAxisAlignment.CENTER, controls=[
+                    ui.title(t("settings.title")),
+                    form,
+                    ui.primary_button(t("settings.save_and_start"), ft.Icons.PLAY_ARROW, save_and_start, height=44)])),
         ],
     )

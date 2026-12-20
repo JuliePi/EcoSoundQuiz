@@ -18,6 +18,7 @@ THEMES = {
         "BG": "#465049",                # helles Moosgrau
         "BG_LIGHT": "#525D56",          # Karten
         "BORDER": "#68746C",            # Rand von Karten
+        "PANEL": "#36403A",             # Kopfzeile und Kennzahl-Kacheln: dunkler als der Rest
         "ACCENT": "#37854F",            # gedecktes Waldgrün: die EINZIGE Akzentfarbe
         "ACCENT_LINE": "#93D3A4",       # Akzent für Balken, Linien und Rahmen: heller, damit er auf Grau auffällt
         "TEXT": "#F7FAF8",
@@ -38,6 +39,7 @@ THEMES = {
         "BG": "#F7F8F7",
         "BG_LIGHT": "#FFFFFF",
         "BORDER": "#E2E6E3",
+        "PANEL": "#E1EDE5",             # Kopfzeile und Kennzahl-Kacheln: zartes Grün
         "ACCENT": "#357A4C",            # etwas dunkler, damit weiße Schrift auf hellem Grund gut lesbar bleibt
         "ACCENT_LINE": "#357A4C",
         "TEXT": "#18201C",
@@ -63,7 +65,7 @@ MISSED = "#8D6E1B"            # war zu hören, wurde aber nicht angekreuzt
 ON_COLOR = ft.Colors.WHITE    # Schrift auf RIGHT/WRONG/MISSED/ACCENT
 
 THEME = "dark"
-BG = BG_LIGHT = BORDER = ACCENT = ACCENT_LINE = TEXT = TEXT_MUTED = None
+BG = BG_LIGHT = BORDER = PANEL = ACCENT = ACCENT_LINE = TEXT = TEXT_MUTED = None
 NEUTRAL_BG = NEUTRAL_HOVER = NEUTRAL_BORDER = SELECTED_BG = None
 RIGHT_TEXT = WRONG_TEXT = SKIPPED_TEXT = DANGER = DIVIDER = PLOT_BG = None
 
@@ -168,15 +170,15 @@ def menu_button(text, icon, on_click) -> ft.MenuBar:
 
 
 def flat_button(text, icon, on_click, tooltip=None) -> ft.Container:
-    """Sieht aus wie ein Umriss-Knopf, kann aber keinen Tastatur-Fokus bekommen.
+    """Sieht aus wie ein grüner Knopf (primary_button), kann aber keinen Tastatur-Fokus bekommen.
 
     Im Quiz wichtig: sonst springt Flutter mit den Pfeiltasten auf diese Knöpfe und Enter löst sie aus.
     """
     return ft.Container(
-        content=ft.Row([ft.Icon(icon, size=18, color=TEXT), ft.Text(text, size=14, color=TEXT)],
-                       spacing=8, tight=True),
+        content=ft.Row([ft.Icon(icon, size=18, color=ON_COLOR),
+                        ft.Text(text, size=14, weight=ft.FontWeight.W_500, color=ON_COLOR)], spacing=8, tight=True),
         padding=ft.Padding.symmetric(horizontal=16, vertical=7), border_radius=999,
-        border=ft.Border.all(1, NEUTRAL_BORDER), on_click=on_click, tooltip=tooltip, ink=False)
+        bgcolor=ACCENT, on_click=on_click, tooltip=tooltip, ink=False)
 
 
 def danger_button(text, icon, on_click, **kwargs) -> ft.OutlinedButton:
@@ -204,8 +206,10 @@ def logo(size) -> ft.Image:
     return ft.Image(src=f"images/logo/logo_{THEME}.png", width=size, height=size, fit=ft.BoxFit.CONTAIN)
 
 
-def header(page: ft.Page, center=None, right=(), focusable=True) -> ft.Row:
-    """Kopfzeile aller Unterseiten: Logo, Name und Menü links, center genau in der Mitte, right ganz rechts.
+def header(page: ft.Page, center=None, right=(), focusable=True) -> ft.Container:
+    """Kopfzeile aller Unterseiten, farbig über die ganze Breite (die Seite selbst braucht dafür padding=0).
+
+    Logo/Name (Klick führt ins Startmenü) und Menü links, center genau in der Mitte, right ganz rechts.
 
     focusable=False: Menü ohne Tastatur-Fokus (im Quiz, siehe flat_button).
     """
@@ -218,11 +222,15 @@ def header(page: ft.Page, center=None, right=(), focusable=True) -> ft.Row:
     else:
         menu = ft.Container(content=label, on_click=to_menu, tooltip=t("back_to_menu"),
                             padding=ft.Padding.symmetric(horizontal=12, vertical=8))
-    left = [logo(40), ft.Container(width=12), ft.Text(APP_NAME, size=20, weight=ft.FontWeight.BOLD, color=TEXT),
+    brand = ft.Container(on_click=to_menu, tooltip=t("back_to_menu"), content=ft.Row(
+        [logo(40), ft.Text(APP_NAME, size=20, weight=ft.FontWeight.BOLD, color=TEXT)], spacing=12, tight=True))
+    left = [brand,
             ft.Container(width=1, height=28, bgcolor=NEUTRAL_BORDER, margin=ft.Margin.only(left=16, right=4)), menu]
-    # links und rechts gleich breit, damit center in der Mitte steht
-    return ft.Row([ft.Row(left, spacing=0, expand=True), *([center] if center else []),
-                   ft.Row(list(right), spacing=10, expand=True, alignment=ft.MainAxisAlignment.END)], height=44)
+    # mit center: links und rechts gleich breit, damit es in der Mitte steht
+    row = [ft.Row(left, spacing=0, expand=True), *([center] if center else []),
+           ft.Row(list(right), spacing=10, expand=bool(center), tight=not center, alignment=ft.MainAxisAlignment.END)]
+    return ft.Container(content=ft.Row(row, height=44), bgcolor=PANEL, border=ft.Border.only(
+        bottom=ft.BorderSide(1, BORDER)), padding=ft.Padding.symmetric(horizontal=20, vertical=10))
 
 
 def info_dialog(page: ft.Page, heading: str, content) -> ft.AlertDialog:
@@ -280,4 +288,6 @@ def stat_tile(label, value, sub=None, icon=None, value_color=None, progress=None
     if sub:
         controls.append(ft.Text(sub, size=12, color=TEXT_MUTED))
     # feste Höhe, damit alle Kacheln einer Reihe gleich hoch sind
-    return card(ft.Column(controls, spacing=6, tight=True), padding=18, height=132, col=col or {"xs": 6, "md": 3})
+    tile = card(ft.Column(controls, spacing=6, tight=True), padding=18, height=132, col=col or {"xs": 6, "md": 3})
+    tile.bgcolor = PANEL
+    return tile

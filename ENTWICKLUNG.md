@@ -88,8 +88,9 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   `data/user/seeds.json`, welche Aufnahme (Xeno-Canto-Nummer) in welcher Runde lief. Mit denselben Einstellungen
   kommen beim Wiederholen genau diese Aufnahmen, auch wenn auf Xeno-Canto inzwischen neue dazugekommen sind.
   Seed eintragen: „Neue Einstellungen“ → „Seed“ (Uhr-Symbol = zuletzt gespielte Seeds, „Einstellungen dieses
-  Seeds übernehmen“ setzt Arten, Soundtyp und Modus wie damals). Auf der Ergebnisseite startet
-  „Gleiche Runde (Seed …)“ dieselbe Runde nochmal, „Nochmal spielen“ eine neue zufällige.
+  Seeds übernehmen“ setzt Arten, Soundtyp und Modus wie damals). „Runde wiederholen“ auf der Ergebnisseite nimmt
+  dagegen einen neuen Seed: gleiche Arten und Einstellungen, andere Aufnahmen. „Arten ändern“ öffnet die
+  Spieleinstellungen.
   Ein fremder Seed (z.B. von Freunden) funktioniert auch, solange Artenliste und Einstellungen gleich sind.
 - **Neues Design (Stil wie shadcn/ui):** ruhigere, fast neutrale Grautöne, Karten mit dünnem Rand (`ui.card`,
   `ui.badge`, `ui.stat_tile` in `ui.py`). Die **Ergebnisseite** hat jetzt einen Kopf mit Etiketten (Modus, Artenzahl,
@@ -99,8 +100,8 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   im Reiter „Verwechslungen“ neben der Matrix.
 - **Arten-Feld startet leer:** Nach dem Programmstart steht in „Neue Einstellungen“ keine Art. Sobald gespielt wurde,
   ist das letzte Quiz vorausgefüllt. „Quiz mit vorherigen Einstellungen“ merkt sich die Arten weiterhin.
-- **Kopfzeile:** Alle Seiten außer dem Startmenü nutzen `ui.header`: Logo, Name (`ui.APP_NAME`) und „Menü“ links, der
-  Seed in der Mitte, weitere Knöpfe rechts.
+- **Kopfzeile:** Alle Seiten außer dem Startmenü nutzen `ui.header`: Logo und Name (`ui.APP_NAME`,
+  Klick führt ins Startmenü) und „Menü“ links, der Seed in der Mitte, weitere Knöpfe rechts. Hintergrund: `ui.PANEL`.
 - **Feste Kopfzeile:** Im Quiz, auf der Ergebnisseite und in den Grundeinstellungen scrollt nur der Inhalt darunter.
 - **Ladeanzeigen:** Großer Ladekreis = die nächste Aufnahme ist noch nicht da. Kleiner Kreis im Bildfeld = Sonogramm lädt
   noch, kleiner Kreis neben dem Balken (statt der Zeit) = der Player lädt den Ton noch.

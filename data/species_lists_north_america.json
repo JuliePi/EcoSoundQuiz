@@ -40,13 +40,13 @@
       "name_fr": "Zones humides intérieures",
       "name_pt": "Zonas húmidas interiores"
     },
-    "Küste (typische Arten)": {
+    "Küste": {
       "arten": "Haematopus palliatus, Leucophaeus atricilla, Sterna forsteri, Sternula antillarum, Thalasseus maximus, Rynchops niger, Tringa semipalmata, Charadrius semipalmatus, Ammospiza maritima, Rallus crepitans",
-      "name_en": "Coast (typical species)",
-      "name_it": "Costa (specie tipiche)",
-      "name_es": "Costa (especies típicas)",
-      "name_fr": "Côte (espèces typiques)",
-      "name_pt": "Costa (espécies típicas)"
+      "name_en": "Coast",
+      "name_it": "Costa",
+      "name_es": "Costa",
+      "name_fr": "Côte",
+      "name_pt": "Costa"
     },
     "Gebirge im Westen": {
       "arten": "Nucifraga columbiana, Poecile gambeli, Cyanocitta stelleri, Myadestes townsendi, Sitta pygmaea, Piranga ludoviciana, Ixoreus naevius, Selasphorus platycercus, Cinclus mexicanus, Pipilo chlorurus",

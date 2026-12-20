@@ -407,10 +407,9 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     tab_buttons: list[ft.Container] = []
 
     def tab_style(btn: ft.Container, active: bool):
-        btn.bgcolor = ui.BG_LIGHT if active else None
-        btn.border = ft.Border.all(1, ui.BORDER) if active else ft.Border.all(1, ft.Colors.TRANSPARENT)
+        btn.bgcolor = ui.ACCENT if active else None
         for c in btn.content.controls:
-            c.color = ui.TEXT if active else ui.TEXT_MUTED
+            c.color = ui.ON_COLOR if active else ui.TEXT_MUTED
 
     def select(index):
         def handler(e):
@@ -450,18 +449,11 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
             s.save()
         await page.push_route("/game")
 
-    async def replay_seed(e):
-        # genau diese Runde nochmal: gleiche Arten, gleiche Aufnahmen
-        s = QuizSettings.load()
-        s.seed = seed
-        s.save()
-        await page.push_route("/game")
-
     # --- Kopf: Aktionen (fest), Titel, Etiketten ---
-    actions = [ui.primary_button(t("results.play_again"), ft.Icons.REPLAY, play_again)]
-    if seed:
-        actions.insert(0, ui.outlined_button(t("results.replay_seed_short"), ft.Icons.REPEAT_ONE, replay_seed,
-                                             tooltip=t("results.replay_seed_tooltip")))
+    actions = [ui.outlined_button(t("results.change_species"), ft.Icons.TUNE, ui.nav(page, "/settings"),
+                                  tooltip=t("results.change_species_tooltip")),
+               ui.primary_button(t("results.play_again"), ft.Icons.REPLAY, play_again,
+                                 tooltip=t("results.play_again_tooltip"))]
     mode = settings.game_mode if settings.game_mode in ("free", "lives", "mix") else "free"
     badges = [ui.badge(t(f"results.mode_{mode}"), {"free": ft.Icons.SCHOOL_OUTLINED, "lives": ft.Icons.FAVORITE_BORDER,
                                                     "mix": ft.Icons.LAYERS_OUTLINED}[mode]),
@@ -469,9 +461,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     if seed:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
     # feste Kopfzeile: bleibt beim Scrollen stehen
-    top_bar = ft.Container(
-        padding=ft.Padding.only(left=20, right=20, top=20, bottom=12),      # gleiche Stelle wie auf den anderen Seiten
-        content=ui.header(page, right=actions))
+    top_bar = ui.header(page, right=actions)
     header = ft.Column([ft.Text(t("results.title"), size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
                         ft.Text(t("results.subtitle"), size=14, color=ui.TEXT_MUTED),
                         ft.Row(badges, spacing=8, wrap=True)], spacing=6)
@@ -501,7 +491,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
         controls=[
             top_bar,
             ft.Column(expand=True, scroll=ft.ScrollMode.AUTO, horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
-                      controls=[ft.Container(padding=ft.Padding.only(left=32, right=32, top=8, bottom=20),
+                      controls=[ft.Container(padding=ft.Padding.only(left=32, right=32, top=20, bottom=20),
                                              content=ft.Column(spacing=20, controls=[header, kpis, tabs, content]))]),
         ],
     )

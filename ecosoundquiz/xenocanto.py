@@ -171,6 +171,22 @@ async def get_random_recording(scientific: str, sound_type="", sex="", stage="",
     return _build_recording(rec, scientific)
 
 
+_DETAIL_TEXTS = {"call": "settings.call", "song": "settings.song", "male": "settings.male", "female": "settings.female",
+                 "adult": "settings.adult", "juvenile": "settings.juvenile", "nestling": "settings.nestling"}
+
+
+def _details(rec: dict) -> str:
+    """Laut, Geschlecht und Alter, z.B. "Gesang · Männlich · Adult". Was Xeno-Canto nicht weiß, fehlt einfach."""
+    groups = []
+    for field in ("type", "sex", "stage"):
+        values = [v.strip() for v in (rec.get(field) or "").split(",")]
+        names = [t(_DETAIL_TEXTS.get(v.lower(), f"sound:{v.capitalize()}"), default=v[0].upper() + v[1:])
+                 for v in values if v and v.lower() not in ("uncertain", "unknown", "?")]
+        if names:
+            groups.append(", ".join(dict.fromkeys(names)))
+    return " · ".join(groups)
+
+
 def _build_recording(rec: dict, scientific: str) -> dict:
     # Herkunft, Datum und Qualität stehen mit im ©-Tooltip (Land/Ort kommen von Xeno-Canto auf Englisch)
     info = []
@@ -194,6 +210,7 @@ def _build_recording(rec: dict, scientific: str) -> dict:
         "sonogram_url": _https((rec.get("sono") or {}).get("med")),
         "sonogram_large_url": _https((rec.get("sono") or {}).get("large") or (rec.get("sono") or {}).get("med")),
         "correct_species": scientific,
+        "details": _details(rec),
         "time_expand": species_group(scientific) == "bats",
         "copyright_info": "\n".join(info) or t("game.no_info"),
     }
