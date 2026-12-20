@@ -72,7 +72,7 @@ jobs:
           else
             TAG="test-${GITHUB_SHA::7}"
           fi
-          VERSION="${TAG#v}"                       # "v3.13" -> "3.13"
+          VERSION="${TAG#v}"                       # "v1.0.0" -> "1.0.0"
           echo "TAG=$TAG" >> "$GITHUB_ENV"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "ASSET_NAME=Sound-BirdQuiz-${VERSION}-${{ matrix.label }}" >> "$GITHUB_ENV"

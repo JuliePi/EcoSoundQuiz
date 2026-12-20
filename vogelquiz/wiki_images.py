@@ -21,7 +21,7 @@ from .species import species_group
 
 WIKIPEDIA_API = "https://en.wikipedia.org/w/api.php"
 # Wikipedia möchte einen aussagekräftigen User-Agent; namenlose Skripte werden strenger gebremst.
-HEADERS = {"User-Agent": "SoundBirdQuiz/3.6 (private bird sound quiz; Python requests)"}
+HEADERS = {"User-Agent": "SoundBirdQuiz/1.0.0 (private bird sound quiz; Python requests)"}
 
 # Suchwort je Tiergruppe, damit Wikipedia die richtige Seite findet
 SEARCH_SUFFIX = {"birds": "bird", "bats": "bat", "grasshoppers": "Orthoptera",

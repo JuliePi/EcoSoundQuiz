@@ -3,7 +3,7 @@
 # Ton (flet-audio) und Diagramme (flet-charts). Unter Windows ist "full" ohnehin Standard.
 [project]
 name = "soundbirdquiz"
-version = "3.13.0"
+version = "1.0.0"
 description = "Vogelstimmen-Quiz"
 requires-python = ">=3.10"
 dependencies = [

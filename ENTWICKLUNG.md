@@ -1,4 +1,4 @@
-# Sound-BirdQuiz 3.13: Technische Notizen und Änderungen (für Entwickler)
+# Sound-BirdQuiz 1.0.0: Technische Notizen und Änderungen (für Entwickler)
 
 ## Ordnerstruktur
 
@@ -60,7 +60,7 @@ Dann:
 
 VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 
-## Neu in 3.13: Mehrere gleichzeitig, eigene Listen, Arten anzeigen, Seeds
+## Mehrere gleichzeitig, eigene Listen, Arten anzeigen, Seeds
 
 - **Spielmodus „Mehrere gleichzeitig“** (`game_mode = "mix"`): pro Runde werden 2–5 Arten aus der Liste ausgelost
   (oder zufällig 1–5, dann bleibt die Anzahl geheim) und ihre Aufnahmen laufen überlagert. Optional startet jede
@@ -126,20 +126,20 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 - **Neue Standardwerte:** Mindestqualität „ab B“ und maximale Länge „bis 2 Minuten“ (`DEFAULT_MIN_QUALITY`,
   `DEFAULT_MAX_LENGTH` in `config.py`). Wer in den Grundeinstellungen schon etwas gewählt hat, behält das.
 
-## Neu in 3.12: Aufnahme-Einstellungen in den Grundeinstellungen
+## Aufnahme-Einstellungen in den Grundeinstellungen
 
 - **Mindestqualität** und **Größe von Spektrogramm/Bild** stehen jetzt in den **Grundeinstellungen** (Zahnrad im Startmenü) unter „Aufnahmen & Anzeige“ und gelten für jedes Quiz. Gespeichert wird sofort beim Auswählen (in `data/user/config.json`).
 - Neu dort: **Maximale Länge der Aufnahmen** (beliebig / bis 15 s / bis 30 s / bis 1 min). Das Quiz hat schon immer die ganze Aufnahme geladen und abgespielt, und manche Xeno-Canto-Aufnahmen dauern mehrere Minuten. Kürzere Aufnahmen laden schneller. Gibt es für eine Art keine passend kurze, nimmt das Quiz eine der drei kürzesten.
 
-## Neu in 3.11: Einstellungen für Qualität und Größe, Rekorde verwalten
+## Einstellungen für Qualität und Größe, Rekorde verwalten
 
 - **Herkunft, Datum und Qualität** der Aufnahme stehen jetzt im **©-Tooltip** (Maus über das ©) statt als Text unter dem Spektrogramm. Wird ein Vogelbild gezeigt, steht der Bildnachweis darunter.
-- **Mindestqualität der Aufnahmen** (statt des Schalters aus 3.10, seit 3.12 in den Grundeinstellungen): Alle / ab C / ab B / nur A. Gibt es für eine Art keine passende Aufnahme, nimmt das Quiz die beste vorhandene.
+- **Mindestqualität der Aufnahmen** (in den Grundeinstellungen, ersetzt den früheren Schalter „Nur gute Aufnahmen“): Alle / ab C / ab B / nur A. Gibt es für eine Art keine passende Aufnahme, nimmt das Quiz die beste vorhandene.
 - **Größe von Spektrogramm/Bild:** Klein (480 × 200), Mittel (720 × 280) oder Groß (960 × 380). Die Werte stehen in `vogelquiz/views/game.py` unter `MEDIA_SIZES`.
 - **Rekordlisten zeigen alle Einträge** (lange Listen scrollen). Jedes Spiel ist ein eigener Eintrag, auch wenn der Name schon vorkommt.
 - **Rekorde löschen:** In „Neue Einstellungen“ unter der Rekordliste „Rekorde dieser Liste löschen“, in „Grundeinstellungen“ „Alle Rekordlisten löschen“. „Alle Ergebnisse löschen“ lässt die Rekorde stehen. Beides fragt vorher nach.
 
-## Neu in 3.10: Fehlerliste, Rekorde, Audio-Anzeige, Herkunft
+## Fehlerliste, Rekorde, Audio-Anzeige, Herkunft
 
 - **Überspringen** kostet im Modus „3 Leben“ kein Leben mehr und zählt auch nicht als Runde.
 - **Nur gute Aufnahmen:** Schalter in „Neue Einstellungen“. Xeno-Canto bewertet Aufnahmen von A (sehr gut) bis E. Mit dem Schalter kommen nur A/B-Aufnahmen. Hat eine Art keine, nimmt das Quiz die beste vorhandene Stufe.
@@ -147,11 +147,11 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 - **Audio-Anzeige:** Ein Balken mit „0:12 / 0:35“ zeigt, wie weit die Aufnahme ist.
 - **Größeres Spektrogramm/Bild** (720 × 280 statt 480 × 200). Ein Klick darauf öffnet es groß, das Spektrogramm dann in der höheren Auflösung von Xeno-Canto.
 - **Meine Fehlerarten:** „Liste auswählen“ → „Meine Fehlerarten“ → Top 5 oder Top 10. Lädt die Arten mit der schlechtesten Quote (mind. 3 Antworten, mind. 1 Fehler) **plus** die Art, mit der jede am häufigsten verwechselt wurde. Darunter steht eine kurze Übersicht („Singdrossel: 0 % richtig, oft verwechselt mit Buchfink“).
-- **Rekordliste** (nur Modus „3 Leben“): wird automatisch pro Artenkombination geführt (Reihenfolge egal). Auf der Ergebnisseite trägst du deinen Namen ein, er wird für das nächste Mal gemerkt. In „Neue Einstellungen“ stehen unter dem Spielmodus die Top 5 der gerade eingetragenen Liste. Gezählt werden die richtigen Antworten. Löschen kannst du sie seit 3.11 separat (siehe unten).
+- **Rekordliste** (nur Modus „3 Leben“): wird automatisch pro Artenkombination geführt (Reihenfolge egal). Auf der Ergebnisseite trägst du deinen Namen ein, er wird für das nächste Mal gemerkt. In „Neue Einstellungen“ stehen unter dem Spielmodus die Top 5 der gerade eingetragenen Liste. Gezählt werden die richtigen Antworten. Löschen kannst du sie separat (siehe oben).
 
-## Neu in 3.9: mehr Tastenkürzel, Spielmodus „3 Leben“, Level-Rückmeldung
+## Mehr Tastenkürzel, Spielmodus „3 Leben“, Level-Rückmeldung
 
-- **Tastenkürzel für beliebig viele Arten:** 1–9 und 0 für die ersten zehn Arten, danach A–Z (zusammen 36). Jeder Knopf zeigt klein seine Taste. (Die Auswahl per Pfeiltasten gibt es seit 3.13 nicht mehr.)
+- **Tastenkürzel für beliebig viele Arten:** 1–9 und 0 für die ersten zehn Arten, danach A–Z (zusammen 36). Jeder Knopf zeigt klein seine Taste. (Die Auswahl per Pfeiltasten gibt es nicht mehr.)
 - **Spielmodus „3 Leben“** (unter „Neue Einstellungen“ → Spielmodus): Oben stehen drei Herzen. Jede falsche Antwort und jedes Überspringen kostet ein Herz. Nach dem dritten Fehler wird kurz die Lösung gezeigt, dann geht es automatisch zu den Ergebnissen. Dort steht auch, wie viele Runden du geschafft hast.
 - **Level-Rückmeldung auf der Ergebnisseite:** Neben dem Kreis steht je nach % richtig ein kurzer Spruch und ein kleiner Text, optional mit GIF.
 
@@ -165,7 +165,7 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 
 GIFs legst du in `assets/images/results/level_1/` bis `level_5/` (Dateiname egal, mehrere pro Ordner werden zufällig gewählt). Ist ein Ordner leer, erscheint nur der Text. Sprüche und Texte stehen in `vogelquiz/i18n.py` unter `results.level1_title` bis `results.level5_text`, die Prozentgrenzen in `vogelquiz/views/results.py` (`LEVELS`).
 
-## Neu in 3.8: ruhigere Farben und bessere Bedienung
+## Ruhigere Farben und bessere Bedienung
 
 - Antwortknöpfe sind neutral (dunkelgrau mit Rand). Erst nach der Antwort wird die richtige Art **grün mit ✓**, eine falsche Wahl **rot mit ✗** markiert, alle anderen werden blass.
 - Nur noch eine Akzentfarbe (gedecktes Waldgrün `#3F8F5A`) statt Neongrün. Alle Farben stehen zentral in `vogelquiz/ui.py`.
@@ -242,7 +242,7 @@ kein „Song“/„Call“ wie bei Vögeln gibt (sondern z.B. „echolocation“
 Die fertigen Programme baut GitHub automatisch (`.github/workflows/release.yml`), lokal muss nichts gebaut werden:
 
 1. Änderungen committen und pushen.
-2. Auf GitHub: **Releases** → **Draft a new release** → neuen Tag eintragen (z.B. `v3.13`) → **Publish release**.
+2. Auf GitHub: **Releases** → **Draft a new release** → neuen Tag eintragen (z.B. `v1.0.0`) → **Publish release**.
 3. Der Workflow baut die Dateien für alle Systeme und hängt sie an das Release an. Den Fortschritt zeigt der Reiter **Actions**.
 
 Ausprobieren ohne Release: **Actions** → „Programmdateien bauen“ → **Run workflow**. Die Dateien liegen dann unten

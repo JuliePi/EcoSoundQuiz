@@ -23,7 +23,7 @@ A flexible quiz for training and testing your knowledge of animal sounds, using 
   recordings
 - **Species coverage:** select from over 12,000 species worldwide, including birds, bats, grasshoppers and crickets, frogs and land mammals
 - **Detailed feedback:** a confusion matrix shows which species you mix up, and you can practise exactly those species, while a progress graph shows how you improve
-- **Sound-alike lists:** ready-made lists of species that are easy to confuse
+- **Personal and pre-defined lists:** build your own lists of animal sounds you want to practice or use ready-made lists of species that are easy to confuse
 - **Language support:** play in English, German, Italian, Spanish, French or Portuguese, or with scientific names
 
 ---
@@ -63,7 +63,7 @@ The quiz needs a free key to load recordings:
 2. Click your name / **Account** at the top and copy your **API key**.
 3. In the quiz: **gear icon** at the bottom left → **Xeno-Canto** → paste the key → **Save**.
 
-Then pick **Quiz with 10 random species** and have fun!
+Then you are ready to start!
 
 ---
 
@@ -124,7 +124,7 @@ and a free xeno-canto API key. Running from source also needs Python 3.10–3.14
 A fun project by Julie Pieper and Lukas Griem.
 
 Recordings: [xeno-canto.org](https://xeno-canto.org) (licence per recording, see © in the quiz).
-Bird pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) and Lukas Griem.
+Bird pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) Pixabay (author and licence per picture, see ©) and Lukas Griem.
 
 ## License
 
