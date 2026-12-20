@@ -7,6 +7,8 @@ import flet as ft
 from .config import get_pref
 from .i18n import t
 
+APP_NAME = "EcoSoundQuiz"      # Fenstertitel und Kopfzeile
+
 # Zwei Farbsets: dunkel (Standard) und hell. Umschalten in den Grundeinstellungen.
 # Die Seiten lesen die Farben immer als ui.BG, ui.TEXT ... und bekommen so das aktuelle Set.
 THEMES = {
@@ -197,8 +199,30 @@ def title(text, style=ft.TextThemeStyle.HEADLINE_MEDIUM) -> ft.Text:
     return ft.Text(text, theme_style=style, color=TEXT, weight=ft.FontWeight.BOLD)
 
 
-def back_to_menu(page: ft.Page, on_click=None) -> ft.OutlinedButton:
-    return outlined_button(t("back_to_menu"), ft.Icons.MENU, on_click or nav(page, "/"))
+def logo(size) -> ft.Image:
+    """Logo passend zum Farbschema (erzeugt mit tools/make_logos.py)."""
+    return ft.Image(src=f"images/logo/logo_{THEME}.png", width=size, height=size, fit=ft.BoxFit.CONTAIN)
+
+
+def header(page: ft.Page, center=None, right=(), focusable=True) -> ft.Row:
+    """Kopfzeile aller Unterseiten: Logo, Name und Menü links, center genau in der Mitte, right ganz rechts.
+
+    focusable=False: Menü ohne Tastatur-Fokus (im Quiz, siehe flat_button).
+    """
+    to_menu = nav(page, "/")
+    label = ft.Row([ft.Icon(ft.Icons.MENU, size=20, color=TEXT_MUTED),
+                    ft.Text(t("menu"), size=15, weight=ft.FontWeight.W_600, color=TEXT_MUTED)], spacing=8, tight=True)
+    if focusable:
+        menu = ft.TextButton(content=label, on_click=to_menu, tooltip=t("back_to_menu"),
+                             style=ft.ButtonStyle(padding=ft.Padding.symmetric(horizontal=12, vertical=8)))
+    else:
+        menu = ft.Container(content=label, on_click=to_menu, tooltip=t("back_to_menu"),
+                            padding=ft.Padding.symmetric(horizontal=12, vertical=8))
+    left = [logo(40), ft.Container(width=12), ft.Text(APP_NAME, size=20, weight=ft.FontWeight.BOLD, color=TEXT),
+            ft.Container(width=1, height=28, bgcolor=NEUTRAL_BORDER, margin=ft.Margin.only(left=16, right=4)), menu]
+    # links und rechts gleich breit, damit center in der Mitte steht
+    return ft.Row([ft.Row(left, spacing=0, expand=True), *([center] if center else []),
+                   ft.Row(list(right), spacing=10, expand=True, alignment=ft.MainAxisAlignment.END)], height=44)
 
 
 def info_dialog(page: ft.Page, heading: str, content) -> ft.AlertDialog:

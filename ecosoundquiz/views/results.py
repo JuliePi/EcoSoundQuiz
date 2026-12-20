@@ -470,9 +470,8 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
     # feste Kopfzeile: bleibt beim Scrollen stehen
     top_bar = ft.Container(
-        padding=ft.Padding.symmetric(horizontal=32, vertical=12),
-        content=ft.Row([ui.back_to_menu(page), ft.Row(actions, spacing=10, tight=True)],
-                       alignment=ft.MainAxisAlignment.SPACE_BETWEEN))
+        padding=ft.Padding.only(left=20, right=20, top=20, bottom=12),      # gleiche Stelle wie auf den anderen Seiten
+        content=ui.header(page, right=actions))
     header = ft.Column([ft.Text(t("results.title"), size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
                         ft.Text(t("results.subtitle"), size=14, color=ui.TEXT_MUTED),
                         ft.Row(badges, spacing=8, wrap=True)], spacing=6)

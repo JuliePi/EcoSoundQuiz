@@ -133,14 +133,8 @@ class GameView:
         self.confirm_button = ui.primary_button(t("game.mix_confirm"), ft.Icons.DONE_ALL, self.confirm_mix,
                                                 width=220, disabled=True, visible=self.mix_mode)
 
-        top_bar = ft.Row(
-            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
-            controls=[
-                ui.flat_button(t("back_to_menu"), ft.Icons.MENU, ui.nav(self.page, "/")),
-                self.seed_label,
-                ui.flat_button(t("game.end"), ft.Icons.FLAG_OUTLINED, self.end_game, tooltip=t("game.end_tooltip")),
-            ],
-        )
+        end = ui.flat_button(t("game.end"), ft.Icons.FLAG, self.end_game, tooltip=t("game.end_tooltip"))
+        top_bar = ui.header(self.page, center=self.seed_label, right=[end], focusable=False)
 
         body = ft.Column(
             spacing=12,
@@ -182,7 +176,9 @@ class GameView:
             content=ft.Column(
                 tight=True,
                 horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                controls=[ft.ProgressRing(width=80, height=80, color=ui.TEXT),
+                spacing=20,
+                controls=[ft.Stack([ft.ProgressRing(width=130, height=130, color=ui.ACCENT_LINE), ui.logo(70)],
+                                   alignment=ft.Alignment.CENTER),
                           ft.Text(t("game.loading"), theme_style=ft.TextThemeStyle.HEADLINE_SMALL,
                                   color=ui.TEXT)],
             ),

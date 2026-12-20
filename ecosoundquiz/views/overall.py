@@ -152,7 +152,7 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         controls=[
             # Kopfzeile und Titel bleiben stehen, nur die Karten darunter scrollen (Leiste immer sichtbar)
-            ft.Row([ui.back_to_menu(page)]),
+            ui.header(page),
             ft.Row([ui.title(t("overall.title"))], alignment=ft.MainAxisAlignment.CENTER),
             ft.Column(expand=True, scroll=ft.ScrollMode.ALWAYS, horizontal_alignment=ft.CrossAxisAlignment.CENTER, controls=[
                 card(heading(t("overall.language_theme")),

@@ -1,4 +1,4 @@
-# Eco Sound Quiz
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/images/logo/logo_dark.png"><img src="assets/images/logo/logo_light.png" height="64" align="absmiddle" alt="EcoSoundQuiz logo"></picture> EcoSoundQuiz</h1>
 
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue?logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)

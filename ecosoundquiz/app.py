@@ -12,7 +12,7 @@ from .views.settings import build_settings
 
 
 def main(page: ft.Page):
-    page.title = "Eco Sound Quiz"
+    page.title = ui.APP_NAME
     ui.apply_theme()                 # hell oder dunkel, aus den Grundeinstellungen
     page.bgcolor = ui.BG
     page.theme_mode = ui.theme_mode()

@@ -20,7 +20,8 @@ def _menu_images() -> list[str]:
 
 
 def build_menu(page: ft.Page) -> ft.View:
-    about = ui.info_dialog(page, t("menu.about_title"), t("menu.about_text"))
+    about = ui.info_dialog(page, t("menu.about_title"), ft.Row(
+        [ui.logo(72), ft.Text(t("menu.about_text"))], spacing=20, tight=True))
 
     async def random_quiz(e):
         settings = QuizSettings(
@@ -60,6 +61,7 @@ def build_menu(page: ft.Page) -> ft.View:
                     alignment=ft.MainAxisAlignment.CENTER,
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                     controls=[
+                        ui.logo(120),
                         ui.title(t("menu.welcome"), ft.TextThemeStyle.HEADLINE_LARGE),
                         ft.Text(t("menu.subtitle"), text_align=ft.TextAlign.CENTER,
                                 theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT),

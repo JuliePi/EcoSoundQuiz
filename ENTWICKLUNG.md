@@ -10,6 +10,7 @@ EcoSoundQuiz/
 │
 ├── assets/                    ← alles, was die Oberfläche direkt anzeigt
 │   └── images/
+│       ├── logo/              ← Logo für helle und dunkle Oberfläche (aus assets/logo_rm.png mit tools/make_logos.py)
 │       ├── menu/              ← HIER deine Startmenü-Bilder rein (puffin.jpg, vogel3.jpg …)
 │       └── results/level_1 … level_5/  ← GIFs für die Ergebnisseite (z.B. gull.gif, flamingos.gif)
 │
@@ -98,10 +99,12 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   im Reiter „Verwechslungen“ neben der Matrix.
 - **Arten-Feld startet leer:** Nach dem Programmstart steht in „Neue Einstellungen“ keine Art. Sobald gespielt wurde,
   ist das letzte Quiz vorausgefüllt. „Quiz mit vorherigen Einstellungen“ merkt sich die Arten weiterhin.
+- **Kopfzeile:** Alle Seiten außer dem Startmenü nutzen `ui.header`: Logo, Name (`ui.APP_NAME`) und „Menü“ links, der
+  Seed in der Mitte, weitere Knöpfe rechts.
 - **Feste Kopfzeile:** Im Quiz, auf der Ergebnisseite und in den Grundeinstellungen scrollt nur der Inhalt darunter.
 - **Pfeiltasten entfernt:** Im Quiz gibt es keine Auswahl per Pfeiltaste mehr. Die Knöpfe oben im Quiz
-  (`ui.flat_button`) können keinen Tastatur-Fokus bekommen, damit Enter nicht versehentlich „Zurück zum Menü“
-  oder „Beenden“ auslöst.
+  (`ui.flat_button`, `ui.header(focusable=False)`) können keinen Tastatur-Fokus bekommen, damit Enter nicht
+  versehentlich „Menü“ oder „Beenden“ auslöst.
 - **Startmenü bleibt geladen:** `app.py` lässt das Startmenü als unterste Seite liegen und baut es nur bei Wechsel von
   Sprache oder Farbschema neu. Die Menübilder werden außerdem verkleinert dekodiert (`cache_width=900`). Dadurch
   laden sie bei der Rückkehr ins Menü nicht jedes Mal neu.
