@@ -9,9 +9,7 @@
 A flexible quiz for training and testing your knowledge of animal sounds, using recordings from the
 [xeno-canto.org](https://xeno-canto.org) online library.
 
-<!-- Screenshots: save them in docs/screenshots/ and remove this comment around the two lines below.
-<img src="docs/screenshots/quiz.png" width="49%"> <img src="docs/screenshots/confusions.png" width="49%">
--->
+<img src="docs/screenshots/quiz-light.png" width="49%" alt="Quiz round with spectrogram and answer buttons"> <img src="docs/screenshots/confusions-light.png" width="49%" alt="Results page showing which species were confused">
 
 **Contents:** [Highlights](#highlights) · [Download and start](#download-and-start) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
 
@@ -126,7 +124,10 @@ A fun project by Julie Pieper and Lukas Griem.
 Recordings: [xeno-canto.org](https://xeno-canto.org) (licence per recording, see © in the quiz).
 Animal pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) Pixabay (author and licence per picture, see ©) and Lukas Griem.
 
+Spectrogram in the quiz screenshots: Common Blackbird, recorded by steve, [XC815302](https://xeno-canto.org/815302), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## License
 
 The code and the bundled images are licensed under the [GNU General Public License v3.0](LICENSE).
 Recordings and Wikipedia images are not part of this repository; they are loaded at runtime and keep their own licenses (shown via © in the quiz).
+The only exception is the spectrogram in the quiz screenshots, which is licensed under CC BY-SA 4.0 (see [Credits](#credits)).
