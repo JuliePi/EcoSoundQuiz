@@ -1,0 +1,6 @@
+{
+  "_info": "Mitgelieferte Notizen je Art. Schlüssel: Artname (wissenschaftlich oder in einer Sprache der Artenliste), Wert: Notiz. Eigene Änderungen speichert das Quiz getrennt in data/user/species_notes.json, sie gelten vor diesen hier.",
+  "Tringa nebularia": "Stößt oft dreimal an.",
+  "Tringa totanus": "Stößt oft zweimal an.",
+  "Vanellus vanellus": "Klingt ähnlich wie ein alter Gameboy."
+}

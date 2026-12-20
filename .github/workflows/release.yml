@@ -99,6 +99,7 @@ jobs:
             --add-data "$CSV:data" \
             --add-data "data/species_lists.json:data" \
             --add-data "data/species_lists_north_america.json:data" \
+            --add-data "data/species_notes.json:data" \
             -y
 
           ls -la dist

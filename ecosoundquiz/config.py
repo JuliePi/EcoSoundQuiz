@@ -43,6 +43,8 @@ SETTINGS_FILE = USER_DIR / "settings.json"        # letzte Quiz-Einstellungen
 DB_FILE = USER_DIR / "game_results.db"            # alle Ergebnisse
 CONFIG_FILE = USER_DIR / "config.json"            # z.B. Xeno-Canto API-Key
 CUSTOM_LISTS_FILE = USER_DIR / "custom_lists.json"  # eigene Artenlisten (Grundeinstellungen)
+NOTES_FILE = DATA_DIR / "species_notes.json"         # mitgelieferte Notizen je Art
+USER_NOTES_FILE = USER_DIR / "species_notes.json"   # eigene Notizen, gelten vor den mitgelieferten
 SEEDS_FILE = USER_DIR / "seeds.json"              # gespielte Seeds: Arten + Aufnahmen je Runde
 
 CACHE_DIR = WRITABLE_DIR / "cache"                   # darf jederzeit gelöscht werden

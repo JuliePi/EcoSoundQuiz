@@ -8,12 +8,13 @@ from pathlib import Path
 import flet as ft
 import flet_audio as fa
 
-from .. import db, seeds, ui
+from .. import db, notes, seeds, ui
 from ..config import get_max_length, get_media_size, get_min_quality, get_pref, set_pref
 from ..i18n import t
 from ..species import convert_species_list, display_name
 from ..state import AppState, QuizSettings
 from ..wiki_images import cache_bird_image, cache_bird_images, is_cached, load_bird_image, load_image_metadata
+from .notes_editor import open_note_dialog
 from ..xenocanto import XenoCantoError, download_audio, download_image, get_random_recording
 
 DIMMED = 0.45                  # nicht beteiligte Antworten nach dem Auflösen
@@ -116,6 +117,18 @@ class GameView:
         self.audio_duration_ms = 0
         self.copyright_info = ft.IconButton(icon=ft.Icons.COPYRIGHT_OUTLINED, icon_size=18,
                                             icon_color=ui.TEXT_MUTED, tooltip=t("game.copyright_tooltip"))
+        # Notiz zur Art: Glühbirne immer da (sonst verriete sie, ob es eine Notiz gibt), Text erst auf Klick;
+        # Stift bearbeitet sie nach dem Antworten
+        self.tip_button = ft.IconButton(icon=ft.Icons.LIGHTBULB_OUTLINE, icon_size=18, icon_color=ui.TEXT_MUTED,
+                                        tooltip=t("notes.tip"), visible=False, on_click=self._toggle_note)
+        self.edit_button = ft.IconButton(icon=ft.Icons.EDIT_NOTE, icon_size=20, icon_color=ui.TEXT_MUTED,
+                                         tooltip=t("notes.edit"), visible=False, on_click=self._edit_note)
+        self.note_text = ft.Text("", size=14, color=ui.TEXT, text_align=ft.TextAlign.CENTER)
+        self.note_box = ft.Container(content=self.note_text, bgcolor=ui.PANEL, border_radius=8, visible=False,
+                                     padding=ft.Padding.symmetric(horizontal=14, vertical=8), width=media_width)
+        self.note_open = False
+        self.revealed = False        # Antwort aufgelöst: erst dann darf der Artname (Bearbeiten-Fenster) sichtbar sein
+        self.dialog_open = False     # beim Tippen einer Notiz keine Tastenkürzel
 
         self.species_buttons: list[ft.Button] = []
         for index, (scientific, display) in enumerate(self.species_mapping.items()):
@@ -168,7 +181,8 @@ class GameView:
                 ft.Row(tight=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER,
                        controls=[self.audio_bar, self.audio_status]),
                 *([] if self.mix_mode else [self.media_box]),   # mehrere Spektrogramme gleichzeitig passen nicht
-                self.copyright_info,
+                ft.Row([self.tip_button, self.edit_button, self.copyright_info], tight=True, spacing=0),
+                self.note_box,
                 self.buttons_row,
                 self.feedback_text,
                 self.details_text,
@@ -229,7 +243,7 @@ class GameView:
         return bool(self.correct_species) and not self.answer_locked
 
     async def _on_key(self, e: ft.KeyboardEvent):
-        if e.ctrl or e.alt or e.meta or self.splash.visible or self.game_over:
+        if e.ctrl or e.alt or e.meta or self.splash.visible or self.game_over or self.dialog_open:
             return
         key = e.key[len("Numpad "):] if e.key.startswith("Numpad ") and e.key[-1].isdigit() else e.key
         key = key.upper() if len(key) == 1 else key
@@ -408,6 +422,7 @@ class GameView:
             self._background(self._wait_for_sonogram(recording))
         self._set_buttons_enabled(True)
         self.answer_locked = False
+        self._update_note(revealed=False, new_round=True)
         self.skip_button.disabled = False
         self.page.update()
 
@@ -445,6 +460,7 @@ class GameView:
             self._style_mix_button(btn)
         self._set_buttons_enabled(True)
         self.answer_locked = False
+        self._update_note(revealed=False, new_round=True)
         self.skip_button.disabled = False
         self.confirm_button.disabled = False
         self.page.update()
@@ -461,6 +477,54 @@ class GameView:
             details = (self.recording or {}).get("details")
             text = t("game.recording_details", details=details) if details else ""
         self.details_text.value, self.details_text.visible = text, bool(text)
+
+    # ------------------------------------------------------------ Notizen
+    def _note_species(self) -> list[str]:
+        """Arten, deren Notiz gerade gezeigt/bearbeitet werden darf. Mehrere gleichzeitig: erst nach dem Auflösen."""
+        if self.mix_mode:
+            return list(self.mix_present) if self.revealed else []
+        return [self.correct_species] if self.correct_species else []
+
+    def _update_note(self, revealed: bool, new_round: bool = False):
+        if new_round:
+            self.note_open = False   # neue Aufnahme: Tipp wieder zu
+        self.revealed = revealed
+        species = self._note_species()
+        found = {s: text for s in species if (text := notes.get(s))}
+        if self.mix_mode and not revealed:
+            lines = [t("notes.mix_after")]
+        elif not found:
+            lines = [t("notes.empty_after" if revealed else "notes.empty_before")]
+        elif self.mix_mode:
+            lines = [f"{self.species_mapping.get(s, display_name(s))}: {found.get(s) or t('notes.missing')}"
+                     for s in species]
+        else:
+            lines = list(found.values())
+        self.tip_button.visible = self.correct_species is not None
+        self.edit_button.visible = revealed and bool(species)
+        self.note_text.value = "\n".join(lines)
+        self.note_text.color = ui.TEXT if found and (revealed or not self.mix_mode) else ui.TEXT_MUTED
+        self.note_box.visible = self.note_open and self.tip_button.visible
+        self.tip_button.icon = ft.Icons.LIGHTBULB if self.note_box.visible else ft.Icons.LIGHTBULB_OUTLINE
+        self.tip_button.tooltip = t("notes.hide") if self.note_box.visible else t("notes.tip")
+
+    def _toggle_note(self, e=None):
+        self.note_open = not self.note_open
+        self._update_note(self.revealed)
+        self.page.update()
+
+    def _edit_note(self, e=None):
+        species = self._note_species()
+        if not self.revealed or not species:
+            return
+        self.dialog_open = True
+
+        def done():
+            self.dialog_open = False
+            self.note_open = True        # gerade geschrieben: gleich anzeigen
+            self._update_note(self.revealed)
+            self.page.update()
+        open_note_dialog(self.page, species, done)
 
     def _style_mix_button(self, btn):
         selected = btn.data in self.mix_selected
@@ -536,6 +600,7 @@ class GameView:
             btn.color = btn.icon_color = ui.ON_COLOR if heard or chosen else ui.TEXT
         self.copyright_info.visible = True
         self._show_details()
+        self._update_note(revealed=True)
         self.confirm_button.disabled = True
         self.skip_button.disabled = True
         self.next_button.disabled = False
@@ -706,6 +771,7 @@ class GameView:
 
         self._show_bird_image()
         self._show_details()
+        self._update_note(revealed=True)
         self.skip_button.disabled = True
         self.next_button.disabled = False
         if not is_correct:
@@ -800,6 +866,7 @@ class GameView:
             self._mark(btn, None)
         self._show_bird_image()
         self._show_details()
+        self._update_note(revealed=True)
         self.skip_button.disabled = True
         self.next_button.disabled = False
         self.page.update()   # Überspringen kostet kein Leben und zählt nicht als Runde
@@ -814,6 +881,8 @@ class GameView:
         self.zoom_src = None
         self.feedback_text.value = ""
         self.details_text.visible = False
+        self.correct_species = None
+        self._update_note(revealed=False, new_round=True)
         for btn in self.species_buttons:
             btn.bgcolor, btn.icon, btn.opacity, btn.color = ui.NEUTRAL_BG, None, 1, ui.TEXT
             btn.style = self._button_style(False)
