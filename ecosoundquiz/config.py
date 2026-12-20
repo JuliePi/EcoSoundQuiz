@@ -34,7 +34,8 @@ SPECIES_CSV = next((p for p in (DATA_DIR / "Europ_Species_4.csv", DATA_DIR / "Eu
                    DATA_DIR / "Europ_Species_4.csv")
 # Region der Artenlisten -> Datei mit den Standardlisten. Gleicher Dateiname in data/user: vom Nutzer geänderte Fassung.
 # Die Schlüssel sind dieselben wie in der CSV-Spalte "Kontinente".
-REGION_LISTS = {"europe": "species_lists.json", "north_america": "species_lists_north_america.json"}
+REGION_LISTS = {"europe": "species_lists.json", "north_america": "species_lists_north_america.json",
+                "south_america": "species_lists_south_america.json"}
 DEFAULT_REGION = "europe"
 
 # --- Dinge, die das Programm selbst anlegt ----------------------------------

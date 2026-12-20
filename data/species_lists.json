@@ -1,7 +1,7 @@
 {
   "Habitate": {
     "Alpine Zone": {
-      "arten": "Alpendohle, Mauerläufer, Bergpieper, Taigabirkenzeisig, Hausrotschwanz, Alpenbraunelle, Ringdrossel, Schneesperling, Steinadler, Alpenschneehuhn",
+      "arten": "Alpendohle, Mauerläufer, Bergpieper, Alpenbirkenzeisig, Hausrotschwanz, Alpenbraunelle, Ringdrossel, Schneesperling, Steinschmätzer, Alpenschneehuhn",
       "name_en": "Alpine zone",
       "name_it": "Zona alpina",
       "name_es": "Zona alpina",
@@ -17,7 +17,7 @@
       "name_pt": "Floresta ripícola"
     },
     "Feuchtgebiet Binnenland": {
-      "arten": "Bartmeise, Sumpfrohrsänger, Schilfrohrsänger, Eisvogel, Rohrammer, Teichrohrsänger, Zwergtaucher, Waldwasserläufer, Kiebitz, Wasserralle",
+      "arten": "Bartmeise, Sumpfrohrsänger, Schilfrohrsänger, Eisvogel, Rohrammer, Teichrohrsänger, Zwergtaucher, Teichhuhn, Kiebitz, Wasserralle",
       "name_en": "Inland wetland",
       "name_it": "Zone umide interne",
       "name_es": "Humedales interiores",
@@ -245,53 +245,53 @@
     }
   },
   "Andere Tiergruppen": {
-    "Fledermäuse Deutschland": {
-      "arten": "Zwergfledermaus, Mückenfledermaus, Rauhautfledermaus, Großer Abendsegler, Kleiner Abendsegler, Breitflügelfledermaus, Wasserfledermaus, Fransenfledermaus, Braunes Langohr, Mopsfledermaus",
+    "Fledermäuse Europa": {
+      "arten": "Zwergfledermaus, Mückenfledermaus, Rauhautfledermaus, Großer Abendsegler, Kleiner Abendsegler, Breitflügelfledermaus, Wasserfledermaus, Weißrandfledermaus, Braunes Langohr, Mopsfledermaus",
       "soundtyp": "All",
-      "name_en": "Bats of Germany",
-      "name_it": "Pipistrelli della Germania",
-      "name_es": "Murciélagos de Alemania",
-      "name_fr": "Chauves-souris d'Allemagne",
-      "name_pt": "Morcegos da Alemanha"
+      "name_en": "Bats of Europe",
+      "name_it": "Pipistrelli d'Europa",
+      "name_es": "Murciélagos de Europa",
+      "name_fr": "Chauves-souris d'Europe",
+      "name_pt": "Morcegos da Europa"
     },
-    "Laubheuschrecken & Grillen Deutschland": {
-      "arten": "Grünes Heupferd, Zwitscherschrecke, Gemeine Strauchschrecke, Roesels Beißschrecke, Punktierte Zartschrecke, Feldgrille, Heimchen, Waldgrille, Weinhähnchen, Maulwurfsgrille",
+    "Laubheuschrecken & Grillen Europa": {
+      "arten": "Grünes Heupferd, Zwitscherschrecke, Gemeine Strauchschrecke, Roesels Beißschrecke, Punktierte Zartschrecke, Feldgrille, Langflüglige Schwertschrecke, Waldgrille, Weinhähnchen, Warzenbeißer",
       "soundtyp": "All",
-      "name_en": "Bush-crickets & crickets of Germany",
-      "name_it": "Cavallette e grilli della Germania",
-      "name_es": "Saltamontes longicornios y grillos de Alemania",
-      "name_fr": "Sauterelles et grillons d'Allemagne",
-      "name_pt": "Esperanças e grilos da Alemanha"
+      "name_en": "Bush-crickets & crickets of Europe",
+      "name_it": "Cavallette e grilli d'Europa",
+      "name_es": "Saltamontes longicornios y grillos de Europa",
+      "name_fr": "Sauterelles et grillons d'Europe",
+      "name_pt": "Esperanças e grilos da Europa"
     },
-    "Grashüpfer Deutschland": {
-      "arten": "Nachtigall-Grashüpfer, Brauner Grashüpfer, Gemeiner Grashüpfer, Bunter Grashüpfer, Sumpfschrecke, Verkannter Grashüpfer, Wiesengrashüpfer, Heidegrashüpfer, Feldgrashüpfer, Rote Keulenschrecke",
+    "Grashüpfer Europa": {
+      "arten": "Nachtigall-Grashüpfer, Brauner Grashüpfer, Gemeiner Grashüpfer, Bunter Grashüpfer, Sumpfschrecke, Verkannter Grashüpfer, Wiesengrashüpfer, Weißrandiger Grashüpfer, Feldgrashüpfer, Rote Keulenschrecke",
       "soundtyp": "All",
-      "name_en": "Grasshoppers of Germany",
-      "name_it": "Locuste della Germania",
-      "name_es": "Saltamontes de Alemania",
-      "name_fr": "Criquets d'Allemagne",
-      "name_pt": "Gafanhotos da Alemanha"
+      "name_en": "Grasshoppers of Europe",
+      "name_it": "Locuste d'Europa",
+      "name_es": "Saltamontes de Europa",
+      "name_fr": "Criquets d'Europe",
+      "name_pt": "Gafanhotos da Europa"
     },
-    "Säugetiere Europa: Huftiere": {
-      "arten": "Capreolus capreolus, Cervus elaphus, Dama dama, Alces alces, Rangifer tarandus, Sus scrofa, Rupicapra rupicapra, Capra ibex",
+    "Frösche & Kröten Europa": {
+      "arten": "Pelophylax 'esculentus', Seefrosch, Kleiner Wasserfrosch, Grasfrosch, Europäischer Laubfrosch, Kreuzkröte, Erdkröte, Springfrosch, Rotbauchunke, Gemeine Geburtshelferkröte",
       "soundtyp": "All",
-      "name_en": "Mammals of Europe: ungulates",
-      "name_it": "Mammiferi d'Europa: ungulati",
-      "name_es": "Mamíferos de Europa: ungulados",
-      "name_fr": "Mammifères d'Europe : ongulés",
-      "name_pt": "Mamíferos da Europa: ungulados"
+      "name_en": "Frogs & toads of Europe",
+      "name_it": "Rane e rospi d'Europa",
+      "name_es": "Ranas y sapos de Europa",
+      "name_fr": "Grenouilles et crapauds d'Europe",
+      "name_pt": "Rãs e sapos da Europa"
     },
-    "Säugetiere Europa: Raubtiere": {
-      "arten": "Vulpes vulpes, Canis lupus, Canis aureus, Ursus arctos, Lynx lynx, Felis silvestris, Meles meles, Lutra lutra, Martes foina, Martes martes",
+    "Säugetiere Europa: Huf- & Raubtiere": {
+      "arten": "Capreolus capreolus, Cervus elaphus, Sus scrofa, Rangifer tarandus, Vulpes vulpes, Canis lupus, Canis aureus, Lutra lutra, Martes foina, Meles meles, Felis silvestris, Lynx lynx",
       "soundtyp": "All",
-      "name_en": "Mammals of Europe: carnivores",
-      "name_it": "Mammiferi d'Europa: carnivori",
-      "name_es": "Mamíferos de Europa: carnívoros",
-      "name_fr": "Mammifères d'Europe : carnivores",
-      "name_pt": "Mamíferos da Europa: carnívoros"
+      "name_en": "Mammals of Europe: ungulates & carnivores",
+      "name_it": "Mammiferi d'Europa: ungulati e carnivori",
+      "name_es": "Mamíferos de Europa: ungulados y carnívoros",
+      "name_fr": "Mammifères d'Europe : ongulés et carnivores",
+      "name_pt": "Mamíferos da Europa: ungulados e carnívoros"
     },
     "Säugetiere Europa: Nager & Insektenfresser": {
-      "arten": "Sciurus vulgaris, Castor fiber, Marmota marmota, Glis glis, Eliomys quercinus, Rattus norvegicus, Erinaceus europaeus, Sorex araneus, Sorex minutus, Crocidura russula",
+      "arten": "Sciurus vulgaris, Castor fiber, Glis glis, Marmota marmota, Erinaceus europaeus, Sorex araneus, Sorex minutus",
       "soundtyp": "All",
       "name_en": "Mammals of Europe: rodents & insectivores",
       "name_it": "Mammiferi d'Europa: roditori e insettivori",

@@ -1,0 +1,267 @@
+{
+  "Habitate": {
+    "Amazonas-Regenwald": {
+      "arten": "Lipaugus vociferans, Ramphastos tucanus, Xiphorhynchus guttatus, Myrmotherula axillaris, Myrmoborus myotherinus, Crypturellus undulatus, Trogon viridis, Cacicus cela, Microcerculus marginatus, Pionus menstruus",
+      "name_en": "Amazon rainforest",
+      "name_it": "Foresta amazzonica",
+      "name_es": "Selva amazónica",
+      "name_fr": "Forêt amazonienne",
+      "name_pt": "Floresta amazônica"
+    },
+    "Atlantischer Regenwald": {
+      "arten": "Pyriglena leucoptera, Chiroxiphia caudata, Basileuterus culicivorus, Turdus albicollis, Procnias nudicollis, Trogon surrucura, Drymophila ferruginea, Conopophaga lineata, Dysithamnus mentalis, Ramphastos dicolorus",
+      "name_en": "Atlantic Forest",
+      "name_it": "Foresta atlantica",
+      "name_es": "Bosque atlántico",
+      "name_fr": "Forêt atlantique",
+      "name_pt": "Mata Atlântica"
+    },
+    "Andiner Nebelwald": {
+      "arten": "Henicorhina leucophrys, Turdus fuscater, Grallaria ruficapilla, Myadestes ralloides, Myioborus miniatus, Pipreola riefferii, Rupicola peruvianus, Penelope montagnii, Diglossa cyanea, Basileuterus tristriatus",
+      "name_en": "Andean cloud forest",
+      "name_it": "Foresta nebulosa andina",
+      "name_es": "Bosque nublado andino",
+      "name_fr": "Forêt de nuages andine",
+      "name_pt": "Floresta nebular andina"
+    },
+    "Hochanden (Páramo & Puna)": {
+      "arten": "Zonotrichia capensis, Turdus chiguanco, Cinclodes fuscus, Spinus magellanicus, Asthenes modesta, Colaptes rupicola, Vanellus resplendens, Geospizopsis unicolor, Chloephaga melanoptera, Cinclodes albiventris",
+      "name_en": "High Andes (páramo & puna)",
+      "name_it": "Alte Ande (páramo e puna)",
+      "name_es": "Altos Andes (páramo y puna)",
+      "name_fr": "Hautes Andes (páramo et puna)",
+      "name_pt": "Altos Andes (páramo e puna)"
+    },
+    "Feuchtgebiete & Pantanal": {
+      "arten": "Vanellus chilensis, Aramus guarauna, Chauna torquata, Jacana jacana, Dendrocygna viduata, Aramides cajaneus, Donacobius atricapilla, Megaceryle torquata, Certhiaxis cinnamomeus, Laterallus melanophaius",
+      "name_en": "Wetlands & Pantanal",
+      "name_it": "Zone umide e Pantanal",
+      "name_es": "Humedales y Pantanal",
+      "name_fr": "Zones humides et Pantanal",
+      "name_pt": "Zonas úmidas e Pantanal"
+    },
+    "Cerrado & Savanne": {
+      "arten": "Cariama cristata, Colaptes campestris, Ammodramus humeralis, Nothura maculosa, Emberizoides herbicola, Volatinia jacarina, Rhynchotus rufescens, Cyanocorax cristatellus, Saltatricula atricollis, Suiriri suiriri",
+      "name_en": "Cerrado & savanna",
+      "name_it": "Cerrado e savana",
+      "name_es": "Cerrado y sabana",
+      "name_fr": "Cerrado et savane",
+      "name_pt": "Cerrado e savana"
+    },
+    "Pampa & Grasland": {
+      "arten": "Vanellus chilensis, Leistes superciliaris, Anthus correndera, Embernagra platensis, Milvago chimango, Sicalis luteola, Athene cunicularia, Leistes loyca, Pseudoleistes virescens, Tyrannus savana",
+      "name_en": "Pampas & grassland",
+      "name_it": "Pampa e praterie",
+      "name_es": "Pampa y pastizales",
+      "name_fr": "Pampa et prairies",
+      "name_pt": "Pampa e campos"
+    },
+    "Chaco & Trockenwald": {
+      "arten": "Saltator aurantiirostris, Ortalis canicollis, Pseudoseisura lophotes, Drymornis bridgesii, Paroaria coronata, Lepidocolaptes angustirostris, Myiopsitta monachus, Stigmatura budytoides, Rhinocrypta lanceolata, Melanerpes cactorum",
+      "name_en": "Chaco & dry forest",
+      "name_it": "Chaco e foresta secca",
+      "name_es": "Chaco y bosque seco",
+      "name_fr": "Chaco et forêt sèche",
+      "name_pt": "Chaco e floresta seca"
+    },
+    "Küste & Mangroven": {
+      "arten": "Larus dominicanus, Haematopus palliatus, Thalasseus maximus, Rynchops niger, Nannopterum brasilianum, Chroicocephalus cirrocephalus, Thalasseus acuflavidus, Rallus longirostris, Conirostrum bicolor, Charadrius collaris",
+      "name_en": "Coast & mangroves",
+      "name_it": "Costa e mangrovie",
+      "name_es": "Costa y manglares",
+      "name_fr": "Côte et mangroves",
+      "name_pt": "Costa e manguezais"
+    },
+    "Siedlung": {
+      "arten": "Pitangus sulphuratus, Furnarius rufus, Turdus rufiventris, Zonotrichia capensis, Troglodytes aedon, Thraupis episcopus, Tyrannus melancholicus, Coereba flaveola, Columbina talpacoti, Crotophaga ani",
+      "name_en": "Towns & villages",
+      "name_it": "Centri abitati",
+      "name_es": "Pueblos y ciudades",
+      "name_fr": "Villes et villages",
+      "name_pt": "Cidades e vilas"
+    }
+  },
+  "Artengruppe": {
+    "Steißhühner": {
+      "arten": "Crypturellus soui, Crypturellus undulatus, Crypturellus cinereus, Crypturellus obsoletus, Tinamus major, Crypturellus tataupa, Crypturellus variegatus, Crypturellus parvirostris, Rhynchotus rufescens, Tinamus tao",
+      "name_en": "Tinamous",
+      "name_it": "Tinami",
+      "name_es": "Tinamúes",
+      "name_fr": "Tinamous",
+      "name_pt": "Inhambus e macucos"
+    },
+    "Ameisenvögel": {
+      "arten": "Thamnophilus doliatus, Taraba major, Dysithamnus mentalis, Cercomacroides tyrannina, Myrmotherula axillaris, Myrmoborus myotherinus, Thamnophilus caerulescens, Hylophylax naevius, Cercomacra cinerascens, Pyriglena leucoptera",
+      "name_en": "Antbirds",
+      "name_it": "Formicari",
+      "name_es": "Hormigueros",
+      "name_fr": "Fourmiliers",
+      "name_pt": "Papa-formigas"
+    },
+    "Töpfervögel": {
+      "arten": "Furnarius rufus, Synallaxis azarae, Synallaxis albescens, Synallaxis frontalis, Certhiaxis cinnamomeus, Automolus leucophthalmus, Synallaxis spixi, Phacellodomus ruber, Phacellodomus rufifrons, Cinclodes fuscus",
+      "name_en": "Ovenbirds",
+      "name_it": "Fornai",
+      "name_es": "Horneros y afines",
+      "name_fr": "Fourniers",
+      "name_pt": "João-de-barro e afins"
+    },
+    "Baumsteiger": {
+      "arten": "Xiphorhynchus guttatus, Sittasomus griseicapillus, Dendroplex picus, Dendrocincla fuliginosa, Glyphorynchus spirurus, Campylorhamphus trochilirostris, Dendrocolaptes certhia, Xiphocolaptes promeropirhynchus, Xiphorhynchus fuscus, Lepidocolaptes angustirostris",
+      "name_en": "Woodcreepers",
+      "name_it": "Picchi rampicanti",
+      "name_es": "Trepadores",
+      "name_fr": "Grimpars",
+      "name_pt": "Arapaçus"
+    },
+    "Tyrannen": {
+      "arten": "Pitangus sulphuratus, Megarynchus pitangua, Myiozetetes similis, Tyrannus melancholicus, Myiarchus tyrannulus, Tolmomyias sulphurescens, Camptostoma obsoletum, Myiodynastes maculatus, Legatus leucophaius, Todirostrum cinereum",
+      "name_en": "Tyrant flycatchers",
+      "name_it": "Tiranni",
+      "name_es": "Mosqueros y tiranos",
+      "name_fr": "Tyrans",
+      "name_pt": "Bem-te-vis e afins"
+    },
+    "Pipras & Kotingas": {
+      "arten": "Manacus manacus, Chiroxiphia caudata, Chiroxiphia pareola, Lepidothrix coronata, Ceratopipra erythrocephala, Pseudopipra pipra, Lipaugus vociferans, Procnias nudicollis, Querula purpurata, Rupicola peruvianus",
+      "name_en": "Manakins & cotingas",
+      "name_it": "Manachini e cotinghe",
+      "name_es": "Saltarines y cotingas",
+      "name_fr": "Manakins et cotingas",
+      "name_pt": "Tangarás e cotingas"
+    },
+    "Tangaren & Saltatoren": {
+      "arten": "Thraupis episcopus, Thraupis sayaca, Thraupis palmarum, Ramphocelus carbo, Saltator maximus, Saltator coerulescens, Saltator similis, Sicalis flaveola, Volatinia jacarina, Coereba flaveola",
+      "name_en": "Tanagers & saltators",
+      "name_it": "Tangare e saltatori",
+      "name_es": "Tangaras y saltadores",
+      "name_fr": "Tangaras et saltators",
+      "name_pt": "Sanhaços e trinca-ferros"
+    },
+    "Papageien": {
+      "arten": "Amazona farinosa, Pionus menstruus, Myiopsitta monachus, Psittacara leucophthalmus, Amazona amazonica, Ara ararauna, Ara severus, Brotogeris chiriri, Amazona ochrocephala, Ara macao",
+      "name_en": "Parrots",
+      "name_it": "Pappagalli",
+      "name_es": "Loros",
+      "name_fr": "Perroquets",
+      "name_pt": "Papagaios"
+    },
+    "Tukane & Spechte": {
+      "arten": "Ramphastos tucanus, Ramphastos vitellinus, Ramphastos toco, Ramphastos ambiguus, Pteroglossus castanotis, Dryocopus lineatus, Campephilus melanoleucos, Colaptes melanochloros, Veniliornis passerinus, Celeus flavescens",
+      "name_en": "Toucans & woodpeckers",
+      "name_it": "Tucani e picchi",
+      "name_es": "Tucanes y carpinteros",
+      "name_fr": "Toucans et pics",
+      "name_pt": "Tucanos e pica-paus"
+    },
+    "Eulen & Nachtvögel": {
+      "arten": "Glaucidium brasilianum, Megascops choliba, Strix virgata, Megascops watsonii, Pulsatrix perspicillata, Strix huhula, Nyctidromus albicollis, Nyctibius griseus, Lurocalis semitorquatus, Asio clamator",
+      "name_en": "Owls & nightbirds",
+      "name_it": "Gufi e uccelli notturni",
+      "name_es": "Búhos y aves nocturnas",
+      "name_fr": "Chouettes et oiseaux nocturnes",
+      "name_pt": "Corujas e aves noturnas"
+    },
+    "Drosseln & Zaunkönige": {
+      "arten": "Turdus rufiventris, Turdus leucomelas, Turdus albicollis, Turdus amaurochalinus, Turdus ignobilis, Troglodytes aedon, Cantorchilus leucotis, Pheugopedius genibarbis, Pheugopedius coraya, Campylorhynchus turdinus",
+      "name_en": "Thrushes & wrens",
+      "name_it": "Tordi e scriccioli",
+      "name_es": "Zorzales y cucaracheros",
+      "name_fr": "Grives et troglodytes",
+      "name_pt": "Sabiás e corruíras"
+    },
+    "Greifvögel & Falken": {
+      "arten": "Rupornis magnirostris, Herpetotheres cachinnans, Micrastur ruficollis, Micrastur semitorquatus, Milvago chimachima, Ibycter americanus, Caracara plancus, Spizaetus tyrannus, Falco sparverius, Buteo nitidus",
+      "name_en": "Raptors & falcons",
+      "name_it": "Rapaci e falchi",
+      "name_es": "Rapaces y halcones",
+      "name_fr": "Rapaces et faucons",
+      "name_pt": "Gaviões e falcões"
+    }
+  },
+  "Leicht verwechselbar": {
+    "Rotbauchdrossel – Fahlbrustdrossel (Song)": {
+      "arten": "Turdus rufiventris, Turdus leucomelas",
+      "name_en": "Rufous-bellied Thrush – Pale-breasted Thrush (Song)",
+      "name_it": "Tordo panciarossiccia – Tordo pettochiaro (Song)",
+      "name_es": "Zorzal colorado – Zorzal sabiá (Song)",
+      "name_fr": "Merle à ventre roux – Merle leucomèle (Song)",
+      "name_pt": "Sabiá-laranjeira – Sabiá-branco (Song)",
+      "soundtyp": "Song"
+    },
+    "Rotscheitel-Maskentyrann – Rostschwingen-Maskentyrann (Call)": {
+      "arten": "Myiozetetes similis, Myiozetetes cayanensis",
+      "name_en": "Social Flycatcher – Rusty-margined Flycatcher (Call)",
+      "name_it": "Pigliamosche sociale – Pigliamosche penneruggine (Call)",
+      "name_es": "Bienteveo sociable – Bienteveo alicastaño (Call)",
+      "name_fr": "Tyran sociable – Tyran de Cayenne (Call)",
+      "name_pt": "Bentevizinho-de-penacho-vermelho – Bentevizinho-de-asa-ferrugínea (Call)",
+      "soundtyp": "Call"
+    },
+    "Weißbrusttukan – Dotterkehltukan": {
+      "arten": "Ramphastos tucanus, Ramphastos vitellinus",
+      "name_en": "White-throated Toucan – Channel-billed Toucan",
+      "name_it": "Tucano beccorosso – Tucano scanalato",
+      "name_es": "Tucán pechiblanco – Tucán vitelino",
+      "name_fr": "Toucan à bec rouge – Toucan vitellin",
+      "name_pt": "Tucano-de-papo-branco – Tucano-de-bico-preto",
+      "soundtyp": "All"
+    },
+    "Bindenameisenwürger – Dunkelmantel-Ameisenwürger (Song)": {
+      "arten": "Thamnophilus doliatus, Thamnophilus palliatus",
+      "name_en": "Barred Antshrike – Chestnut-backed Antshrike (Song)",
+      "name_it": "Averla formichiera barrata – Averla formichiera dorsocastano (Song)",
+      "name_es": "Batará barrado – Batará dorsicastaño (Song)",
+      "name_fr": "Batara rayé – Batara mantelé (Song)",
+      "name_pt": "Choca-barrada – Choca-listrada (Song)",
+      "soundtyp": "Song"
+    },
+    "Tropenkreischeule – Watsonkreischeule (Song)": {
+      "arten": "Megascops choliba, Megascops watsonii",
+      "name_en": "Tropical Screech Owl – Tawny-bellied Screech Owl (Song)",
+      "name_it": "Assiolo neotropicale – Assiolo panciafulva (Song)",
+      "name_es": "Autillo chóliba – Autillo del Amazonas (Song)",
+      "name_fr": "Petit-duc choliba – Petit-duc de Watson (Song)",
+      "name_pt": "Corujinha-do-mato – Corujinha-orelhuda (Song)",
+      "soundtyp": "Song"
+    },
+    "Brasilzwergkauz – Amazonaszwergkauz (Song)": {
+      "arten": "Glaucidium brasilianum, Glaucidium hardyi",
+      "name_en": "Ferruginous Pygmy Owl – Amazonian Pygmy Owl (Song)",
+      "name_it": "Civettina tabaccata – Civettina amazzonica (Song)",
+      "name_es": "Mochuelo caburé – Mochuelo amazónico (Song)",
+      "name_fr": "Chevêchette brune – Chevêchette d’Amazonie (Song)",
+      "name_pt": "Caburé-ferrugem – Caburé-da-amazónia (Song)",
+      "soundtyp": "Song"
+    }
+  },
+  "Andere Tiergruppen": {
+    "Frösche & Kröten": {
+      "arten": "Allobates femoralis, Osteocephalus oophagus, Boana boans, Adenomera andreae, Engystomops pustulosus, Ameerega hahneli, Rhinella marina, Dendropsophus minutus, Leptodactylus fuscus, Scinax ruber",
+      "soundtyp": "All",
+      "name_en": "Frogs & toads",
+      "name_it": "Rane e rospi",
+      "name_es": "Ranas y sapos",
+      "name_fr": "Grenouilles et crapauds",
+      "name_pt": "Rãs e sapos"
+    },
+    "Fledermäuse": {
+      "arten": "Carollia perspicillata, Dermanura watsoni, Carollia castanea, Molossus rufus, Artibeus jamaicensis, Myotis albescens, Molossus molossus, Noctilio leporinus, Glossophaga soricina, Trachops cirrhosus",
+      "soundtyp": "All",
+      "name_en": "Bats",
+      "name_it": "Pipistrelli",
+      "name_es": "Murciélagos",
+      "name_fr": "Chauves-souris",
+      "name_pt": "Morcegos"
+    },
+    "Säugetiere": {
+      "arten": "Alouatta macconnelli, Alouatta palliata, Ateles paniscus, Myocastor coypus, Ateles fusciceps, Panthera onca, Alouatta seniculus",
+      "soundtyp": "All",
+      "name_en": "Mammals",
+      "name_it": "Mammiferi",
+      "name_es": "Mamíferos",
+      "name_fr": "Mammifères",
+      "name_pt": "Mamíferos"
+    }
+  }
+}

@@ -19,6 +19,7 @@ EcoSoundQuiz/
 │   │                            Italienisch, Spanisch, Französisch, Portugiesisch, Gruppe, Kontinente)
 │   ├── species_lists.json     ← Habitat-/Artengruppen-Listen für Europa (früher fest im Code)
 │   ├── species_lists_north_america.json  ← dasselbe für Nordamerika
+│   ├── species_lists_south_america.json  ← dasselbe für Südamerika
 │   └── user/                  ← legt das Programm selbst an
 │       ├── settings.json      ← letzte Quiz-Einstellungen
 │       ├── game_results.db    ← alle Ergebnisse (SQLite)
@@ -219,7 +220,7 @@ Außerdem behobene Fehler aus der alten Version:
 
 ## Regionen der Artenlisten
 
-In den Grundeinstellungen unter „Artenlisten“ wählt man eine Region (Europa oder Nordamerika, gespeichert als `region` in
+In den Grundeinstellungen unter „Artenlisten“ wählt man eine Region (Europa, Nordamerika oder Südamerika, gespeichert als `region` in
 `config.json`). Sie bestimmt, welche Standardlisten es unter „Liste auswählen“ gibt, und welcher Kontinent in „Arten
 anzeigen“ voreingestellt ist (dort jederzeit umstellbar). „Eigene Listen“ und „Meine Fehlerarten“ gelten für alle Regionen,
 das Zufallsquiz zieht weiterhin aus Arten der ganzen Welt. Änderungen an Standardlisten werden je Region gespeichert.
