@@ -9,7 +9,7 @@
 A flexible quiz for training and testing your knowledge of animal sounds, using recordings from the
 [xeno-canto.org](https://xeno-canto.org) online library.
 
-<img src="docs/screenshots/quiz-light.png" width="49%" alt="Quiz round with spectrogram and answer buttons"> <img src="docs/screenshots/confusions-light.png" width="49%" alt="Results page showing which species were confused">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/quiz-dark.png"><img src="docs/screenshots/quiz-light.png" width="49%" alt="Quiz round with spectrogram and answer buttons"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/confusions-dark.png"><img src="docs/screenshots/confusions-light.png" width="49%" alt="Results page showing which species were confused"></picture>
 
 **Contents:** [Highlights](#highlights) · [Download and start](#download-and-start) · [xeno-canto API key](#xeno-canto-api-key) · [Using the quiz](#using-the-quiz) · [Run from source](#run-from-source) · [Troubleshooting](#troubleshooting) · [License](#license)
 
