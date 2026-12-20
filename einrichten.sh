@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================
-#  Eco Sound Quiz einrichten (nur einmal noetig)
+#  EcoSoundQuiz einrichten (nur einmal noetig)
 #  Legt die Python-Umgebung .venv an und installiert alle Pakete.
 #  Aufruf im Terminal:  bash einrichten.sh
 # ============================================================

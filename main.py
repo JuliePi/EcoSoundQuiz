@@ -1,4 +1,4 @@
-"""Eco Sound Quiz – Start mit:  python main.py   (oder: flet run main.py)"""
+"""EcoSoundQuiz – Start mit:  python main.py   (oder: flet run main.py)"""
 import flet as ft
 
 from ecosoundquiz.app import main

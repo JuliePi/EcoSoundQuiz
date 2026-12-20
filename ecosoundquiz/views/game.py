@@ -13,7 +13,7 @@ from ..i18n import t
 from ..species import convert_species_list, display_name
 from ..state import AppState, QuizSettings
 from ..wiki_images import cache_bird_image, cache_bird_images, is_cached, load_bird_image, load_image_metadata
-from ..xenocanto import XenoCantoError, download_audio, get_random_recording
+from ..xenocanto import XenoCantoError, download_audio, download_image, get_random_recording
 
 DIMMED = 0.45                  # nicht beteiligte Antworten nach dem Auflösen
 
@@ -26,6 +26,8 @@ ANSWER_KEYS = "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 # Größe von Spektrogramm/Tierbild, einstellbar unter "Neue Einstellungen"
 MEDIA_SIZES = {"small": (480, 200), "medium": (720, 280), "large": (960, 380)}
+
+AUDIO_WAIT = 60            # Sekunden, nach denen der kleine Ladekreis am Ton spätestens verschwindet
 
 MAX_LIVES = 3              # Spielmodus "lives": so viele Fehler sind erlaubt
 GAME_OVER_DELAY = 2.5      # Sekunden, bis nach dem letzten Fehler die Ergebnisse kommen
@@ -64,6 +66,9 @@ class GameView:
         self.audio_sources: list[tuple] = []     # [(Datei/URL, Startverzögerung in s), ...]
         self.audios: list = []
         self.audio_start_tasks: list[asyncio.Task] = []
+        self.audio_pending: set[int] = set()     # Aufnahmen, die der Player noch lädt
+        self.audio_timeout: asyncio.TimerHandle | None = None
+        self.recording: dict | None = None
         self.audio_durations: dict[int, int] = {}
         self.audio_positions: dict[int, int] = {}
         self.lives = MAX_LIVES
@@ -92,14 +97,18 @@ class GameView:
         self.media_image = ft.Image(src=ui.TRANSPARENT_PIXEL, width=media_width, height=media_height,
                                     fit=ft.BoxFit.CONTAIN, border_radius=5)
         self.zoom_src = None   # was beim Klick groß gezeigt wird (Spektrogramm in hoher Auflösung bzw. Tierbild)
-        self.media_box = ft.Container(content=self.media_image, on_click=self._zoom, tooltip=t("game.zoom_tooltip"),
-                                      ink=False)
+        # kleine Ladekreise: Aufnahme ist schon da, aber Sonogramm bzw. Ton laden noch
+        self.media_ring = ft.ProgressRing(width=36, height=36, stroke_width=3, color=ui.ACCENT_LINE, visible=False)
+        self.audio_ring = ft.ProgressRing(width=16, height=16, stroke_width=2, color=ui.ACCENT_LINE, visible=False)
+        self.media_box = ft.Container(content=ft.Stack([self.media_image, self.media_ring],
+                                                       alignment=ft.Alignment.CENTER),
+                                      on_click=self._zoom, tooltip=t("game.zoom_tooltip"), ink=False)
 
         # Audio-Fortschritt: Balken + "0:12 / 0:35"
         self.audio_bar = ft.ProgressBar(value=0, width=media_width - 110, color=ui.ACCENT_LINE,
                                         bgcolor=ui.NEUTRAL_BG, border_radius=4)
-        self.audio_time = ft.Text("0:00 / 0:00", size=12, color=ui.TEXT_MUTED, width=100,
-                                  text_align=ft.TextAlign.RIGHT)
+        self.audio_time = ft.Text("0:00 / 0:00", size=12, color=ui.TEXT_MUTED)
+        self.audio_status = ft.Row([self.audio_ring, self.audio_time], width=100, alignment=ft.MainAxisAlignment.END)
         self.audio_duration_ms = 0
         self.copyright_info = ft.IconButton(icon=ft.Icons.COPYRIGHT_OUTLINED, icon_size=18,
                                             icon_color=ui.TEXT_MUTED, tooltip=t("game.copyright_tooltip"))
@@ -153,7 +162,7 @@ class GameView:
                     self.lives_row]),
                 ui.outlined_button(t("game.repeat"), ft.Icons.VOLUME_UP, self.repeat_audio),
                 ft.Row(tight=True, spacing=10, vertical_alignment=ft.CrossAxisAlignment.CENTER,
-                       controls=[self.audio_bar, self.audio_time]),
+                       controls=[self.audio_bar, self.audio_status]),
                 *([] if self.mix_mode else [self.media_box]),   # mehrere Spektrogramme gleichzeitig passen nicht
                 self.copyright_info,
                 self.buttons_row,
@@ -195,6 +204,7 @@ class GameView:
         task = asyncio.create_task(coro)
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
+        return task
 
     def _answer_handler(self, scientific: str):
         # Eigene async-Funktion pro Button (ein lambda würde die Coroutine nie ausführen)
@@ -289,6 +299,8 @@ class GameView:
                                                min_quality=get_min_quality(), max_seconds=get_max_length(),
                                                rng=rng, rec_id=rec_id)
         if recording:
+            if self.settings.show_spectrogram and not self.mix_mode and recording.get("sonogram_url"):
+                recording["sonogram_task"] = self._background(download_image(recording["sonogram_url"]))
             # Ganze Datei vorab laden: gestreamte Audios brachen sonst manchmal nach ~1 s ab
             recording["audio_bytes"] = await download_audio(recording["audio_url"], recording.get("id", ""),
                                                            time_expand=recording.get("time_expand", False))
@@ -380,12 +392,14 @@ class GameView:
         self.correct_species = recording["correct_species"]
         self.recording = recording
         self.copyright_info.tooltip = recording["copyright_info"]
-        if self.settings.show_spectrogram and recording.get("sonogram_url"):
-            self.media_image.src = recording["sonogram_url"]
-            self.zoom_src = recording.get("sonogram_large_url") or recording["sonogram_url"]
-        else:
-            self.media_image.src = ui.TRANSPARENT_PIXEL
-            self.zoom_src = None
+        self.media_image.src = ui.TRANSPARENT_PIXEL
+        self.zoom_src = None
+        sonogram = recording.get("sonogram_task")
+        if sonogram and sonogram.done():
+            self._apply_sonogram(recording)
+        elif sonogram:
+            self.media_ring.visible = True
+            self._background(self._wait_for_sonogram(recording))
         self._set_buttons_enabled(True)
         self.answer_locked = False
         self.skip_button.disabled = False
@@ -394,6 +408,18 @@ class GameView:
         await self.play_audio()
         # Nächste Aufnahme schon im Hintergrund holen
         self.prefetch_task = asyncio.create_task(self._load_recording())
+
+    async def _wait_for_sonogram(self, recording: dict):
+        await asyncio.wait([recording["sonogram_task"]])
+        # inzwischen nächste Runde, Tierbild schon da oder Seite verlassen: nichts mehr ändern
+        if self.recording is recording and self.media_ring.visible and self.state.current_game is self:
+            self._apply_sonogram(recording)
+            self.page.update()
+
+    def _apply_sonogram(self, recording: dict):
+        self.media_ring.visible = False
+        self.media_image.src = recording["sonogram_task"].result() or recording["sonogram_url"]
+        self.zoom_src = recording.get("sonogram_large_url") or recording["sonogram_url"]
 
     async def _start_mix_round(self, recordings: list[dict]):
         """Modus "mix": mehrere Aufnahmen gleichzeitig, Arten werden angekreuzt."""
@@ -513,6 +539,8 @@ class GameView:
         if not self.audio_sources:
             return
         self._reset_audio_bar()
+        self._show_audio_loading({i for i, (_, delay) in enumerate(self.audio_sources) if delay <= 0})
+        self.page.update()
         for i, (src, delay) in enumerate(self.audio_sources):
             if delay <= 0:
                 self._create_audio(i, src)
@@ -526,9 +554,12 @@ class GameView:
 
     def _create_audio(self, i: int, src):
         # Referenz in self.audios behalten, sonst räumt Flet den Player weg
-        audio = fa.Audio(src=src, autoplay=True, volume=1.0,
-                         on_duration_change=lambda e, i=i: self._on_duration(e, i),
-                         on_position_change=lambda e, i=i: self._on_position(e, i))
+        def event(handler):
+            # verspätete Meldungen eines schon freigegebenen Players (vorige Runde) ignorieren
+            return lambda e: handler(e, i) if any(a is audio for a in self.audios) else None
+
+        audio = fa.Audio(src=src, autoplay=True, volume=1.0, on_loaded=event(self._on_loaded),
+                         on_duration_change=event(self._on_duration), on_position_change=event(self._on_position))
         self.audios.append(audio)
         if self.audio is None:
             self.audio = audio
@@ -548,7 +579,27 @@ class GameView:
     def _offset_ms(self, i: int) -> int:
         return int(self.audio_sources[i][1] * 1000) if i < len(self.audio_sources) else 0
 
+    def _show_audio_loading(self, pending: set[int]):
+        """Kleiner Ladekreis statt der Zeit, solange der Player noch lädt (leere Menge: ausblenden)."""
+        if self.audio_timeout is not None:
+            self.audio_timeout.cancel()
+            self.audio_timeout = None
+        self.audio_pending = pending
+        self.audio_ring.visible, self.audio_time.visible = bool(pending), not pending
+        if pending:   # falls der Player sich nie meldet
+            self.audio_timeout = asyncio.get_running_loop().call_later(AUDIO_WAIT, self._audio_gave_up)
+
+    def _audio_gave_up(self):
+        self._show_audio_loading(set())
+        self.audio_status.update()
+
+    def _on_loaded(self, e, i: int = 0):
+        if i in self.audio_pending:
+            self._show_audio_loading(self.audio_pending - {i})
+            self.audio_status.update()
+
     def _on_duration(self, e, i: int = 0):
+        self._on_loaded(e, i)
         # Gesamtlänge = die Aufnahme, die (mit Verzögerung) am längsten läuft
         self.audio_durations[i] = (e.duration.in_milliseconds if e.duration else 0) + self._offset_ms(i)
         self.audio_duration_ms = max(self.audio_durations.values())
@@ -557,6 +608,7 @@ class GameView:
         self.audio_time.update()
 
     def _on_position(self, e, i: int = 0):
+        self._on_loaded(e, i)
         if not self.audio_duration_ms:
             return
         self.audio_positions[i] = e.position + self._offset_ms(i)
@@ -571,6 +623,9 @@ class GameView:
         if self.audio is None or len(self.audio_sources) > 1:   # mehrere: alle neu (mit Verzögerung) starten
             await self.play_audio()
             return
+        if isinstance(self.audio_sources[0][0], str):   # gestreamt: lädt beim Wiederholen noch einmal
+            self._show_audio_loading({0})
+            self.page.update()
         try:
             await self.audio.play()   # startet wieder bei 0
         except Exception:
@@ -580,6 +635,7 @@ class GameView:
         for task in self.audio_start_tasks:
             task.cancel()
         self.audio_start_tasks = []
+        self._show_audio_loading(set())
         audios, self.audios, self.audio = self.audios, [], None
         for audio in audios:
             try:
@@ -687,6 +743,7 @@ class GameView:
     def _apply_bird_image(self, species: str):
         image = load_bird_image(species)
         if image:
+            self.media_ring.visible = False
             self.media_image.src = image
             self.zoom_src = image
             meta = load_image_metadata(species)
@@ -723,6 +780,8 @@ class GameView:
         if self.game_over:
             return
         await self._release_audio()
+        self.recording = None
+        self.media_ring.visible = False
         self.media_image.src = ui.TRANSPARENT_PIXEL
         self.zoom_src = None
         self.feedback_text.value = ""
@@ -740,6 +799,7 @@ class GameView:
     async def end_game(self, e=None):
         if not self.answer_submitted:
             await self._release_audio()
+            self.page.update()
             self.page.show_dialog(self.no_answer_dialog)
             return
         await self.page.push_route("/results")

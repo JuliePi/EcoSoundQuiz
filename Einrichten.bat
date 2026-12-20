@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 REM ============================================================
-REM  Eco Sound Quiz einrichten (nur einmal noetig)
+REM  EcoSoundQuiz einrichten (nur einmal noetig)
 REM  Legt die Python-Umgebung .venv an und installiert alle Pakete.
 REM ============================================================
 cd /d "%~dp0"

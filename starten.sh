@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Eco Sound Quiz starten. Aufruf im Terminal:  bash starten.sh
+# EcoSoundQuiz starten. Aufruf im Terminal:  bash starten.sh
 cd "$(dirname "$0")" || exit 1
 if [ ! -x .venv/bin/python ]; then
     echo "Das Quiz ist noch nicht eingerichtet. Bitte zuerst ausfuehren:  bash einrichten.sh"

@@ -1,4 +1,4 @@
-# Eco Sound Quiz 1.0.0: Technische Notizen und Änderungen (für Entwickler)
+# EcoSoundQuiz 1.0.0: Technische Notizen und Änderungen (für Entwickler)
 
 ## Ordnerstruktur
 
@@ -102,6 +102,8 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 - **Kopfzeile:** Alle Seiten außer dem Startmenü nutzen `ui.header`: Logo, Name (`ui.APP_NAME`) und „Menü“ links, der
   Seed in der Mitte, weitere Knöpfe rechts.
 - **Feste Kopfzeile:** Im Quiz, auf der Ergebnisseite und in den Grundeinstellungen scrollt nur der Inhalt darunter.
+- **Ladeanzeigen:** Großer Ladekreis = die nächste Aufnahme ist noch nicht da. Kleiner Kreis im Bildfeld = Sonogramm lädt
+  noch, kleiner Kreis neben dem Balken (statt der Zeit) = der Player lädt den Ton noch.
 - **Pfeiltasten entfernt:** Im Quiz gibt es keine Auswahl per Pfeiltaste mehr. Die Knöpfe oben im Quiz
   (`ui.flat_button`, `ui.header(focusable=False)`) können keinen Tastatur-Fokus bekommen, damit Enter nicht
   versehentlich „Menü“ oder „Beenden“ auslöst.

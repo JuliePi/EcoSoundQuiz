@@ -1,5 +1,5 @@
 # ============================================================================
-#  Baut Eco Sound Quiz automatisch für Windows, macOS und Linux,
+#  Baut EcoSoundQuiz automatisch für Windows, macOS und Linux,
 #  sobald auf GitHub ein Release veröffentlicht wird, und hängt die fertigen
 #  Programmdateien an genau dieses Release an.
 #
@@ -94,7 +94,7 @@ jobs:
           esac
 
           flet pack main.py --name EcoSoundQuiz "${EXTRA[@]}" \
-            --product-name "Eco Sound Quiz" --product-version "$PV" \
+            --product-name "EcoSoundQuiz" --product-version "$PV" \
             --add-data "assets:assets" \
             --add-data "$CSV:data" \
             --add-data "data/species_lists.json:data" \

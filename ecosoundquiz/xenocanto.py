@@ -279,3 +279,15 @@ async def download_audio(url: str | None, rec_id: str, time_expand: bool = False
     tmp.replace(path)
     _prune_audio_cache()
     return data
+
+
+async def download_image(url: str) -> bytes | None:
+    """Lädt ein Sonogramm. None, wenn das nicht klappt (dann lädt die Oberfläche es selbst über die URL)."""
+    try:
+        async with aiohttp.ClientSession(headers=HEADERS, timeout=aiohttp.ClientTimeout(total=20)) as session:
+            async with session.get(url) as resp:
+                data = await resp.read()
+    except Exception as err:
+        print(f"[WARN] Sonogramm konnte nicht geladen werden: {err}")
+        return None
+    return data if resp.status == 200 and data.startswith((b"\x89PNG", b"\xff\xd8")) else None

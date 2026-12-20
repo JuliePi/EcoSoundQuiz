@@ -20,9 +20,9 @@ dependencies = [
 ]
 
 [tool.flet]
-product = "Eco Sound Quiz"
+product = "EcoSoundQuiz"
 company = "L. Griem & J. Pieper"
-copyright = "© 2025 Eco Sound Quiz"
+copyright = "© 2025 EcoSoundQuiz"
 desktop_flavor = "full"
 
 [tool.flet.app]
