@@ -17,7 +17,7 @@
       "name_pt": "Floresta boreal"
     },
     "Prärie & Grasland": {
-      "arten": "Sturnella neglecta, Spiza americana, Ammodramus savannarum, Passerculus sandwichensis, Pooecetes gramineus, Dolichonyx oryzivorus, Eremophila alpestris, Bartramia longicauda, Colinus virginianus, Centronyx henslowii",
+      "arten": "Sturnella neglecta, Spiza americana, Ammodramus savannarum, Passerculus sandwichensis, Pooecetes gramineus, Dolichonyx oryzivorus, Eremophila alpestris, Bartramia longicauda, Colinus virginianus, Sturnella magna",
       "name_en": "Prairie & grassland",
       "name_it": "Prateria",
       "name_es": "Praderas",
@@ -40,13 +40,13 @@
       "name_fr": "Zones humides intérieures",
       "name_pt": "Zonas húmidas interiores"
     },
-    "Küste": {
-      "arten": "Haematopus palliatus, Leucophaeus atricilla, Sterna forsteri, Sternula antillarum, Thalasseus maximus, Rynchops niger, Tringa semipalmata, Charadrius semipalmatus, Ammospiza maritima, Rallus crepitans",
-      "name_en": "Coast",
-      "name_it": "Costa",
-      "name_es": "Costa",
-      "name_fr": "Côte",
-      "name_pt": "Costa"
+    "Küste (Atlantik & Golf)": {
+      "arten": "Haematopus palliatus, Leucophaeus atricilla, Sterna forsteri, Sternula antillarum, Thalasseus maximus, Rynchops niger, Tringa semipalmata, Charadrius semipalmatus, Larus delawarensis, Rallus crepitans",
+      "name_en": "Coast (Atlantic & Gulf)",
+      "name_it": "Costa (Atlantico e Golfo)",
+      "name_es": "Costa (Atlántico y Golfo)",
+      "name_fr": "Côte (Atlantique et Golfe)",
+      "name_pt": "Costa (Atlântico e Golfo)"
     },
     "Gebirge im Westen": {
       "arten": "Nucifraga columbiana, Poecile gambeli, Cyanocitta stelleri, Myadestes townsendi, Sitta pygmaea, Piranga ludoviciana, Ixoreus naevius, Selasphorus platycercus, Cinclus mexicanus, Pipilo chlorurus",
@@ -244,17 +244,8 @@
     }
   },
   "Andere Tiergruppen": {
-    "Fledermäuse": {
-      "arten": "Lasionycteris noctivagans, Euderma maculatum, Corynorhinus rafinesquii, Idionycteris phyllotis, Tadarida brasiliensis, Eptesicus fuscus, Lasiurus borealis, Aeorestes cinereus, Myotis lucifugus, Perimyotis subflavus",
-      "soundtyp": "All",
-      "name_en": "Bats",
-      "name_it": "Pipistrelli",
-      "name_es": "Murciélagos",
-      "name_fr": "Chauves-souris",
-      "name_pt": "Morcegos"
-    },
     "Frösche & Kröten": {
-      "arten": "Amerana draytonii, Pseudacris crucifer, Pseudacris regilla, Pseudacris maculata, Aquarana catesbeiana, Aquarana clamitans, Anaxyrus americanus, Lithobates palustris, Dryophytes versicolor, Dryophytes cinereus",
+      "arten": "Pseudacris crucifer, Pseudacris regilla, Aquarana catesbeiana, Anaxyrus americanus, Lithobates palustris, Incilius valliceps, Dryophytes versicolor, Aquarana clamitans",
       "soundtyp": "All",
       "name_en": "Frogs & toads",
       "name_it": "Rane e rospi",
@@ -263,7 +254,7 @@
       "name_pt": "Rãs e sapos"
     },
     "Heuschrecken & Grillen": {
-      "arten": "Pterophylla camellifolia, Scudderia furcata, Neoconocephalus triops, Orchelimum nigripes, Oecanthus nigricornis, Oecanthus quadripunctatus, Gryllus pennsylvanicus, Gryllus veletis, Allonemobius allardi, Hapithus saltator",
+      "arten": "Pterophylla camellifolia, Scudderia furcata, Oecanthus nigricornis, Neoconocephalus triops, Oecanthus quadripunctatus, Allonemobius allardi",
       "soundtyp": "All",
       "name_en": "Katydids & crickets",
       "name_it": "Cavallette e grilli",
@@ -271,23 +262,14 @@
       "name_fr": "Sauterelles et grillons",
       "name_pt": "Esperanças e grilos"
     },
-    "Säugetiere: Huf- & Raubtiere": {
-      "arten": "Canis latrans, Canis lupus, Vulpes vulpes, Urocyon cinereoargenteus, Ursus arctos, Procyon lotor, Alces alces, Cervus canadensis, Odocoileus virginianus, Rangifer tarandus",
+    "Säugetiere": {
+      "arten": "Vulpes vulpes, Canis latrans, Canis lupus, Rangifer tarandus, Tamiasciurus hudsonicus, Tamiasciurus douglasii, Sciurus carolinensis",
       "soundtyp": "All",
-      "name_en": "Mammals: ungulates & carnivores",
-      "name_it": "Mammiferi: ungulati e carnivori",
-      "name_es": "Mamíferos: ungulados y carnívoros",
-      "name_fr": "Mammifères : ongulés et carnivores",
-      "name_pt": "Mamíferos: ungulados e carnívoros"
-    },
-    "Säugetiere: Hörnchen & Pfeifhasen": {
-      "arten": "Tamiasciurus hudsonicus, Tamiasciurus douglasii, Sciurus carolinensis, Tamias striatus, Neotamias townsendii, Neotamias merriami, Neotamias amoenus, Glaucomys volans, Ochotona princeps, Otospermophilus beecheyi",
-      "soundtyp": "All",
-      "name_en": "Mammals: squirrels & pikas",
-      "name_it": "Mammiferi: scoiattoli e pika",
-      "name_es": "Mamíferos: ardillas y picas",
-      "name_fr": "Mammifères : écureuils et pikas",
-      "name_pt": "Mamíferos: esquilos e pikas"
+      "name_en": "Mammals",
+      "name_it": "Mammiferi",
+      "name_es": "Mamíferos",
+      "name_fr": "Mammifères",
+      "name_pt": "Mamíferos"
     }
   }
 }
