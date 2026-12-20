@@ -41,6 +41,7 @@ EcoSoundQuiz/
     ├── xenocanto.py           ← Aufnahmen holen (API v3)
     ├── wiki_images.py         ← Tierbilder holen
     ├── notes.py               ← Notizen je Art (mitgeliefert + eigene)
+    ├── ramp.py                ← Spielmodus „Schwierigkeit steigern“: Reihenfolge der Arten
     ├── plots.py               ← Matplotlib-Grafiken
     └── views/                 ← eine Datei pro Seite
         ├── menu.py  settings.py  game.py  results.py  overall.py
@@ -65,6 +66,24 @@ Dann:
 5. Die alten Dateien `matrix_plot.png`, `cumulative_accuracy.png` und der Ordner `bird_cache` werden nicht mehr gebraucht.
 
 VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
+
+## Schwierigkeit steigern
+
+- **Spielmodus „Schwierigkeit steigern“** (`game_mode = "ramp"`): Start mit 2 Arten (`RAMP_START` in `game.py`),
+  nach 5 richtigen Antworten hintereinander (`RAMP_STREAK`) kommt die nächste dazu. Ein Fehler setzt die Serie auf 0,
+  Überspringen ändert nichts. Oben stehen „3 von 36 Arten“ und 5 Punkte für die Serie. Keine Leben, endlos;
+  höchstens 36 Arten, weil es nur so viele Tasten gibt (1–9, 0, A–Z).
+- **Reihenfolge der Arten** (`ecosoundquiz/ramp.py`, `species_order`): erst die ausgewählten bzw. eingetippten Arten,
+  häufigste zuerst (Spalte `Aufnahmen` der CSV). Dann Arten aus Listen der Region, die Arten mit den bisherigen
+  teilen (Arten aus mehreren solchen Listen und häufige zuerst), dann deren Nachbarlisten usw. Reicht das nicht:
+  übrige Arten derselben Tiergruppe aus allen Listen der Region, zuletzt die häufigsten Arten der Tiergruppe auf dem
+  Kontinent der Auswahl. Stammt die Auswahl von einem anderen Kontinent als der Region, kommen dort Arten zuerst, die
+  es in der Region nicht gibt.
+- **Neue Art:** Die nächste Aufnahme ist immer die neue Art (`_load_recording(force=...)`, die schon vorgeladene
+  Aufnahme wird verworfen). Ihr Knopf ist grün umrandet, ihr Name steht da („Neu dabei: …“), diese Runde zählt nicht
+  für die Serie. „Weiter“ geht dabei sofort, auch ohne Antwort (dann wird nichts gespeichert). Gespeicherte Seed-Runden werden nur genutzt, wenn ihre Art gerade dabei ist.
+- **Ergebnisseite:** „Du bist bis N Arten gekommen.“ neben der Level-Rückmeldung; Verwechslungen und Artenzahl
+  beziehen sich auf alle dazugekommenen Arten (`state.extra["ramp"]`).
 
 ## Mehrere gleichzeitig, eigene Listen, Arten anzeigen, Seeds
 

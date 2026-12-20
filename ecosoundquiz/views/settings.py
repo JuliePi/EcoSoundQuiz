@@ -92,11 +92,12 @@ def build_settings(page: ft.Page) -> ft.View:
         page.update()
 
     mode_radio = ft.RadioGroup(
-        value=old.game_mode if old.game_mode in ("free", "lives", "mix") else "free",
+        value=old.game_mode if old.game_mode in ("free", "lives", "ramp", "mix") else "free",
         on_change=mode_changed,
         content=ft.Column(spacing=4, controls=[
             ft.Radio(value="free", label=t("settings.mode_free")),
             ft.Radio(value="lives", label=t("settings.mode_lives")),
+            ft.Radio(value="ramp", label=t("settings.mode_ramp")),
             ft.Radio(value="mix", label=t("settings.mode_mix")),
         ]),
     )

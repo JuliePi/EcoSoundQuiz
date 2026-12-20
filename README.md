@@ -69,8 +69,14 @@ Then you are ready to start!
 
 - **Quiz with new settings:** type species names (in any of the six languages or scientific), pick a
   ready-made list with **Choose list**, or browse all species with **Show species**.
-- **Game modes:** **Free practice**, **3 lives** (with a record list per species list), or **Several at once**
+- **Game modes:** **Free practice**, **3 lives** (with a record list per species list), **Increasing difficulty**
+  (start with 2 species; 5 correct answers in a row add the next one, up to 36), or **Several at once**
   (2–5 overlapping recordings; tick every species you hear).
+- **Increasing difficulty:** the species of your list come first, most common first. After that, matching species
+  from related lists of your region join (e.g. *Deciduous forest* → floodplain forest, settlement, tits, woodpeckers),
+  so you get typical species, not rare vagrants. This also works with a few typed species. The first recording of a
+  new species shows its name and does not count for the streak; listen as long as you like or move on right away
+  with **Next**.
 - **During the quiz:** keys **1–9, 0, A–Z** pick an answer, **Space** replays, **Enter** moves on.
   Hover over **©** to see where and when the recording was made. The **light bulb** shows your note for the species
   (e.g. a mnemonic) or, if there is none yet, invites you to write one; after answering, the **pen** lets you write

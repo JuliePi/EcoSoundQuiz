@@ -156,16 +156,24 @@ def _survived_card(rounds: int):
                                    color=ui.TEXT, expand=True)], spacing=12), padding=24)
 
 
-def _overview(correct: int, wrong: int, gif_for_level, lives_mode: bool = False, records=None):
-    """Level-Rückmeldung (immer ganz links), bei "3 Leben" rechts daneben geschaffte Runden und Rekordliste."""
+def _ramp_card(level: int):
+    """Modus "Schwierigkeit steigern": bis zu wie vielen Arten man kam."""
+    return ui.card(ft.Row([ft.Icon(ft.Icons.TRENDING_UP, size=22, color=ui.ACCENT_LINE),
+                           ft.Text(t("results.ramp_reached", n=level), size=18, weight=ft.FontWeight.W_600,
+                                   color=ui.TEXT, expand=True)], spacing=12), padding=24)
+
+
+def _overview(correct: int, wrong: int, gif_for_level, lives_mode: bool = False, records=None, ramp=None):
+    """Level-Rückmeldung (immer ganz links), bei "3 Leben" rechts daneben geschaffte Runden und Rekordliste,
+    bei "Schwierigkeit steigern" die erreichte Zahl der Arten."""
     total = correct + wrong
     if total == 0:
         return ui.card(ft.Column([ui.card_title(t("results.overview")), _empty(t("results.no_rounds"))]))
     correct_pct = round(correct / total * 100)
     gif = gif_for_level(_level(correct_pct))
-    if not lives_mode:
+    if not lives_mode and not ramp:
         return ft.ResponsiveRow([_feedback_card(correct_pct, gif, col=12)])
-    right = [_survived_card(total)] + ([records()] if records else [])
+    right = [_ramp_card(ramp["level"])] if ramp else [_survived_card(total)] + ([records()] if records else [])
     return ft.ResponsiveRow([
         _feedback_card(correct_pct, gif, col={"xs": 12, "lg": 7}, compact=True),
         ft.Column(right, spacing=16, col={"xs": 12, "lg": 5}, horizontal_alignment=ft.CrossAxisAlignment.STRETCH),
@@ -365,6 +373,10 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     wrong = len(df) - correct
 
     mapping, _ = convert_species_list(QuizSettings.load().species_list)
+    # "Schwierigkeit steigern": alle Arten, die dazugekommen sind (nicht nur die ausgewählten)
+    ramp = state.extra.get("ramp") if QuizSettings.load().game_mode == "ramp" else None
+    if ramp:
+        mapping = {s: display_name(s) for s in ramp["species"]}
     session_species = [display_name(s) for s in mapping] or sorted(set(df["correct_species"]))
 
     # (Label, Icon, Funktion die den Inhalt baut) – Inhalte werden erst beim Anklicken gebaut
@@ -392,7 +404,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     pages = [
         (t("results.nav_overview"), ft.Icons.DASHBOARD_OUTLINED,
          lambda: _overview(correct, wrong, gif_for_level, lives_mode,
-                           records if lives_mode and mapping else None)),
+                           records if lives_mode and mapping else None, ramp)),
         (t("results.nav_species"), ft.Icons.BAR_CHART, lambda: _species_list(state.session_id)),
         (t("results.nav_confusion"), ft.Icons.GRID_ON,
          in_card(lambda: _confusion_matrix(page, df, session_species, mix=false_alarms is not None))),
@@ -454,9 +466,9 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
                                   tooltip=t("results.change_species_tooltip")),
                ui.primary_button(t("results.play_again"), ft.Icons.REPLAY, play_again,
                                  tooltip=t("results.play_again_tooltip"))]
-    mode = settings.game_mode if settings.game_mode in ("free", "lives", "mix") else "free"
+    mode = settings.game_mode if settings.game_mode in ("free", "lives", "ramp", "mix") else "free"
     badges = [ui.badge(t(f"results.mode_{mode}"), {"free": ft.Icons.SCHOOL_OUTLINED, "lives": ft.Icons.FAVORITE_BORDER,
-                                                    "mix": ft.Icons.LAYERS_OUTLINED}[mode]),
+                                                    "ramp": ft.Icons.TRENDING_UP, "mix": ft.Icons.LAYERS_OUTLINED}[mode]),
               ui.badge(t("results.species_count", n=len(mapping)), ui.animal_icon("bird", 14))]
     if seed:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
@@ -482,7 +494,8 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
                                   ft.Icons.REPORT_GMAILERRORRED, value_color=ui.WRONG_TEXT if false_alarms else None))
     else:
         tiles.append(ui.stat_tile(t("results.kpi_rounds"), rounds,
-                                  t("results.survived", n=total) if lives_mode else None, ft.Icons.REPEAT))
+                                  t("results.survived", n=total) if lives_mode else
+                                  t("results.ramp_reached", n=ramp["level"]) if ramp else None, ft.Icons.REPEAT))
     kpis = ft.ResponsiveRow(tiles, spacing=16, run_spacing=16)
 
     return ft.View(

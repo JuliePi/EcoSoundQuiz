@@ -8,7 +8,7 @@ from pathlib import Path
 import flet as ft
 import flet_audio as fa
 
-from .. import db, notes, seeds, ui
+from .. import db, notes, ramp, seeds, ui
 from ..config import get_max_length, get_media_size, get_min_quality, get_pref, set_pref
 from ..i18n import t
 from ..species import convert_species_list, display_name
@@ -34,6 +34,10 @@ AUDIO_WAIT = 60            # Sekunden, nach denen der kleine Ladekreis am Ton sp
 MAX_LIVES = 3              # Spielmodus "lives": so viele Fehler sind erlaubt
 GAME_OVER_DELAY = 2.5      # Sekunden, bis nach dem letzten Fehler die Ergebnisse kommen
 
+# Spielmodus "ramp" (Schwierigkeit steigern): Start mit wenigen Arten, nach einer Serie kommt eine dazu
+RAMP_START = 2             # so viele Arten am Anfang
+RAMP_STREAK = 5            # so viele richtige Antworten hintereinander bringen die nächste Art
+
 # Spielmodus "mix": mehrere Aufnahmen gleichzeitig
 MIX_MAX = 5                # höchstens so viele gleichzeitig (auch bei "zufällig")
 MIX_MAX_OFFSET = 3.0       # versetzter Start: jede Aufnahme beginnt 0–3 s später
@@ -57,6 +61,17 @@ class GameView:
         self.round = 1
         self.lives_mode = self.settings.game_mode == "lives"
         self.mix_mode = self.settings.game_mode == "mix"
+        self.ramp_mode = self.settings.game_mode == "ramp"
+        # "Schwierigkeit steigern": Reihenfolge aller Arten, die nach und nach dazukommen (höchstens eine je Taste)
+        self.ramp_order: list[str] = []
+        self.ramp_level = 0                      # so viele Arten sind gerade dabei
+        self.streak = 0                          # richtige Antworten hintereinander
+        self.ramp_intro: str | None = None       # gerade neu dazugekommene Art (ihre erste Aufnahme zählt nicht)
+        if self.ramp_mode and self.selected_species:
+            self.ramp_order = ramp.species_order(self.selected_species, len(ANSWER_KEYS))
+            self.species_mapping = {s: self.species_mapping.get(s) or display_name(s) for s in self.ramp_order}
+            self.ramp_level = min(RAMP_START, len(self.ramp_order))
+        state.extra["ramp"] = None
         self.mix_selected: set[str] = set()      # angekreuzte Arten der laufenden Runde
         self.mix_present: list[str] = []         # Arten, die in dieser Runde wirklich zu hören sind
         self.hit_count = self.present_count = self.false_count = 0
@@ -92,6 +107,14 @@ class GameView:
         self.mix_hint = ft.Text("", size=14, color=ui.TEXT_MUTED, visible=self.mix_mode,
                                 text_align=ft.TextAlign.CENTER)
         self.round_label = ft.Text(t("game.round", n=self.round), theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT)
+        # "Schwierigkeit steigern": Zahl der Arten und die laufende Serie als Punkte
+        self.ramp_label = ft.Text("", theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT_MUTED)
+        self.streak_dots = [ft.Icon(ft.Icons.CIRCLE_OUTLINED, size=14, color=ui.TEXT_MUTED) for _ in range(RAMP_STREAK)]
+        self.streak_row = ft.Row(tight=True, spacing=2, controls=self.streak_dots,
+                                 tooltip=t("game.ramp_streak", n=RAMP_STREAK))
+        self.ramp_row = ft.Row(tight=True, spacing=8, visible=self.ramp_mode, controls=[
+            ft.Text("·", theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT_MUTED), self.ramp_label,
+            self.streak_row])
         self.score_label = ft.Text(t("game.mix_score", hits=0, total=0, wrong=0) if self.mix_mode else
                                    t("game.score", correct=0, total=0), theme_style=ft.TextThemeStyle.TITLE_MEDIUM,
                                    color=ui.TEXT_MUTED)
@@ -150,6 +173,7 @@ class GameView:
             self.species_buttons.append(ft.Button(
                 content=label,
                 data=scientific,
+                visible=not self.ramp_mode or index < self.ramp_level,   # weitere Arten kommen erst dazu
                 bgcolor=ui.NEUTRAL_BG,
                 color=ui.TEXT,
                 height=48,
@@ -186,6 +210,7 @@ class GameView:
                     self.round_label,
                     ft.Text("·", theme_style=ft.TextThemeStyle.TITLE_MEDIUM, color=ui.TEXT_MUTED),
                     self.score_label,
+                    self.ramp_row,
                     ft.Container(width=8),
                     self.lives_row]),
                 ui.outlined_button(t("game.repeat"), ft.Icons.VOLUME_UP, self.repeat_audio),
@@ -258,7 +283,7 @@ class GameView:
             return
         key = e.key[len("Numpad "):] if e.key.startswith("Numpad ") and e.key[-1].isdigit() else e.key
         key = key.upper() if len(key) == 1 else key
-        n = len(self.species_buttons)
+        n = self.ramp_level if self.ramp_mode else len(self.species_buttons)
 
         if self.mix_mode and key in KEYS_NEXT:
             if self._answers_open():
@@ -289,9 +314,11 @@ class GameView:
             self.skip_button.disabled = True
             self.page.update()
             return
+        if self.ramp_mode:
+            self._update_ramp()
         if self.settings.show_images:
             # Bilder im Hintergrund laden, damit die Oberfläche nicht einfriert
-            self._background(asyncio.to_thread(cache_bird_images, self.selected_species))
+            self._background(asyncio.to_thread(cache_bird_images, self._active_species()))
         if self.mix_mode and not get_pref("hide_mix_hint", False):
             # Hinweis vor dem Start; die erste Runde lädt schon im Hintergrund
             self.prefetch_task = asyncio.create_task(self._load_recording())
@@ -337,26 +364,37 @@ class GameView:
                                                           time_expand=recording.get("time_expand", False))
         return recording
 
+    def _active_species(self) -> list[str]:
+        """Arten, die gerade gefragt werden können."""
+        return self.ramp_order[:self.ramp_level] if self.ramp_mode else self.selected_species
+
     def _draw_species(self, rng) -> list[str]:
         """Art(en) dieser Runde auslosen. Sortiert, damit die Reihenfolge der Eingabe egal ist."""
-        pool = sorted(self.selected_species)
+        pool = sorted(self._active_species())
         if not self.mix_mode:
             return [rng.choice(pool)]
         top = min(MIX_MAX, len(pool))
         k = rng.randint(1, top) if self.settings.mix_count == 0 else min(self.settings.mix_count, top)
         return rng.sample(pool, k)
 
-    async def _load_recording(self):
+    async def _load_recording(self, force: str | None = None):
         """Nächste Runde laden: aus dem Seed werden Art(en) und Aufnahme(n) ausgelost.
 
         Wurde dieser Seed mit denselben Einstellungen schon gespielt, kommen genau die
         damaligen Aufnahmen (gespeichert in data/user/seeds.json).
+        force: genau diese Art (neu dazugekommen bei "Schwierigkeit steigern").
         """
         index = self.load_index
         self.load_index += 1
         stored = seeds.stored_round(self.seed, self.seed_sig, index)
+        # "Schwierigkeit steigern": eine gespeicherte Runde nur, wenn ihre Art gerade dabei ist
+        if stored and self.ramp_mode and not all(
+                sci == force if force else sci in self._active_species() for sci, _ in stored):
+            stored = None
         if stored:
             picks = [(sci, rec_id) for sci, rec_id in stored]
+        elif force:
+            picks = [(force, None)]
         else:
             picks = [(sci, None) for sci in self._draw_species(seeds.round_rng(self.seed, index))]
 
@@ -433,9 +471,19 @@ class GameView:
             self.media_ring.visible = True
             self._background(self._wait_for_sonogram(recording))
         self._set_buttons_enabled(True)
+        if self.ramp_mode and self.correct_species == self.ramp_intro:
+            # erste Aufnahme der neuen Art: zum Kennenlernen, Name steht da, zählt nicht für die Serie
+            self.feedback_text.value = t("game.ramp_intro", name=self.species_mapping[self.ramp_intro])
+            self.feedback_text.color = ui.ACCENT_LINE
+            for btn in self.species_buttons:
+                btn.style = self._button_style(btn.data == self.ramp_intro)
         self.answer_locked = False
         self._update_note(revealed=False, new_round=True)
         self.skip_button.disabled = False
+        if self.ramp_mode and self.correct_species == self.ramp_intro:
+            # Kennenlernen: anhören, so lange man mag, "Weiter" geht sofort (ohne Antwort, ohne Wertung)
+            self.next_button.disabled = False
+            self.skip_button.disabled = True
         self.page.update()
 
         await self.play_audio()
@@ -794,9 +842,53 @@ class GameView:
         self.next_button.disabled = False
         if not is_correct:
             self._lose_life()
+        if self.ramp_mode:
+            self._ramp_answer(is_correct)
         self.page.update()
         if self.game_over:
             await self._finish_after_game_over()
+
+    # ------------------------------------------------------------ Schwierigkeit steigern
+    def _ramp_answer(self, is_correct: bool):
+        """Serie zählen; nach RAMP_STREAK richtigen in Folge kommt die nächste Art dazu."""
+        if self.correct_species == self.ramp_intro:
+            self.ramp_intro = None                  # Kennenlern-Runde: Serie bleibt, wie sie war
+        else:
+            self.streak = self.streak + 1 if is_correct else 0
+        if self.streak >= RAMP_STREAK and self.ramp_level < len(self.ramp_order):
+            new = self.ramp_order[self.ramp_level]
+            self.ramp_level += 1
+            self.streak = 0
+            self.ramp_intro = new
+            self.species_buttons[self.ramp_level - 1].visible = True
+            name = self.species_mapping[new]
+            done = self.ramp_level == len(self.ramp_order)
+            self.feedback_text.value += "  " + (t("game.ramp_all", n=self.ramp_level, name=name) if done
+                                                else t("game.ramp_new", name=name))
+            # Die nächste Aufnahme ist die neue Art. Die schon vorgeladene bleibt ungenutzt (ihre Datei im Cache).
+            if self.prefetch_task is not None:
+                self._background(self._discard(self.prefetch_task))
+            self.prefetch_task = asyncio.create_task(self._load_recording(force=new))
+            if self.settings.show_images:
+                self._background(asyncio.to_thread(cache_bird_image, new))
+        self._update_ramp()
+
+    @staticmethod
+    async def _discard(task: asyncio.Task):
+        try:
+            await task
+        except Exception:
+            pass
+
+    def _update_ramp(self):
+        self.ramp_label.value = t("game.ramp_species", n=self.ramp_level, total=len(self.ramp_order))
+        for i, dot in enumerate(self.streak_dots):
+            dot.icon = ft.Icons.CIRCLE if i < self.streak else ft.Icons.CIRCLE_OUTLINED
+            dot.color = ui.ACCENT_LINE if i < self.streak else ui.TEXT_MUTED
+        # alle Arten dabei: keine Serie mehr nötig
+        self.streak_row.visible = self.ramp_level < len(self.ramp_order)
+        self.state.extra["ramp"] = {"level": self.ramp_level, "total": len(self.ramp_order),
+                                    "species": self.ramp_order[:self.ramp_level]}
 
     # ------------------------------------------------------------ 3 Leben
     def _lose_life(self):
@@ -891,6 +983,8 @@ class GameView:
             self.feedback_text.color = ui.SKIPPED_TEXT
             self.page.update()
             return
+        if self.ramp_mode and self.correct_species == self.ramp_intro:
+            self.ramp_intro = None
         correct_display = self.species_mapping.get(self.correct_species, self.correct_species)
         self.feedback_text.value = t("game.skipped", name=correct_display)
         self.feedback_text.color = ui.SKIPPED_TEXT
@@ -906,6 +1000,8 @@ class GameView:
     async def next_round(self, e=None):
         if self.game_over:
             return
+        if self.ramp_mode and self.correct_species == self.ramp_intro:
+            self.ramp_intro = None          # neue Art nur angehört, ohne zu antworten
         await self._release_audio()
         self.recording = None
         self.media_ring.visible = False
