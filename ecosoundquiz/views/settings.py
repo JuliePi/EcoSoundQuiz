@@ -221,14 +221,14 @@ def build_settings(page: ft.Page) -> ft.View:
         update_records()
         page.update()
 
-    delete_dialog = ft.AlertDialog(
-        modal=True,
-        title=ft.Text(t("records.delete_title")),
-        content=ft.Text(t("records.delete_list_text")),
-        actions=[ft.TextButton(t("cancel"), on_click=lambda e: page.pop_dialog()),
-                 ft.TextButton(t("overall.delete"), on_click=delete_list_records,
-                               style=ft.ButtonStyle(color=ui.DANGER))],
-    )
+    def ask_delete_records(e):      # erst beim Klick bauen, damit die Farben zum Farbschema passen
+        page.show_dialog(ft.AlertDialog(
+            modal=True,
+            title=ft.Text(t("records.delete_title")),
+            content=ft.Text(t("records.delete_list_text")),
+            actions=[ft.TextButton(t("cancel"), on_click=lambda e: page.pop_dialog()),
+                     ft.TextButton(t("overall.delete"), on_click=delete_list_records,
+                                   style=ft.ButtonStyle(color=ui.DANGER))]))
 
     def update_records(e=None):
         mapping, _ = convert_species_list(species_field.value)
@@ -248,7 +248,7 @@ def build_settings(page: ft.Page) -> ft.View:
                 height=min(len(entries), 8) * 22,
                 content=ft.Column(entries, spacing=4, scroll=ft.ScrollMode.AUTO)))
             records_box.controls.append(ft.Row([ui.danger_button(
-                t("settings.records_delete"), ft.Icons.DELETE_OUTLINE, lambda e: page.show_dialog(delete_dialog))]))
+                t("settings.records_delete"), ft.Icons.DELETE_OUTLINE, ask_delete_records)]))
         if e is not None:
             records_box.update()
 
@@ -386,7 +386,7 @@ def build_settings(page: ft.Page) -> ft.View:
         padding=0, spacing=0,
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         controls=[
-            ui.header(page, right=[ft.IconButton(icon=ft.Icons.HELP_OUTLINE, icon_color=ui.TEXT,
+            ui.header(page, right=[ft.IconButton(icon=ft.Icons.HELP_OUTLINE, icon_color=ui.TEXT_MUTED,
                                                  tooltip=t("settings.help_tooltip"),
                                                  on_click=lambda e: page.show_dialog(help_dialog))]),
             ft.Container(expand=True, padding=ft.Padding.only(left=20, right=20, top=12, bottom=20), content=ft.Column(

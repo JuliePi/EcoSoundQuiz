@@ -110,6 +110,11 @@ def get_media_size() -> str:
     return size if size in MEDIA_SIZE_KEYS else "medium"
 
 
+def get_show_notes() -> bool:
+    """Notizen im Quiz anzeigen (Glühbirne und Stift). Standard: aus."""
+    return bool(get_pref("show_notes", False))
+
+
 def get_max_length() -> int:
     try:
         sec = int(get_pref("max_audio_seconds", DEFAULT_MAX_LENGTH))

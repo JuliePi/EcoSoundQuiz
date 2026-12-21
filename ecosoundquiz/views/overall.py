@@ -2,7 +2,7 @@
 import flet as ft
 
 from .. import db, ui
-from ..config import (REGION_LISTS, get_max_length, get_media_size, get_min_quality, get_pref, get_region,
+from ..config import (REGION_LISTS, get_max_length, get_media_size, get_min_quality, get_region, get_show_notes,
                       get_xc_api_key, save_xc_api_key, set_pref)
 from ..i18n import LANGUAGES, get_language, get_name_mode, set_language, set_name_mode, t
 from .list_editor import build_list_editor
@@ -88,10 +88,7 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
         on_select=save_pref("max_audio_seconds", int),
     )
     def theme_changed(e):
-        set_pref("theme", theme_dropdown.value)
-        ui.apply_theme(theme_dropdown.value)
-        page.theme_mode = ui.theme_mode()
-        page.bgcolor = ui.BG
+        ui.switch_theme(page, theme_dropdown.value)
         if refresh:
             refresh()            # Seite in den neuen Farben neu aufbauen
         ui.snack(page, t("overall.saved"))
@@ -141,6 +138,12 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
                                style=ft.ButtonStyle(color=ui.DANGER))],
     )
 
+    def theme_toggled():
+        """Farbschema über Sonne/Mond in der Kopfzeile gewechselt: Auswahl und fertige Fenster anpassen."""
+        theme_dropdown.value = ui.THEME
+        ui.recolor(reset_dialog)
+        ui.recolor(records_dialog)
+
     def card(*controls):
         return ft.Container(width=640, padding=20, bgcolor=ui.BG_LIGHT, border_radius=12, border=ft.Border.all(1, ui.BORDER),
                             content=ft.Column(list(controls), spacing=12))
@@ -153,7 +156,7 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
         horizontal_alignment=ft.CrossAxisAlignment.STRETCH,
         controls=[
             # Kopfzeile und Titel bleiben stehen, nur die Karten darunter scrollen (Leiste immer sichtbar)
-            ui.header(page),
+            ui.header(page, on_theme=theme_toggled),
             ft.Container(expand=True, padding=ft.Padding.only(left=20, right=20, top=12, bottom=20), content=ft.Column(
                 horizontal_alignment=ft.CrossAxisAlignment.STRETCH, controls=[
                 ft.Row([ui.title(t("overall.title"))], alignment=ft.MainAxisAlignment.CENTER),
@@ -172,9 +175,9 @@ def build_overall(page: ft.Page, refresh=None) -> ft.View:
                          ft.Text(t("lists.region_text"), color=ui.TEXT_MUTED, size=13),
                          lists_box),
                     card(heading(t("notes.title")),
-                         ft.Switch(label=t("notes.show_in_quiz"), value=get_pref("show_notes", True),
-                                   on_change=save_pref("show_notes", bool)),
                          ft.Text(t("notes.text"), color=ui.TEXT_MUTED, size=13),
+                         ft.Switch(label=t("notes.show_in_quiz"), value=get_show_notes(),
+                                   on_change=save_pref("show_notes", bool)),
                          build_notes_editor(page)),
                     card(heading("Xeno-Canto"),
                          ft.Text(t("overall.xc_text"), color=ui.TEXT),

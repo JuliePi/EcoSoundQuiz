@@ -25,6 +25,7 @@ EcoSoundQuiz/
 │       ├── settings.json      ← letzte Quiz-Einstellungen
 │       ├── game_results.db    ← alle Ergebnisse (SQLite)
 │       ├── species_notes.json ← eigene Notizen (gehen vor die mitgelieferten)
+│       ├── custom_lists.json  ← eigene Artenlisten (ab der ersten eigenen Liste)
 │       └── config.json        ← dein Xeno-Canto API-Key
 │
 ├── cache/                     ← legt das Programm selbst an, darf jederzeit gelöscht werden
@@ -94,7 +95,7 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   In der Datenbank steht pro gehörter Art eine Zeile (erkannt oder übersehen, dann ist `selected_species` leer).
   Falsch angekreuzte Arten stehen in der neuen Tabelle `false_alarms`. Statistik, Fehlerarten und Ergebnisseite
   kommen damit klar (Übersehen zählt nicht als Verwechslung in der Matrix). Spektrogramm/Bild gibt es in diesem
-  Modus nicht, der ©-Tooltip zeigt nach dem Auflösen alle Aufnahmen.
+  Modus nicht. Der ©-Tooltip zeigt beim Hören die Angaben aller Aufnahmen ohne Artnamen, nach dem Auflösen mit.
 - **Arten anzeigen:** Knopf neben „Liste auswählen“ (und bei den eigenen Listen). Zeigt alle Arten der CSV mit
   Suche in allen Sprachen und Filtern für Tiergruppe und Kontinent, ein Klick hängt die Art an das Feld an.
   Code: `views/species_picker.py`.
@@ -131,8 +132,8 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   Text dort löscht eine mitgelieferte. Im Quiz ist die Glühbirne immer da (sonst verriete sie, ob es eine Notiz gibt)
   und zeigt die Notiz ohne Artnamen oder eine Aufforderung, selbst eine zu schreiben. Der Stift erscheint erst nach dem
   Auflösen, weil das Fenster den Namen zeigt; bei „Mehrere gleichzeitig“ zeigt die Glühbirne vorher nur einen Hinweis.
-  Bearbeiten auch in den Grundeinstellungen (`views/notes_editor.py`), dort lässt sich die Anzeige im Quiz abschalten
-  (`show_notes` in `config.json`).
+  Bearbeiten auch in den Grundeinstellungen (`views/notes_editor.py`). Glühbirne und Stift sind im Quiz standardmäßig
+  aus und lassen sich dort einschalten (`show_notes` in `config.json`, Standard in `get_show_notes` in `config.py`).
 - **Ladeanzeigen:** Großer Ladekreis = die nächste Aufnahme ist noch nicht da. Kleiner Kreis im Bildfeld = Sonogramm
   oder Tierbild lädt noch, kleiner Kreis neben dem Balken (statt der Zeit) = der Player lädt den Ton noch. Klappt das
   Tierbild nicht und ist sonst nichts im Bildfeld, steht dort „Bild konnte nicht geladen werden“.
@@ -160,8 +161,11 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
 - **Erster Start auf Englisch:** Bei einer ganz neuen Installation startet das Quiz auf Englisch (wird sofort in
   `config.json` gespeichert). Danach gilt die Sprache aus den Grundeinstellungen, auch nach Neustart. Bestehende
   Installationen ohne gespeicherte Sprache bleiben auf Deutsch (`_first_language` in `i18n.py`).
-- **Hell/Dunkel:** in den Grundeinstellungen unter „Aufnahmen & Anzeige“ → „Farbschema“. Beide Farbsets stehen in
-  `ecosoundquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
+- **Hell/Dunkel:** über Sonne/Mond ganz rechts in der Kopfzeile (`ui.theme_button`) oder in den Grundeinstellungen
+  unter „Sprache & Farbschema“. Die offene Seite wird dabei umgefärbt statt neu gebaut (`ui.recolor`), damit laufende
+  Runde und Eingaben bleiben. Das klappt, weil `ui.BG`, `ui.TEXT` … ihren Namen kennen (`ui.Themed`). Für
+  durchscheinende Farben deshalb `ui.with_opacity` statt `ft.Colors.with_opacity` nehmen; fertige Bilder wie die Matrix
+  zeichnet `on_theme` von `ui.header` neu. Beide Farbsets stehen in `ecosoundquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
   Modul-Konstanten in anderen Dateien ablegen. Schrift auf Grün/Rot ist immer `ui.ON_COLOR` (weiß).
 - **Hinweise:** Vor dem Start im Modus „Mehrere gleichzeitig“ erklärt ein Fenster, dass in den Aufnahmen auch Arten im
   Hintergrund zu hören sein können (mit „Nicht mehr anzeigen“, gespeichert als `hide_mix_hint` in `config.json`).

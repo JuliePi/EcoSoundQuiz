@@ -9,7 +9,7 @@ import flet as ft
 import flet_audio as fa
 
 from .. import db, notes, ramp, seeds, ui
-from ..config import get_max_length, get_media_size, get_min_quality, get_pref, set_pref
+from ..config import get_max_length, get_media_size, get_min_quality, get_pref, get_show_notes, set_pref
 from ..i18n import t
 from ..species import convert_species_list, display_name
 from ..state import AppState, QuizSettings
@@ -156,7 +156,7 @@ class GameView:
         self.note_open = False
         self.revealed = False        # Antwort aufgelöst: erst dann darf der Artname (Bearbeiten-Fenster) sichtbar sein
         self.dialog_open = False     # beim Tippen einer Notiz keine Tastenkürzel
-        self.notes_on = get_pref("show_notes", True)   # in den Grundeinstellungen abschaltbar
+        self.notes_on = get_show_notes()   # Schalter in den Grundeinstellungen, Standard: aus
 
         self.species_buttons: list[ft.Button] = []
         for index, (scientific, display) in enumerate(self.species_mapping.items()):
@@ -236,7 +236,7 @@ class GameView:
         self.splash = ft.Container(
             expand=True,
             visible=False,
-            bgcolor=ft.Colors.with_opacity(0.92, ui.BG),
+            bgcolor=ui.with_opacity(0.92, ui.BG),
             alignment=ft.Alignment.CENTER,
             content=ft.Column(
                 tight=True,
@@ -512,10 +512,8 @@ class GameView:
         n = len(self.mix_present)
         self.mix_hint.value = (t("game.mix_hint_random") if self.settings.mix_count == 0
                                else t("game.mix_hint", n=n))
-        self.copyright_info.tooltip = "\n\n".join(
-            f"{self.species_mapping.get(r['correct_species'], display_name(r['correct_species']))}:\n"
-            f"{r['copyright_info']}" for r in recordings)
-        self.copyright_info.visible = False          # würde die Arten verraten, erst nach dem Auflösen
+        # © schon beim Hören, aber ohne Artnamen (die ergänzt _reveal_mix)
+        self.copyright_info.tooltip = "\n\n".join(r["copyright_info"] for r in recordings)
         for btn in self.species_buttons:
             self._style_mix_button(btn)
         self._set_buttons_enabled(True)
@@ -664,7 +662,9 @@ class GameView:
                 btn.bgcolor, icon, btn.opacity = ui.NEUTRAL_BG, None, DIMMED
             btn.color = ui.ON_COLOR if heard or chosen else ui.TEXT
             self._set_icon(btn, icon)
-        self.copyright_info.visible = True
+        self.copyright_info.tooltip = "\n\n".join(
+            f"{self.species_mapping.get(r['correct_species'], display_name(r['correct_species']))}:\n"
+            f"{r['copyright_info']}" for r in self.mix_recordings)
         self._show_details()
         self._update_note(revealed=True)
         self.confirm_button.disabled = True

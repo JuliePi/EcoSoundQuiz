@@ -69,25 +69,27 @@ Then you are ready to start!
 
 - **Quiz with new settings:** type species names (in any of the six languages or scientific), pick a
   ready-made list with **Choose list**, or browse all species with **Show species**.
-- **Game modes:** **Free practice**, **3 lives** (with a record list per species list), **Increasing difficulty**
-  (start with 2 species; 5 correct answers in a row add the next one, up to 36), or **Several at once**
-  (2–5 overlapping recordings; tick every species you hear).
-- **Increasing difficulty:** the species of your list come first, most common first. After that, matching species
-  from related lists of your region join (e.g. *Deciduous forest* → floodplain forest, settlement, tits, woodpeckers),
-  so you get typical species, not rare vagrants. This also works with a few typed species. The first recording of a
-  new species shows its name and does not count for the streak; listen as long as you like or move on right away
-  with **Next**.
+- **Game modes:**
+  - **Free practice:** play as many rounds as you like.
+  - **3 lives:** the game ends after three mistakes, with a record list per species list.
+  - **Increasing difficulty:** start with 2 species. Every 5 correct answers in a row add a new one, first from your
+    list, then from related lists.
+  - **Several at once:** up to 5 recordings overlap; tick every species you hear.
 - **During the quiz:** keys **1–9, 0, A–Z** pick an answer, **Space** replays, **Enter** moves on.
-  Hover over **©** to see where and when the recording was made. The **light bulb** shows your note for the species
-  (e.g. a mnemonic) or, if there is none yet, invites you to write one; after answering, the **pen** lets you write
-  or change it.
+  Hover over **©** to see where and when the recording was made. The **sun/moon** at the right end of the top bar
+  switches between light and dark colours at any time, also in the middle of a round.
 - **Results:** **This round** (overview, per species, confusions) and **Overall** (top 3, analysis, species trend, daily stats).
   **Repeat round** starts again with the same species and settings but new recordings, **Change species** opens the
   quiz settings. To hear exactly the same recordings again, enter the seed of the round there.
 - **Gear icon:** language and theme, recording quality and length, spectrogram size, your own species lists,
-  species notes (edit, delete, add, or switch them off in the quiz), and resetting results.
-- **Species notes:** a few notes come with the quiz. Your own changes are saved separately in your user folder,
-  are kept on updates and win over the included ones.
+  species notes, and resetting results.
+- **Species notes:** write down features of a sound or a mnemonic to link it to the species. Notes are off in the quiz
+  by default; switch them on under **gear icon** → **Species notes**. The **light bulb** then shows your note for the
+  species you hear, and after answering, the **pen** lets you write or change it. A few notes come with the quiz; your
+  own win over them.
+- **Your data stays on updates:** your own lists, notes, results and settings are saved on your computer, separately
+  from the program (folders: see “Start fresh” under [Troubleshooting](#troubleshooting)). When you run the quiz from
+  source, they are in `data/user/`: `git pull` leaves that folder alone; if you download the project again, copy it over.
 
 ---
 

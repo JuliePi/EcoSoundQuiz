@@ -2,14 +2,16 @@
 
 Farben hier ändern -> ändert sich überall.
 """
+from dataclasses import fields, is_dataclass, replace
+
 import flet as ft
 
-from .config import get_pref
+from .config import get_pref, set_pref
 from .i18n import t
 
 APP_NAME = "EcoSoundQuiz"      # Fenstertitel und Kopfzeile
 
-# Zwei Farbsets: dunkel (Standard) und hell. Umschalten in den Grundeinstellungen.
+# Zwei Farbsets: dunkel (Standard) und hell. Umschalten: Sonne/Mond in der Kopfzeile oder Grundeinstellungen.
 # Die Seiten lesen die Farben immer als ui.BG, ui.TEXT ... und bekommen so das aktuelle Set.
 THEMES = {
     # Ruhige, fast neutrale Grautöne mit einem Hauch Grün (Stil wie shadcn/ui): Flächen heben sich
@@ -34,6 +36,7 @@ THEMES = {
         "DANGER": "#FFC2BA",
         "DIVIDER": "#68746C",
         "PLOT_BG": "#525D56",
+        "LOGO": "images/logo/logo_dark.png",     # erzeugt mit tools/make_logos.py
     },
     "light": {
         "BG": "#F7F8F7",
@@ -54,6 +57,7 @@ THEMES = {
         "DANGER": "#C62828",
         "DIVIDER": "#E2E6E3",
         "PLOT_BG": "white",
+        "LOGO": "images/logo/logo_light.png",
     },
 }
 THEME_KEYS = tuple(THEMES)
@@ -67,7 +71,25 @@ ON_COLOR = ft.Colors.WHITE    # Schrift auf RIGHT/WRONG/MISSED/ACCENT
 THEME = "dark"
 BG = BG_LIGHT = BORDER = PANEL = ACCENT = ACCENT_LINE = TEXT = TEXT_MUTED = None
 NEUTRAL_BG = NEUTRAL_HOVER = NEUTRAL_BORDER = SELECTED_BG = None
-RIGHT_TEXT = WRONG_TEXT = SKIPPED_TEXT = DANGER = DIVIDER = PLOT_BG = None
+RIGHT_TEXT = WRONG_TEXT = SKIPPED_TEXT = DANGER = DIVIDER = PLOT_BG = LOGO = None
+
+
+class Themed(str):
+    """Wert aus THEMES, der seinen Namen kennt. So lässt sich eine fertige Seite umfärben (recolor)."""
+    key = ""
+    opacity = None
+
+    @classmethod
+    def of(cls, key: str, opacity: float | None = None) -> "Themed":
+        value = THEMES[THEME][key]
+        self = cls(getattr(value, "value", value) if opacity is None else ft.Colors.with_opacity(opacity, value))
+        self.key, self.opacity = key, opacity
+        return self
+
+
+def with_opacity(opacity: float, color: Themed) -> Themed:
+    """Wie ft.Colors.with_opacity, wechselt aber mit dem Farbschema."""
+    return Themed.of(color.key, opacity)
 
 
 def apply_theme(name: str | None = None) -> str:
@@ -76,8 +98,52 @@ def apply_theme(name: str | None = None) -> str:
     if name is None:
         name = get_pref("theme", "dark")
     THEME = name if name in THEMES else "dark"
-    globals().update(THEMES[THEME])
+    globals().update({key: Themed.of(key) for key in THEMES[THEME]})
     return THEME
+
+
+def recolor(value):
+    """Alle Farben (und das Logo) in einem fertigen Baustein auf das aktuelle Farbschema umstellen.
+
+    Die Seite wird dabei nicht neu gebaut: Eingaben, laufende Runde und Scrollposition bleiben, wie sie sind.
+    """
+    if isinstance(value, Themed):
+        return Themed.of(value.key, value.opacity)
+    if isinstance(value, list):
+        new = [recolor(v) for v in value]
+        return new if any(a is not b for a, b in zip(new, value)) else value
+    if isinstance(value, dict):
+        new = {k: recolor(v) for k, v in value.items()}
+        return new if any(new[k] is not value[k] for k in value) else value
+    if not is_dataclass(value) or isinstance(value, type):
+        return value
+    changes = {}
+    for f in fields(value):
+        if f.name.startswith("_") or f.name == "data":
+            continue
+        old = getattr(value, f.name)
+        new = recolor(old)
+        if new is not old:
+            changes[f.name] = new
+    if not isinstance(value, ft.BaseControl):
+        return replace(value, **changes) if changes else value    # Rahmen, Stile: neu, sonst merkt Flet nichts
+    for name, new in changes.items():
+        setattr(value, name, new)
+    if callable(value.data):
+        value.data()        # Sonne/Mond: Symbol anpassen (theme_button)
+    return value
+
+
+def switch_theme(page: ft.Page, name: str) -> None:
+    """Farbschema wechseln, speichern und die offene Seite umfärben. Danach page.update() aufrufen.
+
+    Liegt das Startmenü darunter, baut app.py es beim Zurückgehen neu.
+    """
+    set_pref("theme", name)
+    apply_theme(name)
+    page.theme_mode = theme_mode()
+    page.bgcolor = BG
+    recolor(page.views[-1])
 
 
 def dark_theme() -> ft.Theme:
@@ -202,16 +268,40 @@ def title(text, style=ft.TextThemeStyle.HEADLINE_MEDIUM) -> ft.Text:
 
 
 def logo(size) -> ft.Image:
-    """Logo passend zum Farbschema (erzeugt mit tools/make_logos.py)."""
-    return ft.Image(src=f"images/logo/logo_{THEME}.png", width=size, height=size, fit=ft.BoxFit.CONTAIN)
+    """Logo passend zum Farbschema."""
+    return ft.Image(src=LOGO, width=size, height=size, fit=ft.BoxFit.CONTAIN)
 
 
-def header(page: ft.Page, center=None, right=(), focusable=True) -> ft.Container:
+def theme_button(page: ft.Page, on_theme=None, focusable=True):
+    """Hell/dunkel umschalten: Sonne = zum hellen, Mond = zum dunklen Farbschema."""
+    icon = ft.Icon(ft.Icons.LIGHT_MODE_OUTLINED, size=20, color=TEXT_MUTED)
+
+    def show_target():
+        dark = THEME == "dark"
+        icon.icon = ft.Icons.LIGHT_MODE_OUTLINED if dark else ft.Icons.DARK_MODE_OUTLINED
+        button.tooltip = t("theme.to_light" if dark else "theme.to_dark")
+
+    def toggle(e):
+        switch_theme(page, "light" if THEME == "dark" else "dark")
+        if on_theme:
+            on_theme()
+        page.update()
+
+    button = (ft.IconButton(icon=icon, on_click=toggle) if focusable else
+              ft.Container(content=icon, on_click=toggle, padding=10))
+    button.data = show_target       # recolor ruft das auf, auch wenn woanders umgeschaltet wurde
+    show_target()
+    return button
+
+
+def header(page: ft.Page, center=None, right=(), focusable=True, on_theme=None) -> ft.Container:
     """Kopfzeile aller Unterseiten, farbig über die ganze Breite (die Seite selbst braucht dafür padding=0).
 
-    Logo/Name (Klick führt ins Startmenü) und Menü links, center genau in der Mitte, right ganz rechts.
+    Logo/Name (Klick führt ins Startmenü) und Menü links, center genau in der Mitte, right rechts und Sonne/Mond
+    immer ganz außen am rechten Rand.
 
-    focusable=False: Menü ohne Tastatur-Fokus (im Quiz, siehe flat_button).
+    focusable=False: Menü und Sonne/Mond ohne Tastatur-Fokus (im Quiz, siehe flat_button).
+    on_theme: läuft nach dem Wechsel des Farbschemas, für alles, was recolor nicht umfärben kann (z.B. Diagrammbilder).
     """
     to_menu = nav(page, "/")
     label = ft.Row([ft.Icon(ft.Icons.MENU, size=20, color=TEXT_MUTED),
@@ -226,11 +316,12 @@ def header(page: ft.Page, center=None, right=(), focusable=True) -> ft.Container
         [logo(40), ft.Text(APP_NAME, size=20, weight=ft.FontWeight.BOLD, color=TEXT)], spacing=12, tight=True))
     left = [brand,
             ft.Container(width=1, height=28, bgcolor=NEUTRAL_BORDER, margin=ft.Margin.only(left=16, right=4)), menu]
+    right = [*right, theme_button(page, on_theme, focusable)]
     # mit center: links und rechts gleich breit, damit es in der Mitte steht
-    row = [ft.Row(left, spacing=0, expand=True), *([center] if center else []),
-           ft.Row(list(right), spacing=10, expand=bool(center), tight=not center, alignment=ft.MainAxisAlignment.END)]
+    row = [ft.Row([ft.Container(width=12), *left], spacing=0, expand=True), *([center] if center else []),
+           ft.Row(right, spacing=10, expand=bool(center), tight=not center, alignment=ft.MainAxisAlignment.END)]
     return ft.Container(content=ft.Row(row, height=44), bgcolor=PANEL, border=ft.Border.only(
-        bottom=ft.BorderSide(1, BORDER)), padding=ft.Padding.symmetric(horizontal=20, vertical=10))
+        bottom=ft.BorderSide(1, BORDER)), padding=ft.Padding.symmetric(horizontal=8, vertical=10))
 
 
 def info_dialog(page: ft.Page, heading: str, content) -> ft.AlertDialog:

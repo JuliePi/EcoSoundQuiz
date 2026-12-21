@@ -423,8 +423,11 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
         for c in btn.content.controls:
             c.color = ui.ON_COLOR if active else ui.TEXT_MUTED
 
+    current_tab = {"index": 0}
+
     def select(index):
         def handler(e):
+            current_tab["index"] = index
             for i, btn in enumerate(tab_buttons):
                 tab_style(btn, i == index)
             content.content = pages[index][2]()
@@ -438,6 +441,11 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
             padding=ft.Padding.symmetric(horizontal=12, vertical=7), border_radius=8, on_click=select(i))
         tab_style(btn, i == 0)
         tab_buttons.append(btn)
+    def theme_changed():
+        # Matrix und Analyse sind fertige Bilder: in den neuen Farben noch einmal zeichnen
+        if current_tab["index"] in (2, 4):
+            content.content = pages[current_tab["index"]][2]()
+
     session_tabs = 3   # die ersten drei Reiter gehören zu "Diese Runde"
 
     def tab_group(label, icon, buttons):
@@ -473,7 +481,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     if seed:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
     # feste Kopfzeile: bleibt beim Scrollen stehen
-    top_bar = ui.header(page, right=actions)
+    top_bar = ui.header(page, right=actions, on_theme=theme_changed)
     header = ft.Column([ft.Text(t("results.title"), size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
                         ft.Text(t("results.subtitle"), size=14, color=ui.TEXT_MUTED),
                         ft.Row(badges, spacing=8, wrap=True)], spacing=6)
