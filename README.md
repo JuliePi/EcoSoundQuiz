@@ -133,7 +133,7 @@ and a free xeno-canto API key. Running from source also needs Python 3.10–3.14
 
 ## Credits
 
-A fun project by Julie Pieper and Lukas Griem.
+A fun project by Julie Pieper & Lukas Griem.
 
 Recordings: [xeno-canto.org](https://xeno-canto.org) (licence per recording, see © in the quiz).
 Animal pictures: Wikipedia/Wikimedia Commons (author and licence per picture, see ©) Pixabay (author and licence per picture, see ©) and Lukas Griem.
