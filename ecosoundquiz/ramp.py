@@ -1,7 +1,7 @@
 """Spielmodus "Schwierigkeit steigern": in welcher Reihenfolge Arten dazukommen.
 
 Man startet mit wenigen Arten, nach einer Serie richtiger Antworten kommt die nächste dazu. Die Reihenfolge:
-1. die ausgewählten Arten, häufigste zuerst (Zahl der Aufnahmen auf Xeno-Canto),
+1. die ausgewählten Arten, in jedem Spiel neu gemischt (aus dem Seed, damit sich eine Runde wiederholen lässt),
 2. Arten aus verwandten Listen der eingestellten Region, also Listen, die Arten mit den bisherigen teilen
    (Laubwald -> Auenwald, Siedlung, Meisen, Spechte ...). Arten aus mehreren solchen Listen und häufige zuerst,
    danach Listen, die mit diesen verwandt sind, usw.,
@@ -11,6 +11,7 @@ Man startet mit wenigen Arten, nach einer Serie richtiger Antworten kommt die n�
 Eingetippte Arten werden genauso behandelt wie eine ausgewählte Liste.
 So kommen passende Arten und keine seltenen Irrgäste.
 """
+import random
 from collections import Counter
 
 import pandas as pd
@@ -72,10 +73,10 @@ def _fallback(known: set[str], group: str, continent: str) -> list[str]:
     return sorted(best, key=lambda k: (best[k], -_common(k), k))
 
 
-def species_order(selected: list[str], limit: int) -> list[str]:
+def species_order(selected: list[str], limit: int, rng: random.Random) -> list[str]:
     """Reihenfolge, in der die Arten dazukommen (Schlüssel wie in species_mapping), höchstens limit."""
-    chosen = list(dict.fromkeys(k for k in (_key(s) for s in selected) if k))
-    order = sorted(chosen, key=lambda k: (-_common(k), k))
+    chosen = sorted({k for k in (_key(s) for s in selected) if k})     # sortiert: Reihenfolge der Eingabe egal
+    order = rng.sample(chosen, len(chosen))
     known = set(order)
     lists = _list_sets()
     while len(order) < limit:

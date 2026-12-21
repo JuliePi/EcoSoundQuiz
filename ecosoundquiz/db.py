@@ -152,12 +152,13 @@ def species_accuracy_over_time(scientific: str, min_count: int = 5) -> pd.DataFr
 
 
 def species_valid_for_line_chart(min_count: int = 5) -> pd.DataFrame:
+    """Arten, für die es einen Verlauf gibt: mindestens eine Session mit min_count Aufnahmen, meiste Sessions zuerst."""
     return _query(
-        """
+        f"""
         SELECT correct_species, COUNT(DISTINCT session_id) AS valid_sessions, SUM(total_count) AS total_audios
         FROM (
-            SELECT correct_species, session_id, COUNT(*) AS total_count
-            FROM results GROUP BY correct_species, session_id HAVING total_count >= ?
+            SELECT {_NORM_SPECIES} AS correct_species, session_id, COUNT(*) AS total_count
+            FROM results GROUP BY 1, session_id HAVING total_count >= ?
         )
         GROUP BY correct_species ORDER BY valid_sessions DESC, total_audios DESC
         """,

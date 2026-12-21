@@ -67,19 +67,21 @@ class GameView:
         self.ramp_level = 0                      # so viele Arten sind gerade dabei
         self.streak = 0                          # richtige Antworten hintereinander
         self.ramp_intro: str | None = None       # gerade neu dazugekommene Art (ihre erste Aufnahme zählt nicht)
+        # Seed: aus ihm werden Arten und Aufnahmen jeder Runde ausgelost -> Runde wiederholbar
+        self.seed = seeds.clean(self.settings.seed) or seeds.new_seed()
         if self.ramp_mode and self.selected_species:
-            self.ramp_order = ramp.species_order(self.selected_species, len(ANSWER_KEYS))
+            self.ramp_order = ramp.species_order(self.selected_species, len(ANSWER_KEYS),
+                                                 seeds.round_rng(self.seed, "order"))
             self.species_mapping = {s: self.species_mapping.get(s) or display_name(s) for s in self.ramp_order}
             self.ramp_level = min(RAMP_START, len(self.ramp_order))
         state.extra["ramp"] = None
         self.mix_selected: set[str] = set()      # angekreuzte Arten der laufenden Runde
         self.mix_present: list[str] = []         # Arten, die in dieser Runde wirklich zu hören sind
         self.hit_count = self.present_count = self.false_count = 0
-        # Seed: aus ihm werden Arten und Aufnahmen jeder Runde ausgelost -> Runde wiederholbar
-        self.seed = seeds.clean(self.settings.seed) or seeds.new_seed()
         self.seed_sig = seeds.signature(self.selected_species, self.settings, get_min_quality(), get_max_length())
         self.load_index = 0                      # wie viele Runden schon ausgelost wurden
         state.extra["seed"] = self.seed
+        state.extra["played"] = []               # gehörte Aufnahmen, zum Vergleichen auf der Ergebnisseite
         self.audio_sources: list[tuple] = []     # [(Datei/URL, Startverzögerung in s), ...]
         self.audios: list = []
         self.audio_start_tasks: list[asyncio.Task] = []
@@ -824,6 +826,7 @@ class GameView:
             self._mark(btn, selected)
 
         db.save_result(self.session_id, self.correct_species, selected, is_correct)
+        self._remember_recording(selected)
         self.answer_submitted = True
         self.answered_count += 1
         self.correct_count += int(is_correct)
@@ -847,6 +850,13 @@ class GameView:
         self.page.update()
         if self.game_over:
             await self._finish_after_game_over()
+
+    def _remember_recording(self, selected: str | None):
+        """Aufnahme für „Verwechslungen“ auf der Ergebnisseite merken (nur was zum Abspielen nötig ist)."""
+        if self.recording:
+            self.state.extra["played"].append({
+                "species": self.correct_species, "selected": selected,
+                "recording": {k: self.recording[k] for k in ("id", "audio_url", "time_expand", "copyright_info")}})
 
     # ------------------------------------------------------------ Schwierigkeit steigern
     def _ramp_answer(self, is_correct: bool):
@@ -983,6 +993,7 @@ class GameView:
             self.feedback_text.color = ui.SKIPPED_TEXT
             self.page.update()
             return
+        self._remember_recording(None)
         if self.ramp_mode and self.correct_species == self.ramp_intro:
             self.ramp_intro = None
         correct_display = self.species_mapping.get(self.correct_species, self.correct_species)

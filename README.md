@@ -79,6 +79,7 @@ Then you are ready to start!
   Hover over **©** to see where and when the recording was made. The **sun/moon** at the right end of the top bar
   switches between light and dark colours at any time, also in the middle of a round.
 - **Results:** **This round** (overview, per species, confusions) and **Overall** (top 3, analysis, species trend, daily stats).
+  Under **Confusions** you can play both species of a mix-up again and add notes on how to tell them apart.
   **Repeat round** starts again with the same species and settings but new recordings, **Change species** opens the
   quiz settings. To hear exactly the same recordings again, enter the seed of the round there.
 - **Gear icon:** language and theme, recording quality and length, spectrogram size, your own species lists,

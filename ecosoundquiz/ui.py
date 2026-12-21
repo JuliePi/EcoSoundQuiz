@@ -301,7 +301,7 @@ def header(page: ft.Page, center=None, right=(), focusable=True, on_theme=None) 
     immer ganz außen am rechten Rand.
 
     focusable=False: Menü und Sonne/Mond ohne Tastatur-Fokus (im Quiz, siehe flat_button).
-    on_theme: läuft nach dem Wechsel des Farbschemas, für alles, was recolor nicht umfärben kann (z.B. Diagrammbilder).
+    on_theme: läuft nach dem Wechsel des Farbschemas, für alles, was recolor nicht umfärben kann (z.B. Fenster, die gerade zu sind).
     """
     to_menu = nav(page, "/")
     label = ft.Row([ft.Icon(ft.Icons.MENU, size=20, color=TEXT_MUTED),

@@ -10,8 +10,9 @@ import pandas as pd
 from .. import db, plots, ui
 from ..config import RESULT_GIFS_DIR, get_pref, set_pref
 from ..i18n import get_language, t
-from ..species import convert_species_list, display_name, lookup_species, scientific_key
+from ..species import convert_species_list, display_name
 from ..state import AppState, QuizSettings
+from .mixups import RecordingPlayer, build_mixups_card
 
 def _text_style():
     return ft.TextStyle(color=ui.TEXT)   # als Funktion, damit hell/dunkel stimmt
@@ -134,21 +135,6 @@ def _records_card(page: ft.Page, key: str, score: int, rounds: int, session_id: 
     ]), padding=24)
 
 
-def _confusion_card(df: pd.DataFrame):
-    """Häufigste Verwechslung der Runde. Gibt es mehrere gleich häufige, werden bis zu 3 gezeigt."""
-    wrong = df[(df["is_correct"] == 0) & df["selected_species"].astype(bool)]
-    pairs = wrong.groupby(["correct_species", "selected_species"]).size()   # alphabetisch sortiert
-    if pairs.empty:
-        rows = [_empty(t("results.mixup_none"))]
-    else:
-        rows = [ft.Row([
-            ft.Text(t("results.mixup_item", heard=heard, answered=answered), size=18, weight=ft.FontWeight.W_600,
-                    color=ui.TEXT, expand=True),
-            ui.badge(f"{n}×"),
-        ], spacing=12) for (heard, answered), n in pairs[pairs == pairs.max()].head(3).items()]
-    return ui.card(ft.Column([ui.card_title(t("results.mixup_title")), *rows], spacing=16), padding=24)
-
-
 def _survived_card(rounds: int):
     """Modus "3 Leben": wie viele Runden geschafft wurden."""
     return ui.card(ft.Row([ft.Icon(ft.Icons.FAVORITE, size=22, color=ui.WRONG_TEXT),
@@ -206,38 +192,58 @@ def _species_list(session_id: int):
     return ui.card(ft.Column([head, ft.Column(rows, spacing=14)], spacing=18), padding=24)
 
 
-def _confusion_matrix(page: ft.Page, df: pd.DataFrame, session_species: list[str], mix: bool = False):
+def _themed_image(png: bytes, redraw, **kwargs) -> ft.Image:
+    """Diagrammbild. Bei einem Wechsel von hell/dunkel zeichnet redraw es in den neuen Farben (siehe ui.recolor)."""
+    image = ft.Image(src=png, fit=ft.BoxFit.CONTAIN, **kwargs)
+
+    def theme_changed():
+        image.src = redraw()
+    image.data = theme_changed
+    return image
+
+
+def _confusions(page: ft.Page, state: AppState, raw: pd.DataFrame, df: pd.DataFrame, session_species: list[str],
+                mix: bool = False):
+    """Links die Matrix, rechts die häufigsten Verwechslungen zum Anhören. raw: wie df, aber wissenschaftliche Namen."""
     matrix = pd.DataFrame(np.zeros((len(session_species),) * 2), index=session_species, columns=session_species)
     df = df[df["selected_species"].astype(bool)] if not df.empty else df   # "übersehen" (Modus mix) ist keine Verwechslung
     if not df.empty:
         cross = pd.crosstab(df["correct_species"], df["selected_species"])
         matrix = matrix.add(cross, fill_value=0)
-    png = plots.confusion_matrix_png(matrix, t("results.matrix_x"), t("results.matrix_y"))
-    if png is None:
-        return ft.Column([_heading(t("results.nav_confusion")), _empty()])
 
-    zoom = ui.info_dialog(page, "Confusion Matrix", ft.Container(
-        width=1000, height=800, content=ft.Column([ft.Image(src=png, fit=ft.BoxFit.CONTAIN)],
-                                                  scroll=ft.ScrollMode.AUTO)))
-    zoom_button = ui.secondary_button(t("results.zoom"), ft.Icons.ZOOM_IN, lambda e: page.show_dialog(zoom))
-    # Modus "mix": dort wird erkannt oder übersehen, Verwechslungen von Art zu Art gibt es nicht
-    side = ([] if mix else [_confusion_card(df)]) + [ft.Row([zoom_button])]
-    return ft.Column([
-        _heading(t("results.confusion_title")),
-        ft.Text(t("results.confusion_text"), color=ui.TEXT),
-        ft.Row([ft.Image(src=png, width=500, height=500),
-                ft.Column(side, spacing=16, expand=True, horizontal_alignment=ft.CrossAxisAlignment.STRETCH)],
-               spacing=20, vertical_alignment=ft.CrossAxisAlignment.START),
-    ])
+    def draw():
+        return plots.confusion_matrix_png(matrix, t("results.matrix_x"), t("results.matrix_y"))
+
+    png = draw()
+    if png is None:
+        return ui.card(ft.Column([_heading(t("results.nav_confusion")), _empty()]), padding=24)
+
+    image = _themed_image(png, draw)
+
+    def zoom(e):
+        page.show_dialog(ui.info_dialog(page, "Confusion Matrix", ft.Container(
+            width=1000, height=800, content=ft.Column([ft.Image(src=image.src, fit=ft.BoxFit.CONTAIN)],
+                                                      scroll=ft.ScrollMode.AUTO))))
+
+    col = {"xs": 12, "lg": 6}
+    cards = [ui.card(ft.Column([
+        ui.card_title(t("results.confusion_title"), t("results.confusion_text")), image,
+        ft.Row([ui.secondary_button(t("results.zoom"), ft.Icons.ZOOM_IN, zoom)])], spacing=14), padding=24, col=col)]
+    if not mix:     # Modus "mix": dort wird erkannt oder übersehen, Verwechslungen von Art zu Art gibt es nicht
+        cards.append(build_mixups_card(page, state, raw, col=col))
+    return ft.ResponsiveRow(cards, spacing=16, run_spacing=16, alignment=ft.MainAxisAlignment.CENTER)
 
 
 # ------------------------------------------------------------ Gesamt-Analyse
 def _analysis():
-    controls = [_heading(t("results.nav_analysis"))]   # Beste/schlechteste Arten stehen jetzt unter "Top 3"
-    png = plots.cumulative_accuracy_png(db.accuracy_per_session(min_count=10), t("results.cum_title"),
-                                        t("results.session"), t("results.cum_y"))
-    controls.append(ft.Image(src=png, width=700) if png else _empty(t("results.no_session10")))
-    return ft.Column(controls)
+    df = db.accuracy_per_session(min_count=10)
+
+    def draw():
+        return plots.cumulative_accuracy_png(df, t("results.cum_title"), t("results.session"), t("results.cum_y"))
+
+    png = draw()
+    return ft.Column([_heading(t("results.nav_analysis")),   # Beste/schlechteste Arten stehen jetzt unter "Top 3"
+                      _themed_image(png, draw, width=800) if png else _empty(t("results.no_session10"))])
 
 
 TOP3_MIN_COUNT = 5     # so oft muss eine Art mindestens gehört worden sein, um bei "am besten/schlechtesten" mitzuzählen
@@ -305,68 +311,72 @@ def _line_chart(xs_labels, ys, y_title, x_title, color, max_y=100):
     )
 
 
-def _species_over_time(page: ft.Page):
-    search = ft.TextField(label=t("results.search_label"), width=420)
+def _species_over_time():
+    """Verlauf einer Art. Zur Auswahl stehen nur Arten, für die es genug Daten gibt (tippen filtert die Liste)."""
+    head = ui.card_title(t("results.trend_title"), t("results.trend_sub"))
+    df = db.species_valid_for_line_chart()
+    if df.empty:
+        return ft.Column([head, _empty(t("results.valid_none"))], spacing=16)
     holder = ft.Container(width=800, height=480)
 
-    def on_search(e):
-        info = lookup_species(search.value or "")
-        if not info:
-            holder.content = _empty(t("results.not_in_list", name=search.value))
-        else:
-            df = db.species_accuracy_over_time(scientific_key(info))
-            holder.content = (_empty(t("results.no_trend", name=display_name(info))) if df.empty else
-                              _line_chart(df["session_id"].tolist(), df["accuracy"].tolist(),
-                                          t("results.percent_correct"), t("results.session"), ui.ACCENT_LINE))
-        holder.update()
+    def show(species: str):
+        data = db.species_accuracy_over_time(species)
+        holder.content = _line_chart(data["session_id"].tolist(), data["accuracy"].tolist(),
+                                     t("results.percent_correct"), t("results.session"), ui.ACCENT_LINE)
 
-    def show_valid(e):
-        df = db.species_valid_for_line_chart()
-        text = (t("results.valid_none") if df.empty else
-                "\n".join(t("results.valid_item", name=display_name(r.correct_species), sessions=r.valid_sessions,
-                             audios=r.total_audios) for r in df.itertuples()))
-        page.show_dialog(ui.info_dialog(page, t("results.valid_title"),
-                                        ft.Column([ft.Text(text)], scroll=ft.ScrollMode.AUTO, height=400)))
+    def selected(e):
+        if dropdown.value:
+            show(dropdown.value)
+            holder.update()
 
-    search.on_submit = on_search
-    return ft.Column([
-        _heading(t("results.trend_title")),
-        ft.Row([search, ui.secondary_button(t("results.search"), ft.Icons.SEARCH, on_search),
-                ft.IconButton(icon=ft.Icons.INFO_OUTLINE, tooltip=t("results.valid_tooltip"),
-                              on_click=show_valid)]),
-        holder,
-    ])
+    names = {r.correct_species: display_name(r.correct_species) for r in df.itertuples()}
+    dropdown = ft.Dropdown(
+        label=t("results.trend_pick"), value=df["correct_species"].iloc[0], width=420, menu_height=360,
+        editable=True, enable_filter=True, on_select=selected,
+        options=[ft.DropdownOption(key=r.correct_species, text=names[r.correct_species], content=ft.Text(
+            t("results.valid_item", name=names[r.correct_species], sessions=r.valid_sessions, audios=r.total_audios)))
+            for r in sorted(df.itertuples(), key=lambda r: names[r.correct_species].casefold())])
+    show(dropdown.value)
+    return ft.Column([head, dropdown, holder], spacing=16)
 
 
 def _daily():
     df = db.daily_stats()
     if df.empty:
         return ft.Column([_heading(t("results.daily_title")), _empty()])
-    holder = ft.Container()
-    mode = {"value": "total_audios"}
+    holder = ft.Container(padding=ft.Padding.only(right=24))     # Platz für das letzte Datum unter dem Diagramm
+    labels = [ft.Text(t(key), size=13, weight=ft.FontWeight.W_500)
+              for key in ("results.audio_count", "results.percent_correct")]
 
     def render():
-        col = mode["value"]
-        max_y = 100 if col == "avg_accuracy" else int(df[col].max() * 1.2) + 1
+        accuracy = switch.selected_index == 1
+        for i, label in enumerate(labels):
+            label.color = ui.ON_COLOR if i == switch.selected_index else ui.TEXT_MUTED
+        col = "avg_accuracy" if accuracy else "total_audios"
         holder.content = _line_chart(
-            df["day"].tolist(), df[col].tolist(),
-            t("results.audio_count") if col == "total_audios" else t("results.percent_correct"), t("results.date"),
-            ft.Colors.LIGHT_BLUE_300 if col == "total_audios" else ui.ACCENT_LINE, max_y=max_y)
+            df["day"].tolist(), df[col].tolist(), labels[switch.selected_index].value, t("results.date"),
+            ui.ACCENT_LINE if accuracy else ft.Colors.LIGHT_BLUE_300,
+            max_y=100 if accuracy else int(df[col].max() * 1.2) + 1)
 
-    def toggle(e):
-        mode["value"] = "avg_accuracy" if mode["value"] == "total_audios" else "total_audios"
+    def changed(e):
         render()
+        switch.update()
         holder.update()
 
+    # Schiebeschalter: das Grüne gleitet zur gewählten Seite
+    switch = ft.CupertinoSlidingSegmentedButton(
+        selected_index=0, thumb_color=ui.ACCENT, bgcolor=ui.NEUTRAL_BG, on_change=changed,
+        padding=ft.Padding.all(4),
+        controls=[ft.Container(label, padding=ft.Padding.symmetric(horizontal=16, vertical=7)) for label in labels])
     render()
-    return ft.Column([_heading(t("results.daily_title")),
-                      ui.secondary_button(t("results.daily_toggle"), ft.Icons.SWAP_HORIZ, toggle),
-                      holder])
+    return ft.Column([_heading(t("results.daily_title")), switch, holder], spacing=16)
 
 
 # ------------------------------------------------------------------ Seite
 def build_results(page: ft.Page, state: AppState) -> ft.View:
-    df = db.session_results(state.session_id)
+    player = state.extra["player"] = RecordingPlayer(page)     # app.py stoppt ihn beim Verlassen der Seite
+    raw = db.session_results(state.session_id)
+    df = raw.copy()
     df["correct_species"] = df["correct_species"].map(display_name)
     df["selected_species"] = df["selected_species"].map(display_name)
     correct = int(df["is_correct"].sum()) if not df.empty else 0
@@ -398,7 +408,8 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
         return _records_card(page, db.list_key(mapping), correct, correct + wrong, state.session_id, record_state)
 
     def in_card(build):
-        return lambda: ui.card(build(), padding=24)
+        # so breit wie der Inhalt, in der Mitte der Seite
+        return lambda: ft.Row([ui.card(build(), padding=24)], alignment=ft.MainAxisAlignment.CENTER)
 
     # Reiter in zwei Gruppen: "Diese Runde" (nur das gerade gespielte Quiz) und "Gesamt" (alle Runden)
     pages = [
@@ -407,10 +418,10 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
                            records if lives_mode and mapping else None, ramp)),
         (t("results.nav_species"), ft.Icons.BAR_CHART, lambda: _species_list(state.session_id)),
         (t("results.nav_confusion"), ft.Icons.GRID_ON,
-         in_card(lambda: _confusion_matrix(page, df, session_species, mix=false_alarms is not None))),
+         lambda: _confusions(page, state, raw, df, session_species, mix=false_alarms is not None)),
         (t("results.nav_top3"), ft.Icons.LEADERBOARD_OUTLINED, _top3),
         (t("results.nav_analysis"), ft.Icons.INSIGHTS, in_card(_analysis)),
-        (t("results.nav_trend"), ft.Icons.SHOW_CHART, in_card(lambda: _species_over_time(page))),
+        (t("results.nav_trend"), ft.Icons.SHOW_CHART, in_card(_species_over_time)),
         (t("results.nav_daily"), ft.Icons.CALENDAR_MONTH, in_card(_daily)),
     ]
 
@@ -423,11 +434,9 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
         for c in btn.content.controls:
             c.color = ui.ON_COLOR if active else ui.TEXT_MUTED
 
-    current_tab = {"index": 0}
-
     def select(index):
         def handler(e):
-            current_tab["index"] = index
+            page.run_task(player.stop)
             for i, btn in enumerate(tab_buttons):
                 tab_style(btn, i == index)
             content.content = pages[index][2]()
@@ -441,11 +450,6 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
             padding=ft.Padding.symmetric(horizontal=12, vertical=7), border_radius=8, on_click=select(i))
         tab_style(btn, i == 0)
         tab_buttons.append(btn)
-    def theme_changed():
-        # Matrix und Analyse sind fertige Bilder: in den neuen Farben noch einmal zeichnen
-        if current_tab["index"] in (2, 4):
-            content.content = pages[current_tab["index"]][2]()
-
     session_tabs = 3   # die ersten drei Reiter gehören zu "Diese Runde"
 
     def tab_group(label, icon, buttons):
@@ -481,7 +485,7 @@ def build_results(page: ft.Page, state: AppState) -> ft.View:
     if seed:
         badges.append(ui.badge(t("game.seed", seed=seed), ft.Icons.TAG))
     # feste Kopfzeile: bleibt beim Scrollen stehen
-    top_bar = ui.header(page, right=actions, on_theme=theme_changed)
+    top_bar = ui.header(page, right=actions)
     header = ft.Column([ft.Text(t("results.title"), size=30, weight=ft.FontWeight.BOLD, color=ui.TEXT),
                         ft.Text(t("results.subtitle"), size=14, color=ui.TEXT_MUTED),
                         ft.Row(badges, spacing=8, wrap=True)], spacing=6)

@@ -32,6 +32,9 @@ def main(page: ft.Page):
         if state.current_game is not None and page.route != "/game":
             page.run_task(state.current_game.stop)
             state.current_game = None
+        # Ergebnisseite verlassen -> dort laufende Aufnahme stoppen
+        if state.extra.get("player") is not None:
+            page.run_task(state.extra.pop("player").stop)
 
         # Das Startmenü bleibt immer als unterste Seite liegen und wird nur neu gebaut, wenn sich Sprache
         # oder Farbschema ändern. So müssen die Menübilder nicht bei jeder Rückkehr neu geladen werden.

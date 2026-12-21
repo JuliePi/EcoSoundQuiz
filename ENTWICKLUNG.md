@@ -45,7 +45,7 @@ EcoSoundQuiz/
     ├── ramp.py                ← Spielmodus „Schwierigkeit steigern“: Reihenfolge der Arten
     ├── plots.py               ← Matplotlib-Grafiken
     └── views/                 ← eine Datei pro Seite
-        ├── menu.py  settings.py  game.py  results.py  overall.py
+        ├── menu.py  settings.py  game.py  results.py  mixups.py  overall.py
 ```
 
 ## Einrichten (Windows)
@@ -75,7 +75,7 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   Überspringen ändert nichts. Oben stehen „3 von 36 Arten“ und 5 Punkte für die Serie. Keine Leben, endlos;
   höchstens 36 Arten, weil es nur so viele Tasten gibt (1–9, 0, A–Z).
 - **Reihenfolge der Arten** (`ecosoundquiz/ramp.py`, `species_order`): erst die ausgewählten bzw. eingetippten Arten,
-  häufigste zuerst (Spalte `Aufnahmen` der CSV). Dann Arten aus Listen der Region, die Arten mit den bisherigen
+  in jedem Spiel neu gemischt (aus dem Seed, gleicher Seed = gleiche Reihenfolge). Dann Arten aus Listen der Region, die Arten mit den bisherigen
   teilen (Arten aus mehreren solchen Listen und häufige zuerst), dann deren Nachbarlisten usw. Reicht das nicht:
   übrige Arten derselben Tiergruppe aus allen Listen der Region, zuletzt die häufigsten Arten der Tiergruppe auf dem
   Kontinent der Auswahl. Stammt die Auswahl von einem anderen Kontinent als der Region, kommen dort Arten zuerst, die
@@ -120,8 +120,11 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   `ui.badge`, `ui.stat_tile` in `ui.py`). Die **Ergebnisseite** hat jetzt einen Kopf mit Etiketten (Modus, Artenzahl,
   Seed), vier Kennzahl-Kacheln, Reiter als „Segmented Control“ statt der Seitenleiste, pro Art einen
   Balken (schwierigste zuerst) statt des Säulendiagramms. Die Übersicht zeigt die Level-Rückmeldung, bei
-  „3 Leben“ rechts daneben die geschafften Runden und die Rekordliste. Die häufigste Verwechslung der Runde steht
-  im Reiter „Verwechslungen“ neben der Matrix.
+  „3 Leben“ rechts daneben die geschafften Runden und die Rekordliste. Im Reiter „Verwechslungen“ stehen
+  links die Matrix und rechts die bis zu 5 häufigsten Verwechslungen (`views/mixups.py`): beide Arten lassen sich
+  anhören und ihre Notizen bearbeiten. Für die gehörte Art läuft genau die verwechselte Aufnahme (`GameView` merkt sie
+  in `state.extra["played"]`), für die andere eine aus der Runde oder, wenn sie nicht vorkam, eine neue zum Vergleich.
+- **Art-Verlauf:** Auswahlliste mit Tippfilter, sie enthält nur Arten mit mindestens 5 Aufnahmen in einer Session.
 - **Arten-Feld startet leer:** Nach dem Programmstart steht in „Neue Einstellungen“ keine Art. Sobald gespielt wurde,
   ist das letzte Quiz vorausgefüllt. „Quiz mit vorherigen Einstellungen“ merkt sich die Arten weiterhin.
 - **Kopfzeile:** Alle Seiten außer dem Startmenü nutzen `ui.header`: Logo und Name (`ui.APP_NAME`,
@@ -165,7 +168,7 @@ VLC muss nicht mehr installiert sein. Audio läuft jetzt über `flet-audio`.
   unter „Sprache & Farbschema“. Die offene Seite wird dabei umgefärbt statt neu gebaut (`ui.recolor`), damit laufende
   Runde und Eingaben bleiben. Das klappt, weil `ui.BG`, `ui.TEXT` … ihren Namen kennen (`ui.Themed`). Für
   durchscheinende Farben deshalb `ui.with_opacity` statt `ft.Colors.with_opacity` nehmen; fertige Bilder wie die Matrix
-  zeichnet `on_theme` von `ui.header` neu. Beide Farbsets stehen in `ecosoundquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
+  zeichnet `_themed_image` in `views/results.py` neu. Beide Farbsets stehen in `ecosoundquiz/ui.py` (`THEMES`). Seiten lesen Farben immer als `ui.BG`, `ui.TEXT` …, deshalb keine Farben als
   Modul-Konstanten in anderen Dateien ablegen. Schrift auf Grün/Rot ist immer `ui.ON_COLOR` (weiß).
 - **Hinweise:** Vor dem Start im Modus „Mehrere gleichzeitig“ erklärt ein Fenster, dass in den Aufnahmen auch Arten im
   Hintergrund zu hören sein können (mit „Nicht mehr anzeigen“, gespeichert als `hide_mix_hint` in `config.json`).
